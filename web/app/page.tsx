@@ -56,12 +56,12 @@ export default function Home() {
         <div className="wrap split">
           <div>
             <h2>Get the Android app</h2>
-            {APK_URL ? <><p className="lead">Works on Android 8 and newer.</p><a className="btn sun-btn" href={APK_URL}>Download for Android</a><p className="under">Android will ask you to allow installs from your browser.</p></>
+            {APK_URL ? <><p className="lead">For Android 8 and newer. Free, 38 MB.</p><a className="btn sun-btn" href={APK_URL}>Download for Android</a><p className="under">Android will ask you to allow installs from your browser. If it later says a setting is restricted, open Settings → Apps → NaMoBo → More → Allow restricted settings.</p></>
               : <><p className="lead">The download is coming soon. Until then, the demo shows what a child sees.</p><Link className="btn sun-btn" href="/try">Try the demo</Link></>}
           </div>
           <div><h3>What we never collect</h3><p>No names, no voice recordings, no location, no messages. Nicknames stay on your own device.</p></div>
         </div>
-        <footer className="wrap">Built for Build Break with Convex. For children in Classes 1 to 5.</footer>
+        <footer className="wrap">Built for Build Break with Convex, Mastra and Sentry. For children in Classes 1 to 5.</footer>
       </section>
     </main>
   );

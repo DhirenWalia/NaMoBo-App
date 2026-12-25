@@ -1,3 +1,3 @@
-/** Filled in when each one is ready. While empty, the site says "coming soon" instead of showing a dead link. */
-export const APK_URL = process.env.NEXT_PUBLIC_APK_URL || null;
+/** The settings can point these somewhere else. The video section stays hidden until there is a link. */
+export const APK_URL: string | null = process.env.NEXT_PUBLIC_APK_URL || "https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.0.0/NaMoBo.apk";
 export const VIDEO_URL = process.env.NEXT_PUBLIC_VIDEO_URL || null;

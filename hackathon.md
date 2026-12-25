@@ -11,9 +11,9 @@
 - **Partner stack:** convex, mastra, sentry
 - **Convex features:** schema, indexes, queries, mutations, internal mutations, HTTP actions, crons, realtime queries
 - **Auth:** none (random family key plus a parent PIN, written for this app)
-- **AI models:** none
+- **AI models:** openai/gpt-oss-120b on Groq, through Mastra
 - **Started:** 2026-12-25T09:18:39Z
-- **Last updated:** 2026-12-25T15:25:17Z
+- **Last updated:** 2026-12-25T15:56:06Z
 
 ## Partner evidence
 
@@ -32,3 +32,5 @@ Tested the app on a Galaxy A34 (Android 16) against the local Convex backend: li
 Put the Convex backend live. Kid Mode can now only be ended by a parent, with a button behind the PIN; pressing Back no longer ends it (`android/app/src/main/java/com/example/ui/parent/ParentScreens.kt`).
 Put the website live on Vercel, connected to the live Convex backend, and made the Mastra coach work with Groq models (`web/lib/coach.ts`).
 Turned on Sentry on the live site. The weekly note now says why the AI coach didn't answer and can be retried after a minute (`web/lib/coach.ts`, `web/convex/coach.ts`).
+Got the Mastra coach writing weekly notes on the live site with Groq (`web/lib/coach.ts`), and linked a real phone to the live parent page.
+Published the Android app (tag `app-v1.0.0`) and turned on the download button.
