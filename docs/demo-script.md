@@ -1,9 +1,14 @@
-# Demo video script (about 90 seconds)
+# Demo video plan
 
-1. **The problem (10s).** Landing page. "Banning the phone causes fights. NaMoBo breaks up the scrolling instead."
-2. **The break (30s).** `/try`, sound on. Start the demo, open Toon Time, let the break appear and be read aloud. Answer wrong once to show "Almost!", then answer right.
-3. **Blocking (10s).** Open Shop Fast. It's blocked, kindly.
-4. **The parent (20s).** Open the parent page, write the weekly note, and tap the button for more Maths.
-5. **The real phone (10s).** The Android app doing this over a real video app.
+About 107 seconds. The narrator's exact words are in [video/script.mjs](../video/script.mjs), and [video/README.md](../video/README.md) says what is real and what is drawn.
 
-Close by naming only the partners that are switched on in the live app.
+| Part | What it shows |
+| --- | --- |
+| The problem (20 s) | A child scrolling at night, the phone taken away, tears. Then a spark of light |
+| Tara (5 s) | The friendly star arrives |
+| The break (25 s) | The live website: a cartoon pauses, a wrong try, a right answer, stars |
+| Closed apps (4 s) | An app the parent didn't choose stays shut |
+| The real phone (16 s) | The Android app doing this over YouTube |
+| The parent (15 s) | The week at a glance, then the question plan |
+| The partners (8 s) | What Convex, Mastra and Sentry each do |
+| The ending (14 s) | The same child, happy, and the web address |

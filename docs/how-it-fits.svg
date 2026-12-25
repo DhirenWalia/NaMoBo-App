@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="How the parts talk to each other">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b6b64"/></marker></defs>
+  <rect width="1200" height="640" rx="24" fill="#fdf3e4"/>
+  <g fill="none" stroke="#0b6b64" stroke-width="4" marker-end="url(#a)">
+    <path d="M330 170H468" marker-start="url(#a)"/><path d="M330 470H468" marker-start="url(#a)"/><path d="M600 398V262" marker-start="url(#a)"/><path d="M732 470H868" marker-start="url(#a)"/><path d="M1000 398V262" marker-start="url(#a)"/><path d="M732 555C800 600 830 600 868 590"/>
+  </g>
+  <g fill="#fffaf1" stroke="#3b2416" stroke-width="4">
+    <rect x="50" y="90" width="280" height="160" rx="24"/><rect x="50" y="390" width="280" height="160" rx="24"/><rect x="470" y="90" width="260" height="170" rx="24" fill="#ffd45e"/><rect x="470" y="400" width="260" height="170" rx="24"/><rect x="870" y="400" width="280" height="110" rx="24" fill="#a9dcf2"/><rect x="870" y="90" width="280" height="170" rx="24"/><rect x="870" y="545" width="280" height="70" rx="24" fill="#ffb9ae"/>
+  </g>
+  <g fill="#3b2416" text-anchor="middle"><g font-size="28" font-weight="700"><text x="190" y="150">Child's phone</text><text x="190" y="450">Browser</text><text x="600" y="150">Convex</text><text x="600" y="460">Website</text><text x="1010" y="446">Mastra agents</text><text x="1010" y="150">Groq</text><text x="1010" y="590">Sentry</text></g>
+    <g font-size="19"><text x="190" y="184">Android app, Kotlin</text><text x="190" y="210">breaks over real apps</text><text x="190" y="484">demo, play page</text><text x="190" y="510">and parent page</text><text x="600" y="184">answers, stars, plans,</text><text x="600" y="210">PIN lock, phone links</text><text x="600" y="494">Next.js on Vercel</text><text x="600" y="520">pages and two AI routes</text><text x="1010" y="480">weekly note, question plan</text><text x="1010" y="184">runs the open model</text><text x="1010" y="210">gpt-oss-120b</text></g>
+    <g font-size="17" fill="#0b6b64" font-weight="600"><text x="399" y="120">daily</text><text x="399" y="142">totals</text><text x="399" y="446">pages</text><text x="680" y="336">limits, then results</text><text x="800" y="446">totals</text><text x="1060" y="336">prompts</text><text x="800" y="622">cleaned errors</text></g>
+    <text x="600" y="50" font-size="19" fill="#7a5c45">The browser also talks to Convex directly, so stars and answers update live on every open page.</text></g>
+</svg>

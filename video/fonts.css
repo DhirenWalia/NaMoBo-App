@@ -1,0 +1,4 @@
+/* The website's own fonts (SIL Open Font License), copied from its build into raw/fonts. */
+@font-face { font-family: Baloo; src: url(/raw/fonts/baloo.woff2); font-weight: 400 800; }
+@font-face { font-family: Mukta; src: url(/raw/fonts/mukta400.woff2); font-weight: 400; }
+@font-face { font-family: Mukta; src: url(/raw/fonts/mukta600.woff2); font-weight: 600; }
