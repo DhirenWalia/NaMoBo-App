@@ -20,13 +20,19 @@ export async function POST(req: Request) {
     // Convex checks the parent and the rate limit before any model is called.
     const start = await convex.mutation(api.coach.begin, { parentToken, childId: childId as Id<"children"> });
     if (!start.ok) return Response.json({ error: "WAIT", waitSeconds: start.waitSeconds }, { status: 429 });
-    const { report, source, error } = await writeReport(start.stats, start.useAi);
-    if (error) Sentry.captureException(error);
+    const { report, source, reason, error } = await writeReport(start.stats, start.useAi);
+    if (error) {
+      console.error("Coach used the built-in rules:", reason, (error as Error).message);
+      Sentry.captureException(error);
+    }
     await convex.mutation(api.coach.save, { parentToken, reportId: start.reportId, source, ...report });
-    return Response.json({ ok: true, source });
+    return Response.json({ ok: true, source, reason });
   } catch (e) {
     if (e instanceof ConvexError) return Response.json({ error: e.data }, { status: e.data === "PARENT_LOCKED" ? 401 : 400 });
     Sentry.captureException(e);
     return Response.json({ error: "FAILED" }, { status: 500 });
+  } finally {
+    // A serverless function can stop right after it answers, so send any error report first.
+    await Sentry.flush(2000);
   }
 }

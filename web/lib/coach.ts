@@ -61,9 +61,21 @@ export const noteOptions = (model: string) => ({
   structuredOutput: { schema: reportSchema, ...(model.startsWith("groq/") && { jsonPromptInjection: "system" as const }) },
 });
 
-export async function writeReport(stats: WeekStats, useAi = true): Promise<{ report: Report; source: "agent" | "rules"; error?: unknown }> {
-  const model = process.env.COACH_MODEL;
-  if (!model || !useAi) return { report: rulesReport(stats), source: "rules" };
+/** Why the built-in rules wrote the note. Safe to show: never contains the key or the provider's message. */
+export function whyRules(error: unknown): string {
+  const e = error as { name?: string; message?: string; statusCode?: number; cause?: { statusCode?: number } } | undefined;
+  const status = e?.statusCode ?? e?.cause?.statusCode;
+  if (/could not find api key/i.test(e?.message ?? "")) return "KEY_MISSING";
+  if (status) return `PROVIDER_${status}`;
+  if (e?.name === "TimeoutError" || e?.name === "AbortError") return "TIMEOUT";
+  if (e?.name === "ZodError") return "BAD_NOTE";
+  return "FAILED";
+}
+
+export async function writeReport(stats: WeekStats, useAi = true): Promise<{ report: Report; source: "agent" | "rules"; reason?: string; error?: unknown }> {
+  const model = process.env.COACH_MODEL?.trim();
+  if (!model) return { report: rulesReport(stats), source: "rules", reason: "MODEL_NOT_SET" };
+  if (!useAi) return { report: rulesReport(stats), source: "rules", reason: "DAILY_CAP" };
   try {
     const res = await makeCoach(stats, model as never).generate("Write this week's note.", {
       ...noteOptions(model),
@@ -71,6 +83,6 @@ export async function writeReport(stats: WeekStats, useAi = true): Promise<{ rep
     });
     return { report: reportSchema.parse(res.object), source: "agent" };
   } catch (error) {
-    return { report: rulesReport(stats), source: "rules", error };
+    return { report: rulesReport(stats), source: "rules", reason: whyRules(error), error };
   }
 }

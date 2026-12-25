@@ -100,6 +100,16 @@ describe("data care", () => {
     const r = await t.mutation(api.coach.begin, { parentToken: p, childId });
     expect(r.ok).toBe(true);
     expect((await t.mutation(api.coach.begin, { parentToken: p, childId })).ok).toBe(false);
+    // A rules note can be replaced after a minute; an AI note only after a day.
+    const note = { parentToken: p, summary: "s", win: "w", tip: "t", focusSubject: null };
+    if (r.ok) await t.mutation(api.coach.save, { ...note, reportId: r.reportId, source: "rules" });
+    expect((await t.mutation(api.coach.begin, { parentToken: p, childId })).ok).toBe(false);
+    vi.advanceTimersByTime(61_000);
+    const again = await t.mutation(api.coach.begin, { parentToken: p, childId });
+    expect(again.ok).toBe(true);
+    if (again.ok) await t.mutation(api.coach.save, { ...note, reportId: again.reportId, source: "agent" });
+    vi.advanceTimersByTime(61_000);
+    expect((await t.mutation(api.coach.begin, { parentToken: p, childId })).ok).toBe(false);
     await t.mutation(api.parent.deleteEverything, { parentToken: p });
     const left = await t.run(async (ctx: any) => (await Promise.all(Object.keys(schema.tables).map((x) => ctx.db.query(x).collect()))).flat().length);
     expect(left).toBe(0);

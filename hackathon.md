@@ -13,7 +13,7 @@
 - **Auth:** none (random family key plus a parent PIN, written for this app)
 - **AI models:** none
 - **Started:** 2026-12-25T09:18:39Z
-- **Last updated:** 2026-12-25T13:42:32Z
+- **Last updated:** 2026-12-25T15:25:17Z
 
 ## Partner evidence
 
@@ -31,3 +31,4 @@ Then made the app English only, removed the microphone permission, and gave it t
 Tested the app on a Galaxy A34 (Android 16) against the local Convex backend: linking, breaks over YouTube, blocking and live totals on the parent page all worked. Fixed what the test turned up, including breaks lost after Android closed the app (`android/app/src/main/java/com/example/ui/NamoboViewModel.kt`, `android/app/src/main/java/com/example/kidmode/KidModeService.kt`).
 Put the Convex backend live. Kid Mode can now only be ended by a parent, with a button behind the PIN; pressing Back no longer ends it (`android/app/src/main/java/com/example/ui/parent/ParentScreens.kt`).
 Put the website live on Vercel, connected to the live Convex backend, and made the Mastra coach work with Groq models (`web/lib/coach.ts`).
+Turned on Sentry on the live site. The weekly note now says why the AI coach didn't answer and can be retried after a minute (`web/lib/coach.ts`, `web/convex/coach.ts`).

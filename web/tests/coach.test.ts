@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { rulesReport, weakest, writeReport } from "../lib/coach";
+import { rulesReport, weakest, whyRules, writeReport } from "../lib/coach";
 import type { WeekStats } from "../convex/stats";
 import { scrub } from "../lib/sentry";
 
@@ -27,4 +27,11 @@ it("stops using the paid model once the daily cap is reached", async () => {
   process.env.COACH_MODEL = "test/never-called";
   expect((await writeReport(stats([10, 3]), false)).source).toBe("rules");
   delete process.env.COACH_MODEL;
+});
+it("says why the rules were used, without leaking the provider's message", async () => {
+  expect(whyRules(Object.assign(new Error("Invalid API Key gsk_secret"), { statusCode: 401 }))).toBe("PROVIDER_401");
+  process.env.COACH_MODEL = " groq/openai/gpt-oss-120b "; delete process.env.GROQ_API_KEY;
+  expect((await writeReport(stats([10, 3]))).reason).toBe("KEY_MISSING");
+  delete process.env.COACH_MODEL;
+  expect((await writeReport(stats([10, 3]))).reason).toBe("MODEL_NOT_SET");
 });

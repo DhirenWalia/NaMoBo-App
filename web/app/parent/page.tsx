@@ -51,7 +51,8 @@ function ChildReport({ c, token, name }: { c: Child; token: string; name: string
     try {
       const res = await fetch("/api/coach", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ parentToken: token, childId: c.id }) });
       const r = await res.json();
-      if (!res.ok) setMsg(r.error === "WAIT" ? `One note a day. The next one can be written in ${Math.ceil(r.waitSeconds / 3600)} h.` : "The note couldn’t be written. Try again later.");
+      if (!res.ok) setMsg(r.error === "WAIT" ? r.waitSeconds <= 60 ? "Please wait a minute, then try again." : `One note a day. The next one can be written in ${Math.ceil(r.waitSeconds / 3600)} h.` : "The note couldn’t be written. Try again later.");
+      else if (r.source === "rules" && r.reason !== "MODEL_NOT_SET" && r.reason !== "DAILY_CAP") setMsg("The AI coach didn’t answer, so built-in rules wrote this one. You can try again in a minute.");
     } catch { setMsg("The note couldn’t be written. Check your connection."); }
     setBusy(false);
   }
@@ -73,7 +74,7 @@ function ChildReport({ c, token, name }: { c: Child; token: string; name: string
       <div className="coach">
         <h3>Weekly note</h3>
         {c.report ? <div><p>{c.report.summary}</p><p><b>★</b> {c.report.win}</p><p><b>→</b> {c.report.tip}</p>
-          <small>{c.report.source === "agent" ? "Written by the Mastra coach from weekly totals only." : "Written by built-in rules. The AI coach is not switched on."}</small>
+          <small>{c.report.source === "agent" ? "Written by the Mastra coach from weekly totals only." : "Written by built-in rules, without AI."}</small>
           {c.report.focusSubject && c.report.focusSubject !== c.focusSubject && <div><button className="btn small" onClick={() => update({ parentToken: token, childId: c.id, focusSubject: c.report!.focusSubject })}>Give more {NAME[c.report.focusSubject]} questions</button></div>}
         </div> : <p>Get a short note on what went well and what to practise.</p>}
         <button className="btn small" disabled={busy} onClick={coach}>{busy ? "Writing…" : c.report ? "Write a new note" : "Write this week’s note"}</button>
