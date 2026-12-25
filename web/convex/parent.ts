@@ -1,6 +1,7 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { deleteFamilyData, requireChild, requireParent, sha256 } from "./lib";
+import { currentPlan } from "./plans";
 import { subject } from "./schema";
 import { weekStats } from "./stats";
 
@@ -16,9 +17,11 @@ export const overview = query({
       devices: devices.map((d) => ({ id: d._id, pairedAt: d.pairedAt, lastSeenAt: d.lastSeenAt })),
       children: await Promise.all(children.map(async (c) => {
         const r = await ctx.db.query("reports").withIndex("by_child", (q) => q.eq("childId", c._id)).order("desc").first();
+        const p = await currentPlan(ctx, c);
         return {
-          id: c._id, slot: c.slot, avatar: c.avatar, classLevel: c.classLevel, stars: c.stars, focusSubject: c.focusSubject ?? null,
+          id: c._id, slot: c.slot, avatar: c.avatar, classLevel: c.classLevel, age: c.age ?? null, stars: c.stars, focusSubject: c.focusSubject ?? null,
           week: await weekStats(ctx, c),
+          plan: p ? { ...p.plan!, source: p.source! } : null,
           report: r && r.status === "READY" ? { summary: r.summary!, win: r.win!, tip: r.tip!, focusSubject: r.focusSubject ?? null, source: r.source!, createdAt: r.createdAt } : null,
         };
       })),
@@ -27,13 +30,17 @@ export const overview = query({
 });
 
 export const updateChild = mutation({
-  args: { parentToken: v.string(), childId: v.id("children"), classLevel: v.optional(v.number()), focusSubject: v.optional(v.union(subject, v.null())) },
+  args: { parentToken: v.string(), childId: v.id("children"), classLevel: v.optional(v.number()), age: v.optional(v.union(v.number(), v.null())), focusSubject: v.optional(v.union(subject, v.null())) },
   handler: async (ctx, a) => {
     const fam = await requireParent(ctx, a.parentToken);
     await requireChild(ctx, fam._id, a.childId);
     if (a.classLevel !== undefined) {
       if (!Number.isInteger(a.classLevel) || a.classLevel < 1 || a.classLevel > 5) throw new ConvexError("BAD_CLASS");
       await ctx.db.patch(a.childId, { classLevel: a.classLevel });
+    }
+    if (a.age !== undefined) {
+      if (a.age !== null && (!Number.isInteger(a.age) || a.age < 4 || a.age > 13)) throw new ConvexError("BAD_AGE");
+      await ctx.db.patch(a.childId, { age: a.age ?? undefined });
     }
     if (a.focusSubject !== undefined) await ctx.db.patch(a.childId, { focusSubject: a.focusSubject ?? undefined });
   },

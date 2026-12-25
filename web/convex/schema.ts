@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { TOPIC_IDS } from "./plan";
 
 export const subject = v.union(
   v.literal("MATHS"),
@@ -7,8 +8,11 @@ export const subject = v.union(
   v.literal("EVS"),
 );
 
+const step = v.union(v.literal(-1), v.literal(0), v.literal(1));
+const topic = v.union(...TOPIC_IDS.map((t) => v.literal(t)));
+
 // Privacy rule: no names, voices, transcripts or contact details are ever stored here.
-// A child is a slot number, an avatar and a school class. Nicknames stay in the browser or phone.
+// A child is a slot number, an avatar, a school class and, if the parent adds it, an age. Nicknames stay in the browser or phone.
 export default defineSchema({
   families: defineTable({
     keyHash: v.string(),
@@ -28,6 +32,7 @@ export default defineSchema({
     slot: v.number(),
     avatar: v.string(),
     classLevel: v.number(),
+    age: v.optional(v.number()),
     stars: v.number(),
     focusSubject: v.optional(subject),
   }).index("by_family", ["familyId", "slot"]),
@@ -94,6 +99,24 @@ export default defineSchema({
     .index("by_child_day", ["childId", "day"])
     .index("by_device_child_day", ["deviceId", "childId", "day"])
     .index("by_family", ["familyId"]),
+
+  // What to ask each child this week. `plan` is missing while it is being written.
+  plans: defineTable({
+    familyId: v.id("families"),
+    childId: v.id("children"),
+    source: v.optional(v.union(v.literal("agent"), v.literal("rules"))),
+    plan: v.optional(v.object({
+      mix: v.object({ MATHS: v.number(), ENGLISH: v.number(), EVS: v.number() }),
+      step: v.object({ MATHS: step, ENGLISH: step, EVS: step }),
+      topics: v.array(topic),
+      short: v.boolean(),
+      reason: v.string(),
+    })),
+    createdAt: v.number(),
+  })
+    .index("by_child", ["childId", "createdAt"])
+    .index("by_family", ["familyId"])
+    .index("by_time", ["createdAt"]),
 
   reports: defineTable({
     familyId: v.id("families"),

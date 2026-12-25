@@ -1,7 +1,8 @@
 import { ConvexError, v } from "convex/values";
 import { mutation } from "./_generated/server";
 import { dayOf, requireChild, requireFamily } from "./lib";
-import { adaptLevel, chooseQuestion, chooseSubject, starsForTry } from "./questions";
+import { currentPlan } from "./plans";
+import { adaptLevel, chooseQuestion, chooseSubject, planLevel, starsForTry } from "./questions";
 
 const DAILY_STAR_CAP = 100;
 
@@ -14,9 +15,10 @@ export const start = mutation({
     // Reopen an unanswered question, so refreshing the page can't be used to skip a hard one.
     let row = recent[0]?.outcome === "OPEN" ? recent[0] : null;
     if (!row) {
-      const subject = chooseSubject(Math.random, child.focusSubject);
+      const plan = (await currentPlan(ctx, child))?.plan;
+      const subject = chooseSubject(Math.random, child.focusSubject, plan?.mix);
       const history = recent.filter((b) => b.subject === subject && b.outcome !== "OPEN").map((b) => b.outcome === "CORRECT" && b.tried.length === 1);
-      const q = chooseQuestion(Math.random, subject, adaptLevel(child.classLevel, history), recent.map((b) => b.prompt));
+      const q = chooseQuestion(Math.random, subject, planLevel(child.classLevel, adaptLevel(child.classLevel, history), plan?.step[subject] ?? 0), recent.map((b) => b.prompt), plan);
       const now = Date.now();
       const id = await ctx.db.insert("breaks", { ...q, familyId: fam._id, childId: child._id, tried: [], outcome: "OPEN", stars: 0, startedAt: now, day: dayOf(now) });
       row = (await ctx.db.get(id))!;

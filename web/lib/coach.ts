@@ -56,11 +56,17 @@ Call the child "your child".`,
   });
 }
 
-/** Groq can't mix a tool and a JSON format, so there the agent writes the note first and a second request, without tools, formats it. */
-export const noteOptions = (model: string) => ({
-  maxSteps: 3,
-  structuredOutput: { schema: reportSchema, ...(model.startsWith("groq/") && { model: model as never }) },
-});
+export type Model = ConstructorParameters<typeof Agent>[0]["model"];
+
+/** Groq can't mix a tool and a JSON format, so there the agent answers first and a second request, without tools, formats it. */
+export async function askAgent<T>(agent: Agent, prompt: string, schema: z.ZodType<T>, model: string): Promise<T> {
+  const abortSignal = AbortSignal.timeout(25_000);
+  const structuredOutput = { schema, ...(model.startsWith("groq/") && { model: model as never }) };
+  const ask = () => agent.generate(prompt, { maxSteps: 3, structuredOutput: structuredOutput as never, abortSignal });
+  // Groq answers 400 when the model words a tool call badly. That varies from try to try, so ask once more.
+  const res = await ask().catch((e) => { if (whyRules(e) === "PROVIDER_400") return ask(); throw e; });
+  return schema.parse((res as { object?: unknown }).object);
+}
 
 /** Why the built-in rules wrote the note. Safe to show: never contains the key or the provider's message. */
 export function whyRules(error: unknown): string {
@@ -78,11 +84,7 @@ export async function writeReport(stats: WeekStats, useAi = true): Promise<{ rep
   if (!model) return { report: rulesReport(stats), source: "rules", reason: "MODEL_NOT_SET" };
   if (!useAi) return { report: rulesReport(stats), source: "rules", reason: "DAILY_CAP" };
   try {
-    const abortSignal = AbortSignal.timeout(25_000);
-    const ask = () => makeCoach(stats, model as never).generate("Write this week's note.", { ...noteOptions(model), abortSignal });
-    // Groq answers 400 when the model words a tool call badly. That varies from try to try, so ask once more.
-    const res = await ask().catch((e) => { if (whyRules(e) === "PROVIDER_400") return ask(); throw e; });
-    return { report: reportSchema.parse(res.object), source: "agent" };
+    return { report: await askAgent(makeCoach(stats, model as Model) as unknown as Agent, "Write this week's note.", reportSchema, model), source: "agent" };
   } catch (error) {
     return { report: rulesReport(stats), source: "rules", reason: whyRules(error), error };
   }

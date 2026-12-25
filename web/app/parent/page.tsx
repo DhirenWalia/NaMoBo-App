@@ -6,12 +6,14 @@ import { useEffect, useState } from "react";
 import { AVATAR, Stars } from "@/components/Art";
 import { Kolam } from "@/components/Kolam";
 import { api } from "@/convex/_generated/api";
+import { SUBJECT_NAMES, TOPICS } from "@/convex/plan";
 import { APK_URL } from "@/lib/links";
 import { newPairCode, newSecret, saveFamily, useChildName, useFamily } from "@/lib/family";
 
 type Overview = FunctionReturnType<typeof api.parent.overview>;
 type Child = Overview["children"][number];
-const NAME = { MATHS: "Maths", ENGLISH: "English", EVS: "EVS" } as const;
+const NAME = SUBJECT_NAMES;
+const SUBJECT_IDS = Object.keys(NAME) as (keyof typeof NAME)[];
 
 function Gate({ familyKey, demo, onOpen }: { familyKey: string; demo: boolean; onOpen: (t: string) => void }) {
   const unlock = useMutation(api.families.unlock);
@@ -41,7 +43,38 @@ function headline(week: Child["week"]) {
   return `${best.n} is going best. ${low.n} ${low.p < 0.7 ? "needs a little help" : "is close behind"}.`;
 }
 
-function ChildReport({ c, token, name }: { c: Child; token: string; name: string }) {
+function QuestionPlan({ c, token, familyKey }: { c: Child; token: string; familyKey: string }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const p = c.plan;
+  const list = (step: number) => SUBJECT_IDS.filter((s) => p?.step[s] === step).map((s) => NAME[s]).join(", ");
+  async function make() {
+    setBusy(true); setMsg("");
+    try {
+      const res = await fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ familyKey, parentToken: token, childId: c.id }) });
+      const r = await res.json();
+      if (!res.ok) setMsg(r.error === "WAIT" ? r.waitSeconds <= 60 ? "Please wait a minute, then try again." : `One plan a day. The next one can be made in ${Math.ceil(r.waitSeconds / 3600)} h.` : "The plan couldn’t be made. Try again later.");
+      else if (r.reason === "NOT_ENOUGH_ANSWERS") setMsg("A few more answers are needed for a personal plan.");
+      else if (r.source === "rules" && r.reason !== "MODEL_NOT_SET" && r.reason !== "DAILY_CAP") setMsg("The AI planner didn’t answer, so built-in rules made this one. You can try again in a minute.");
+    } catch { setMsg("The plan couldn’t be made. Check your connection."); }
+    setBusy(false);
+  }
+  return (
+    <div className="coach">
+      <h3>Question plan</h3>
+      {p ? <><p>{p.reason}</p>
+        <div className="mix" role="img" aria-label={SUBJECT_IDS.map((s) => `${NAME[s]} ${p.mix[s]}%`).join(", ")}>{SUBJECT_IDS.map((s) => <span key={s} style={{ flexGrow: p.mix[s] }}>{NAME[s]} {p.mix[s]}%</span>)}</div>
+        {p.topics.length > 0 && <p><b>Practise most:</b> {p.topics.map((t) => TOPICS[t]).join(", ")}</p>}
+        {list(-1) && <p><b>Easier:</b> {list(-1)}</p>}{list(1) && <p><b>Harder:</b> {list(1)}</p>}{p.short && <p><b>Length:</b> short questions</p>}
+        <small>{p.source === "agent" ? "Planned by Mastra from class, age, answers and app time." : "Planned by built-in rules, without AI."} Questions are picked at random from our checked list to match. For now, only practice in the browser follows it.</small>
+      </> : <p>Match questions to your child’s class, age, answers and app time.</p>}
+      <div><button className="btn small" disabled={busy} onClick={make}>{busy ? "Planning…" : p ? "Plan again" : "Plan this week’s questions"}</button></div>
+      {msg && <p role="status">{msg}</p>}
+    </div>
+  );
+}
+
+function ChildReport({ c, token, name, familyKey }: { c: Child; token: string; name: string; familyKey: string }) {
   const update = useMutation(api.parent.updateChild);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -80,15 +113,17 @@ function ChildReport({ c, token, name }: { c: Child; token: string; name: string
         <button className="btn small" disabled={busy} onClick={coach}>{busy ? "Writing…" : c.report ? "Write a new note" : "Write this week’s note"}</button>
         {msg && <p role="status">{msg}</p>}
       </div>
+      <QuestionPlan c={c} token={token} familyKey={familyKey} />
       <div className="row settings">
         <label>Class<select value={c.classLevel} onChange={(e) => update({ parentToken: token, childId: c.id, classLevel: Number(e.target.value) })}>{[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}</select></label>
+        <label>Age<select value={c.age ?? ""} onChange={(e) => update({ parentToken: token, childId: c.id, age: e.target.value ? Number(e.target.value) : null })}><option value="">Not set</option>{[4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => <option key={n}>{n}</option>)}</select></label>
         <label>Practise more<select value={c.focusSubject ?? ""} onChange={(e) => update({ parentToken: token, childId: c.id, focusSubject: (e.target.value || null) as Child["focusSubject"] })}><option value="">Even mix</option>{Object.entries(NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </div>
     </section>
   );
 }
 
-function Dashboard({ token, onClose }: { token: string; onClose: () => void }) {
+function Dashboard({ token, familyKey, onClose }: { token: string; familyKey: string; onClose: () => void }) {
   const data = useQuery(api.parent.overview, { parentToken: token });
   const setGap = useMutation(api.parent.setGap);
   const makeCode = useMutation(api.parent.createPairCode);
@@ -104,7 +139,7 @@ function Dashboard({ token, onClose }: { token: string; onClose: () => void }) {
       <header className="bar"><Link href="/">← Home</Link><button className="btn small" onClick={() => { onClose(); void lock({ parentToken: token }); }}>Lock</button></header>
       <h1>This week</h1>
       {data.demo && <p className="note">Demo family with a sample week. It’s deleted after two days.</p>}
-      {data.children.map((c) => <ChildReport key={c.id} c={c} token={token} name={name(c.slot)} />)}
+      {data.children.map((c) => <ChildReport key={c.id} c={c} token={token} familyKey={familyKey} name={name(c.slot)} />)}
       <section className="card">
         <h2>Your child’s phone</h2>
         <p>{APK_URL ? <a href={APK_URL}>Download the Android app</a> : "The Android app is coming soon. You’ll link it here"}{APK_URL ? ", then link it with a code." : "."} Until then, your child can <Link href="/play">practise in this browser</Link>.</p>
@@ -129,5 +164,5 @@ export default function Parent() {
   useEffect(() => { if (!token) return; const id = setTimeout(() => setToken(null), 29 * 60_000); return () => clearTimeout(id); }, [token]);
   if (family === undefined) return null;
   if (family === null) return <main className="page narrow center"><h1>No family here yet</h1><div className="row"><Link className="btn primary" href="/setup">Set up my family</Link><Link className="btn" href="/try">Try it first</Link></div></main>;
-  return token ? <Dashboard token={token} onClose={() => setToken(null)} /> : <Gate familyKey={family.key} demo={family.demo} onOpen={setToken} />;
+  return token ? <Dashboard token={token} familyKey={family.key} onClose={() => setToken(null)} /> : <Gate familyKey={family.key} demo={family.demo} onOpen={setToken} />;
 }

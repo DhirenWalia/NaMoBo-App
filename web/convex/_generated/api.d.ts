@@ -15,6 +15,8 @@ import type * as families from "../families.js";
 import type * as http from "../http.js";
 import type * as lib from "../lib.js";
 import type * as parent from "../parent.js";
+import type * as plan from "../plan.js";
+import type * as plans from "../plans.js";
 import type * as play from "../play.js";
 import type * as questions from "../questions.js";
 import type * as say from "../say.js";
@@ -34,6 +36,8 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   lib: typeof lib;
   parent: typeof parent;
+  plan: typeof plan;
+  plans: typeof plans;
   play: typeof play;
   questions: typeof questions;
   say: typeof say;

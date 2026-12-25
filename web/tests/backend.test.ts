@@ -94,6 +94,47 @@ describe("phone link", () => {
     expect((await post(t, "/phone/sync", { days: [{ ...day, nickname: "x" }] }, key("e"))).status).toBe(400);
   });
 });
+describe("question plan", () => {
+  const mix = { MATHS: 0, ENGLISH: 0, EVS: 100 }, flat = { MATHS: 0, ENGLISH: 0, EVS: 0 };
+  it("waits a week when the child plays and a day when the parent asks, and keeps families apart", async () => {
+    const t = setup(); const { k, childId } = await family(t, key("a"), true); const p = await parent(t);
+    const b = await t.mutation(api.plans.begin, { familyKey: k, childId });
+    if (!b.ok) throw new Error("no plan");
+    expect(b.skipAi).toBe(null);
+    expect(b.profile).toMatchObject({ classLevel: 2, age: null, phoneUse: "UNKNOWN" });
+    await family(t, key("c"));
+    await expect(t.mutation(api.plans.save, { familyKey: key("c"), planId: b.planId, plan: null })).rejects.toThrow("NO_PLAN");
+    await expect(t.mutation(api.plans.begin, { familyKey: key("c"), childId })).rejects.toThrow("NO_CHILD");
+    await expect(t.mutation(api.plans.begin, { familyKey: key("c"), childId, parentToken: p })).rejects.toThrow("PARENT_LOCKED");
+    await t.mutation(api.plans.save, { familyKey: k, planId: b.planId, plan: { mix, step: flat, topics: ["ANIMALS", "NOPE"], reason: "Animals are fun." } });
+    expect((await t.query(api.parent.overview, { parentToken: p })).children[0].plan).toMatchObject({ source: "agent", mix: { MATHS: 15, ENGLISH: 15, EVS: 70 }, topics: ["ANIMALS"], reason: "Animals are fun." });
+    vi.advanceTimersByTime(25 * 3_600_000);
+    expect((await t.mutation(api.plans.begin, { familyKey: k, childId })).ok).toBe(false);
+    const p2 = await parent(t, k, key("9"));
+    expect((await t.mutation(api.plans.begin, { familyKey: k, childId, parentToken: p2 })).ok).toBe(true);
+  });
+  it("skips the AI for a new child, and play follows the plan", async () => {
+    const t = setup(); const { k, childId } = await family(t);
+    const b = await t.mutation(api.plans.begin, { familyKey: k, childId });
+    if (!b.ok) throw new Error("no plan");
+    expect(b.skipAi).toBe("NOT_ENOUGH_ANSWERS");
+    await t.mutation(api.plans.save, { familyKey: k, planId: b.planId, plan: null });
+    await t.run(async (ctx: any) => { const r = await ctx.db.get(b.planId); await ctx.db.patch(b.planId, { plan: { ...r.plan, mix, step: { ...flat, EVS: -1 } } }); });
+    for (let i = 0; i < 4; i++) {
+      const q = await t.mutation(api.play.start, { familyKey: k, childId });
+      const row = await answerOf(t, q.id);
+      expect(row).toMatchObject({ subject: "EVS", level: 1 });
+      await t.mutation(api.play.answer, { familyKey: k, breakId: q.id, choice: row.answer });
+    }
+  });
+  it("accepts a sensible age and lets the parent clear it", async () => {
+    const t = setup(); const { childId } = await family(t); const p = await parent(t);
+    const age = async () => (await t.query(api.parent.overview, { parentToken: p })).children[0].age;
+    await t.mutation(api.parent.updateChild, { parentToken: p, childId, age: 7 }); expect(await age()).toBe(7);
+    await expect(t.mutation(api.parent.updateChild, { parentToken: p, childId, age: 40 })).rejects.toThrow("BAD_AGE");
+    await t.mutation(api.parent.updateChild, { parentToken: p, childId, age: null }); expect(await age()).toBe(null);
+  });
+});
 describe("data care", () => {
   it("limits coach notes and deletes everything on request", async () => {
     const t = setup(); const { childId } = await family(t, key("a"), true); const p = await parent(t);
@@ -110,6 +151,7 @@ describe("data care", () => {
     if (again.ok) await t.mutation(api.coach.save, { ...note, reportId: again.reportId, source: "agent" });
     vi.advanceTimersByTime(61_000);
     expect((await t.mutation(api.coach.begin, { parentToken: p, childId })).ok).toBe(false);
+    await t.mutation(api.plans.begin, { familyKey: key("a"), childId });
     await t.mutation(api.parent.deleteEverything, { parentToken: p });
     const left = await t.run(async (ctx: any) => (await Promise.all(Object.keys(schema.tables).map((x) => ctx.db.query(x).collect()))).flat().length);
     expect(left).toBe(0);

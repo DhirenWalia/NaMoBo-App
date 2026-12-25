@@ -13,12 +13,12 @@
 - **Auth:** none (random family key plus a parent PIN, written for this app)
 - **AI models:** openai/gpt-oss-120b on Groq, through Mastra
 - **Started:** 2026-12-25T09:18:39Z
-- **Last updated:** 2026-12-25T15:56:06Z
+- **Last updated:** 2026-12-25T16:38:14Z
 
 ## Partner evidence
 
 - **Convex:** all data, answer checking, PIN lockout, phone linking API and clean-up (`web/convex/schema.ts`, `web/convex/play.ts`, `web/convex/http.ts`, `web/convex/crons.ts`)
-- **Mastra:** agent with a stats tool that writes the parent's weekly note; off until a model is set, with a rules fallback (`web/lib/coach.ts`, `web/app/api/coach/route.ts`, `web/tests/agent.test.ts`)
+- **Mastra:** two agents with tools, one writing the parent's weekly note and one planning each child's questions, both with a rules fallback (`web/lib/coach.ts`, `web/lib/planner.ts`, `web/convex/plan.ts`, `web/tests/agent.test.ts`)
 - **Sentry:** scrubbed error capture in browser and server; off until a DSN is set (`web/lib/sentry.ts`, `web/instrumentation.ts`, `web/instrumentation-client.ts`)
 
 ## Log
@@ -34,3 +34,4 @@ Put the website live on Vercel, connected to the live Convex backend, and made t
 Turned on Sentry on the live site. The weekly note now says why the AI coach didn't answer and can be retried after a minute (`web/lib/coach.ts`, `web/convex/coach.ts`).
 Got the Mastra coach writing weekly notes on the live site with Groq (`web/lib/coach.ts`), and linked a real phone to the live parent page.
 Published the Android app (tag `app-v1.0.0`) and turned on the download button.
+Added a Mastra planner that sets each child's subject mix, difficulty and topics from class, age, results and phone use. Convex checks every plan against fixed limits (`web/lib/planner.ts`, `web/convex/plan.ts`, `web/convex/plans.ts`). Fixed videos carrying on in a floating window over the question; they now pause and resume (`android/app/src/main/java/com/example/kidmode/KidModeService.kt`). Made the demo video with scripts in `video/`. Published it as app version 1.0.1 (tag `app-v1.0.1`).

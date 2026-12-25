@@ -39,7 +39,7 @@ export async function requireParent(ctx: QueryCtx, parentToken: string): Promise
 }
 
 export async function deleteFamilyData(ctx: MutationCtx, familyId: Id<"families">) {
-  for (const table of ["reports", "phoneDays", "devices", "pairCodes", "parentSessions", "breaks", "children"] as const) {
+  for (const table of ["reports", "plans", "phoneDays", "devices", "pairCodes", "parentSessions", "breaks", "children"] as const) {
     const rows = await ctx.db.query(table).withIndex("by_family", (q) => q.eq("familyId", familyId)).collect();
     for (const row of rows) await ctx.db.delete(row._id);
   }

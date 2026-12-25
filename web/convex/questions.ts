@@ -1,3 +1,5 @@
+import { type Topic, topicOf } from "./plan";
+
 export type Subject = "MATHS" | "ENGLISH" | "EVS";
 export const SUBJECTS: Subject[] = ["MATHS", "ENGLISH", "EVS"];
 export type Question = { subject: Subject; level: number; prompt: string; options: string[]; answer: string; hint: string };
@@ -133,17 +135,26 @@ function buildBank(): Question[] {
 }
 export const BANK = buildBank();
 
-export function chooseSubject(r: Rand, focus?: Subject): Subject {
+/** The parent's own choice gets half the questions. The plan's mix decides the rest. */
+export function chooseSubject(r: Rand, focus?: Subject, mix?: Record<Subject, number>): Subject {
   if (focus && r() < 0.5) return focus;
+  if (mix) {
+    let x = r() * SUBJECTS.reduce((n, s) => n + mix[s], 0);
+    for (const s of SUBJECTS) if ((x -= mix[s]) < 0) return s;
+  }
   return pick(r, SUBJECTS);
 }
 
 /** `recent` is newest first. Prefers unseen questions at the right level, then nearby levels, then the one seen longest ago. */
-export function chooseQuestion(r: Rand, subject: Subject, level: number, recent: string[]): Question {
+export function chooseQuestion(r: Rand, subject: Subject, level: number, recent: string[], want: { topics?: Topic[]; short?: boolean } = {}): Question {
   const all = BANK.filter((q) => q.subject === subject);
   for (const d of [0, 1]) {
     const fresh = all.filter((q) => Math.abs(q.level - level) <= d && !recent.includes(q.prompt));
-    if (fresh.length) return pick(r, fresh);
+    if (!fresh.length) continue;
+    const planned = fresh.filter((q) => want.topics?.includes(topicOf(q)!));
+    let pool = planned.length && r() < 0.6 ? planned : fresh;
+    if (want.short) pool = [...pool].sort((a, b) => a.prompt.length - b.prompt.length).slice(0, Math.max(3, Math.ceil(pool.length / 2)));
+    return pick(r, pool);
   }
   const near = all.filter((q) => Math.abs(q.level - level) <= 1);
   return near.sort((a, b) => recent.indexOf(b.prompt) - recent.indexOf(a.prompt))[0];
@@ -157,5 +168,9 @@ export function adaptLevel(classLevel: number, recentFirstTry: boolean[]): numbe
   const shift = right >= 4 ? 1 : right <= 1 ? -1 : 0;
   return Math.min(5, Math.max(1, classLevel + shift));
 }
+
+/** Adds the plan's step, but never goes more than one class away from the child's own. */
+export const planLevel = (classLevel: number, adapted: number, step: number) =>
+  Math.min(5, classLevel + 1, Math.max(1, classLevel - 1, adapted + step));
 
 export const starsForTry = (tryNo: number) => (tryNo === 1 ? 5 : 3);

@@ -24,6 +24,8 @@ export default function Play() {
       <Break key={round} familyKey={family!.key} childId={child.id} total={child.stars} doneLabel="Next question" onDone={() => setRound(round + 1)} />
     </main>
   );
+  // Asks for this week's plan in the background. The server ignores it if there is one, and play never waits for it.
+  const plan = (id: Id<"children">) => { if (!family!.demo) void fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ familyKey: family!.key, childId: id }) }).catch(() => {}); };
   const total = home.children.reduce((s, c) => s + c.stars, 0);
   return (
     <main className="page narrow center">
@@ -31,7 +33,7 @@ export default function Play() {
       <h1>Who’s playing?</h1>
       <div className="kids">
         {home.children.map((c) => (
-          <button key={c.id} className="card kid-card" onClick={() => { setChildId(c.id); setRound(1); }}>
+          <button key={c.id} className="card kid-card" onClick={() => { setChildId(c.id); setRound(1); plan(c.id); }}>
             <Kolam stars={c.stars} size={150} /><strong><span aria-hidden="true">{AVATAR[c.avatar]}</span> {name(c.slot)}</strong><Stars n={c.stars} /><small>{petalsLeft(c.stars)}</small>
           </button>
         ))}

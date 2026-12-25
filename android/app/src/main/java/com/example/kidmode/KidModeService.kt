@@ -23,6 +23,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
+import android.view.KeyEvent
 import android.telecom.TelecomManager
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.foundation.background
@@ -69,6 +70,7 @@ class KidModeService : Service() {
     private var lastUsageFlushMs = 0L
     private var audioFocusRequest: AudioFocusRequest? = null
     private var hasAudioFocus = false
+    private var pausedForBreak = false
     private var cachedLauncherPkg: String? = null
     private var cachedExemptPkgs: Set<String> = emptySet()
     private var powerManager: PowerManager? = null
@@ -279,6 +281,8 @@ class KidModeService : Service() {
         if (pkg == packageName || pkg in cachedExemptPkgs) {
             lastBlockedPkg = null
             if (pkg == packageName) {
+                // Stops a floating video window from playing over NaMoBo. Tara's voice isn't affected by the key.
+                if (isMediaPlaying()) pressMediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE)
                 if (overlay.currentTag == "O01") abandonAudioFocus()
                 if (overlay.currentTag != null) {
                     overlay.hide()
@@ -323,6 +327,12 @@ class KidModeService : Service() {
         val child = repo.db.childDao().getById(prefs.activeChildId) ?: return IDLE_POLL_MS
         val today = repo.effectiveDate()
         val todayStr = today.toString()
+
+        if (breakEnded && pkg == interruptedPkg) {
+            breakEnded = false
+            if (pausedForBreak) pressMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY)
+            pausedForBreak = false
+        }
 
         // Priority 5: Collective popup timer across ALL added apps (both FUN and LEARNING count together!)
         if (overlay.currentTag == "O04") {
@@ -398,7 +408,14 @@ class KidModeService : Service() {
             if (selected != null) {
                 lastPopupTriggerElapsedMs = nowElapsed
                 interruptedPkg = pkg
+                breakEnded = false
                 flushFunCounterIfDirty(force = true)
+                // Pause first. A playing video would shrink into a floating window and carry on over the question.
+                pausedForBreak = isMediaPlaying()
+                if (pausedForBreak) {
+                    pressMediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE)
+                    delay(500L)
+                }
                 requestTransientAudioFocus()
                 repo.prefs.setPendingBreak("", selected.item.id)
                 // Show overlay card cleanly on Main thread so Android 10+ BAL restrictions can never drop the popup
@@ -440,6 +457,17 @@ class KidModeService : Service() {
         val tm = getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
         val defaultDialer = runCatching { tm?.defaultDialerPackage }.getOrNull()
         return foregroundPkg != null && (foregroundPkg == defaultDialer || foregroundPkg.contains("incallui"))
+    }
+
+    private fun isMediaPlaying(): Boolean =
+        (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.isMusicActive == true
+
+    private fun pressMediaKey(code: Int) {
+        val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+        runCatching {
+            am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+            am.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+        }
     }
 
     private fun requestTransientAudioFocus() {
@@ -666,9 +694,13 @@ class KidModeService : Service() {
         @Volatile
         private var resumeUntilElapsedMs = 0L
 
+        @Volatile
+        private var breakEnded = false
+
         /** Call when a break ends, so the child goes back to the app they were using. */
         fun returnToInterruptedApp() {
             resumeUntilElapsedMs = SystemClock.elapsedRealtime() + 5_000L
+            breakEnded = true
         }
 
         const val CHANNEL_ID = "kid_mode"
