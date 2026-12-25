@@ -1,0 +1,1 @@
+{"name":"namobo-voice","private":true,"type":"module","description":"Records the website's spoken lines once, on your own computer. Not deployed.","dependencies":{"@breezystack/lamejs":"1.2.7","kokoro-js":"1.2.1"}}

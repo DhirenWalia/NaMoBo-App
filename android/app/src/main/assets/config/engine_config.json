@@ -1,0 +1,81 @@
+{
+  "configVersion": 1,
+  "observation": { "enabled": true, "days": 7, "minActiveDays": 3, "maxExtraDays": 7 },
+  "level": {
+    "weights": { "fun": 0.40, "night": 0.20, "sessions": 0.15, "checklist": 0.25 },
+    "bands": { "yellow": 25, "orange": 50, "red": 75 },
+    "curves": {
+      "funMinutesPerDay":   [[0, 0], [60, 25], [120, 50], [240, 75], [360, 100]],
+      "nightMinutesPerDay": [[0, 0], [15, 25], [30, 50], [60, 75], [120, 100]],
+      "sessionsPerDay":     [[0, 0], [2, 25], [4, 50], [6, 75], [10, 100]]
+    },
+    "provisional": {
+      "dailyEstimateMinutes": { "UNDER_1H": 30, "H1_2": 90, "H2_4": 180, "OVER_4H": 300 },
+      "nightQuestionIndex": 3,
+      "nightAnswerMinutes": [0, 15, 30, 60],
+      "sessionsSubScore": 25
+    },
+    "recheckDays": 14,
+    "windowDays": 7,
+    "maxStepPerRecheck": 1
+  },
+  "nightWindow": { "start": "20:00", "end": "06:00" },
+  "sessionMergeMinutes": 5,
+  "breaks": {
+    "gapMinutes": { "GREEN": 30, "YELLOW": 20, "ORANGE": 15, "RED": 10 },
+    "parentAdjustMinutes": [-5, 0, 5, 10],
+    "gapFloorMinutes": 8,
+    "gapCeilingMinutes": 45,
+    "minSessionSecondsBeforeFirstBreak": 120,
+    "rotation": ["QUIZ", "PUZZLE", "DRAWING", "QUIZ", "READ_ALOUD"],
+    "optionsUnlockMs": 1500,
+    "rapidGuessMs": 1200
+  },
+  "tries": { "max": 2, "hintFromTry": 2 },
+  "pause": { "defaultMinutes": 2, "minMinutes": 2, "maxMinutes": 5 },
+  "repeat": { "everyNthBreak": 100, "times": 2 },
+  "selection": { "weakSubjectWeight": 3, "otherSubjectWeight": 1, "preferredTopicWeight": 3, "noRepeatWithinBreaks": 100 },
+  "difficulty": {
+    "min": 1,
+    "max": 5,
+    "startDefault": 2,
+    "startClass1": 1,
+    "upAfterFirstTryCorrectInARow": 3,
+    "downAfterStrugglesInARow": 2,
+    "struggleIfTriesAtLeast": 3
+  },
+  "stars": {
+    "firstTry": 5,
+    "secondTry": 3,
+    "laterTry": 1,
+    "failedButTried": 1,
+    "readAloudGood": 5,
+    "readAloudTried": 2,
+    "practiceDailyCap": 100
+  },
+  "readAloud": {
+    "maxAttempts": 3,
+    "goodAccuracy": 0.80,
+    "okAccuracy": 0.50,
+    "wordMatchSimilarity": 0.72,
+    "maxListenSeconds": 10,
+    "maxTipsPerItem": 2
+  },
+  "nightRest": { "defaultOnFor": ["ORANGE", "RED"] },
+  "funBudget": { "defaultOnFor": ["RED"], "weeklyCut": 0.20, "floorMinutes": 60, "parentExtraMinutes": 15 },
+  "exemptPackages": [
+    "com.android.phone",
+    "com.android.server.telecom",
+    "com.android.incallui",
+    "com.google.android.dialer",
+    "com.samsung.android.incallui",
+    "com.android.emergency",
+    "com.google.android.apps.safetyhub",
+    "com.android.systemui"
+  ],
+  "funSuggestions": [
+    "com.google.android.youtube",
+    "com.google.android.apps.youtube.kids"
+  ],
+  "learningSuggestions": []
+}

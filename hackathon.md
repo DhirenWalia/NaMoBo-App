@@ -1,0 +1,32 @@
+# Hackathon log
+
+- **Project:** NaMoBo
+- **Event:** Build Break
+- **What it does:** Turns a child's screen time into short learning breaks, read aloud in a natural voice, with a weekly page for parents.
+- **Live app:** not deployed
+- **Repo:** https://github.com/DhirenWalia/NaMoBo-App
+- **Frontend:** not deployed
+- **Convex deployment:** https://intent-mallard-112.convex.cloud
+- **Components:** none
+- **Partner stack:** convex, mastra, sentry
+- **Convex features:** schema, indexes, queries, mutations, internal mutations, HTTP actions, crons, realtime queries
+- **Auth:** none (random family key plus a parent PIN, written for this app)
+- **AI models:** none
+- **Started:** 2026-12-25T09:18:39Z
+- **Last updated:** 2026-12-25T12:45:01Z
+
+## Partner evidence
+
+- **Convex:** all data, answer checking, PIN lockout, phone linking API and clean-up (`web/convex/schema.ts`, `web/convex/play.ts`, `web/convex/http.ts`, `web/convex/crons.ts`)
+- **Mastra:** agent with a stats tool that writes the parent's weekly note; off until a model is set, with a rules fallback (`web/lib/coach.ts`, `web/app/api/coach/route.ts`, `web/tests/agent.test.ts`)
+- **Sentry:** scrubbed error capture in browser and server; off until a DSN is set (`web/lib/sentry.ts`, `web/instrumentation.ts`, `web/instrumentation-client.ts`)
+
+## Log
+
+### 2026-12-25 - working tree
+Built the web app from scratch in a new repo: a pretend-phone trial, a child screen that reads questions aloud, and a PIN-protected parent page. The visual style follows the team's earlier NaMoBo Android prototype, started 2026-12-20 in a separate repo. The web app shares no code with it. Convex checks every answer on the server and never sends the answer to the child's screen early (`web/convex/play.ts`, `web/components/Break.tsx`).
+Later the same day: moved to English only, replaced the browser voice with recorded lines made once with the open Kokoro model, and reshaped the home page into an introduction, demo, app download and parent sign-in. AI notes are capped per child and per day (`web/convex/say.ts`, `web/lib/useVoice.ts`, `voice/record.mjs`, `web/convex/coach.ts`).
+Then redesigned the site: a playable question on the home page, an animated guide, and stars that grow into a kolam (`web/components/HeroPhone.tsx`, `web/components/Kolam.tsx`). Copied the team's Android prototype into `android/` (source: github.com/DhirenWalia/NaMoBo, commit 543b0f2, first commit 2026-12-20). Then linked it to Convex: a parent types a code, and the phone sends daily totals and picks up the break gap (`android/app/src/main/java/com/example/data/sync/WebLink.kt`, `web/convex/devices.ts`). Corrected the app's privacy text to match.
+Then made the app English only, removed the microphone permission, and gave it the same recorded voice as the website. This also fixed 43 questions where the app read out different numbers from the ones on screen (`android/app/src/main/java/com/example/Features.kt`, `android/app/src/main/java/com/example/speech/VoiceClips.kt`, `voice/app-lines.mjs`).
+Tested the app on a Galaxy A34 (Android 16) against the local Convex backend: linking, breaks over YouTube, blocking and live totals on the parent page all worked. Fixed what the test turned up, including breaks lost after Android closed the app (`android/app/src/main/java/com/example/ui/NamoboViewModel.kt`, `android/app/src/main/java/com/example/kidmode/KidModeService.kt`).
+Put the Convex backend live. Kid Mode can now only be ended by a parent, with a button behind the PIN; pressing Back no longer ends it (`android/app/src/main/java/com/example/ui/parent/ParentScreens.kt`).

@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isFamilyOwner(familyId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/families/$(familyId)) &&
+        get(/databases/$(database)/documents/families/$(familyId)).data.authUid == request.auth.uid;
+    }
+
+    function hasNoPii() {
+      return !('nickname' in request.resource.data) &&
+             !('avatar' in request.resource.data) &&
+             !('avatarId' in request.resource.data) &&
+             !('parentName' in request.resource.data) &&
+             !('relationship' in request.resource.data) &&
+             !('transcript' in request.resource.data) &&
+             !('audio' in request.resource.data);
+    }
+
+    match /pilotCodes/{codeHash} {
+      allow read, write: if false; // Admin SDK only
+    }
+
+    match /families/{familyId} {
+      allow read: if isFamilyOwner(familyId);
+      allow create, update: if isFamilyOwner(familyId) && hasNoPii();
+      allow delete: if false; // Processed via admin script
+
+      match /{subcollection=**} {
+        allow read: if isFamilyOwner(familyId);
+        allow create, update: if isFamilyOwner(familyId) && hasNoPii();
+        allow delete: if false;
+      }
+    }
+
+    match /deletionRequests/{reqId} {
+      allow create: if isSignedIn() && hasNoPii();
+      allow read, update, delete: if false;
+    }
+  }
+}

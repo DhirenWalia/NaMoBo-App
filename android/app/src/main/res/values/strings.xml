@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NaMoBo</string>
+    <string name="shortcut_start_kid_mode_short">Kid Mode</string>
+    <string name="shortcut_start_kid_mode_long">Start Kid Mode</string>
+    <string name="kid_mode_channel_name">Kid Mode Status</string>
+    <string name="kid_mode_notif_text">Kid Mode is on for %1$s</string>
+
+    <!-- Common -->
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_done">Done</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_yes">Yes</string>
+    <string name="action_no">No</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Remove</string>
+    <string name="demo_mode_banner">Demo mode · Data stays on this phone</string>
+
+    <!-- Language -->
+    <string name="lang_title">Choose your language</string>
+    <string name="lang_subtitle">Change anytime in Settings</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_english">English</string>
+
+    <!-- Welcome -->
+    <string name="welcome_card1_title">No ban — smarter screen time</string>
+    <string name="welcome_card1_body">Short quiz popups appear gently inside your child\'s apps and reward effort with stars.</string>
+    <string name="welcome_card2_title">Privacy first</string>
+    <string name="welcome_card2_body">NaMoBo only works while Kid Mode is on. Your own phone use, messages, photos, and audio are never collected.</string>
+    <string name="welcome_card3_title">Free &amp; ad-free</string>
+    <string name="welcome_card3_body">Built for Indian families with Delhi CBSE Pre-Prep to Class 8 practice. Calls are never blocked.</string>
+    <string name="welcome_get_started">Get started</string>
+
+    <!-- Family Code -->
+    <string name="code_title">Family code</string>
+    <string name="code_subtitle">Enter your 4-digit pilot code, or continue in demo mode.</string>
+    <string name="code_label">4-digit code</string>
+    <string name="code_hint">1234</string>
+    <string name="code_error">Enter a valid 4-digit code</string>
+    <string name="code_use_demo">Continue locally (demo mode)</string>
+
+    <!-- Consent (no "Pilot" in heading, only 2 checkpoints) -->
+    <string name="consent_title">Welcome to NaMoBo</string>
+    <string name="consent_body">NaMoBo helps balance screen time with short learning popups while Kid Mode is on.\n\nWhat NaMoBo records during Kid Mode only: which apps your child opens and for how long, quiz answers, age, class, and chosen subjects.\n\nWhat NaMoBo never records: anything outside Kid Mode, messages, contacts, photos, location, or voice recordings.\n\nYour data stays on this phone. If you link the parent page on the web, each child’s class and daily totals also go to our online database, without names. No ads. Never sold. You can delete everything anytime in Settings → Privacy.</string>
+    <string name="consent_parent_name">Parent name</string>
+    <string name="consent_relationship">Relationship</string>
+    <string name="rel_mother">Mother</string>
+    <string name="rel_father">Father</string>
+    <string name="rel_guardian">Guardian</string>
+    <string name="rel_other">Other</string>
+    <string name="rel_other_hint">Please specify</string>
+    <string name="consent_check_2">I agree to NaMoBo recording the info above during Kid Mode.</string>
+    <string name="consent_check_3">I understand I can stop and delete data at any time.</string>
+    <string name="consent_agree">I agree</string>
+
+    <!-- Passkey -->
+    <string name="passkey_create_title">Create passkey</string>
+    <string name="passkey_confirm_title">Confirm passkey</string>
+    <string name="passkey_create_subtitle">Choose 4–6 digits to open Parent Settings.</string>
+    <string name="passkey_mismatch">Codes did not match. Try again.</string>
+    <string name="passkey_enter_title">Enter passkey</string>
+    <string name="passkey_wrong">Wrong passkey. %1$d tries left.</string>
+    <string name="passkey_locked">Too many tries. Wait %1$d seconds.</string>
+    <string name="passkey_forgot">Forgot passkey?</string>
+
+    <!-- Child Profile -->
+    <string name="child_add_title">Child profile</string>
+    <string name="child_name">Name</string>
+    <string name="child_name_hint">Letters only</string>
+    <string name="child_avatar">Choose avatar</string>
+    <string name="child_age">Age</string>
+    <string name="child_dob_label">Birth year &amp; month</string>
+    <string name="child_birth_year">Year</string>
+    <string name="child_birth_month">Month</string>
+    <string name="child_select_year">Year</string>
+    <string name="child_select_month">Month</string>
+    <string name="child_state">State</string>
+    <string name="child_class">Class</string>
+    <string name="class_pre_prep">Pre-Prep</string>
+    <string name="class_1st">1st Class</string>
+    <string name="class_2nd">2nd Class</string>
+    <string name="class_3rd">3rd Class</string>
+    <string name="class_4th">4th Class</string>
+    <string name="class_5th">5th Class</string>
+    <string name="class_6th">6th Class</string>
+    <string name="class_7th">7th Class</string>
+    <string name="class_8th">8th Class</string>
+    <string name="child_class_note">Tailored Delhi CBSE practice from Pre-Prep to Class 8.</string>
+    <string name="child_education_medium">Education medium</string>
+    <string name="child_weak_subjects">Subjects needing more practice</string>
+    <string name="child_subject_search_hint">Search subject (e.g. Maths, English)</string>
+    <string name="child_optional_topics">Optional focus topics</string>
+    <string name="subj_maths">Maths</string>
+    <string name="subj_english">English</string>
+    <string name="subj_hindi">Hindi</string>
+    <string name="subj_evs">EVS</string>
+    <string name="subj_drawing">Drawing</string>
+
+    <!-- 8-question check (no heading, no pre-selected option) -->
+    <string name="checklist_step8">Question %1$d of 8</string>
+    <string name="ans_never">Never</string>
+    <string name="ans_sometimes">Sometimes</string>
+    <string name="ans_often">Often</string>
+    <string name="ans_almost_always">Almost always</string>
+    <string name="chk8_q1">Gets upset or argues when asked to stop using the phone</string>
+    <string name="chk8_q2">Chooses the phone over outdoor play or friends</string>
+    <string name="chk8_q3">Uses the phone while eating meals</string>
+    <string name="chk8_q4">Uses the phone right before bedtime or in bed</string>
+    <string name="chk8_q5">Finds it hard to pause for homework or reading</string>
+    <string name="chk8_q6">Asks for the phone many times every day</string>
+    <string name="chk8_q7">Loses track of time while watching videos or reels</string>
+    <string name="chk8_q8">Feels bored or restless quickly without a screen</string>
+
+    <!-- Level / Strategy -->
+    <string name="level_starting_title">Starting plan</string>
+    <string name="level_guide_note">This guide adapts automatically as NaMoBo learns your child\'s usage pattern.</string>
+    <string name="level_green">Green</string>
+    <string name="level_yellow">Yellow</string>
+    <string name="level_orange">Orange</string>
+    <string name="level_red">Red</string>
+    <string name="tip_green">Steady habits. Popups stay gentle so learning feels light and fun.</string>
+    <string name="tip_yellow">Balanced plan. Regular short quizzes help build focus during fun apps.</string>
+    <string name="tip_orange">Active plan. Slightly more frequent quizzes gently break long scrolling sessions.</string>
+    <string name="tip_red">Focused plan. Frequent short learning popups help reshape heavy phone use steadily.</string>
+    <string name="level_gap_info">Current frequency: 1 popup every %1$d min</string>
+
+    <!-- Permissions Wizard -->
+    <string name="perm_title">Allow permissions</string>
+    <string name="perm_simple_subtitle">We need a few quick permissions so learning popups work smoothly. Tap once to grant them step by step.</string>
+    <string name="perm_allow_and_continue">Allow &amp; continue</string>
+    <string name="perm_tap_details">Tap any item for details</string>
+    <string name="perm_tap_info_hint">Tap any permission name for details.</string>
+    <string name="perm_required">Required</string>
+    <string name="perm_optional">Optional</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_grant_now">Allow</string>
+    <string name="perm_usage_title">Usage access</string>
+    <string name="perm_usage_desc">Lets NaMoBo detect which app is open during Kid Mode so popups appear on fun apps and time is counted accurately. Usage outside Kid Mode is never read.</string>
+    <string name="perm_usage_active_hint">Active · Reading app status normally (%1$d recent entries).</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Lets NaMoBo display short quiz and puzzle popups over the apps you add.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Keeps a quiet status bar indicator while Kid Mode is running.</string>
+    <string name="perm_mic_title">Microphone</string>
+    <string name="perm_mic_desc">Used only for Reading Lab and spoken answers. Audio is never saved or uploaded.</string>
+
+    <!-- Choose Apps -->
+    <string name="apps_title">Choose apps</string>
+    <string name="apps_subtitle">Add apps for Kid Mode. Learning Lab is included by default.</string>
+    <string name="apps_search_hint">Search app</string>
+    <string name="all_set_title">NaMoBo is all set to use!</string>
+    <string name="all_set_subtitle">Closing in %1$d s…</string>
+    <string name="all_set_close_now">Close now</string>
+
+    <!-- Kid Picker & Home Tiles -->
+    <string name="picker_title">Who is using the phone?</string>
+    <string name="picker_both_together">Both together</string>
+    <string name="tile_maths_lab">Learning Lab</string>
+    <string name="tile_learning_lab">Learning Lab</string>
+    <string name="tile_reading_lab">Reading Lab</string>
+    <string name="subject_random">Random</string>
+
+    <!-- Parent Hub -->
+    <string name="parent_home_title">Parent Hub</string>
+    <string name="parent_end_kid_mode">End Kid Mode</string>
+    <string name="parent_exit_hint">Press Back twice to return to Kid Mode.</string>
+    <string name="banner_missing_perm">Grant %1$s so popups work over added apps.</string>
+    <string name="today_fun_mins">Apps: %1$d min</string>
+    <string name="today_learn_mins">Learn: %1$d min</string>
+    <string name="popup_freq_short">1 popup / %1$d min · %2$d today</string>
+    <string name="report_and_analysis">Report &amp; Analysis</string>
+    <string name="add_another_child">Add child</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Report & Analysis / Improvement Score -->
+    <string name="report_title">%1$s</string>
+    <string name="improvement_score_title">Improvement score</string>
+    <string name="improvement_tap_hint">Tap for stats &amp; popup strategy</string>
+    <string name="improvement_stats_title">Stats &amp; progress</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_week">This week</string>
+    <string name="report_fun_time">App time</string>
+    <string name="report_tap_apps_hint">Tap for each app</string>
+    <string name="report_per_app_title">Time by app</string>
+    <string name="report_no_app_usage">No app time recorded yet.</string>
+    <string name="report_less_than_min">&lt;1 min</string>
+    <string name="report_learning_time">Learning time</string>
+    <string name="report_popups_today">Popups today</string>
+    <string name="report_interval_now">Popup gap</string>
+    <string name="report_popups_week_summary">Popups: %1$d today · %2$d this week</string>
+    <string name="report_first_try">First-try correct</string>
+    <string name="report_read_aloud">Reading accuracy</string>
+    <string name="color_matrix_title">Color grading guide</string>
+    <string name="color_band_green">76–100 · Healthy habits · 1 popup / 30 min</string>
+    <string name="color_band_yellow">51–75 · Balanced · 1 popup / 20 min</string>
+    <string name="color_band_orange">26–50 · Active plan · 1 popup / 15 min</string>
+    <string name="color_band_red">0–25 · Needs focus · 1 popup / 10 min</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_popup_freq_title">Popup frequency</string>
+    <string name="settings_popup_auto_desc">Auto (by model): 1 popup every %1$d min</string>
+    <string name="settings_popup_manual_desc">Custom: 1 popup every %1$d min</string>
+    <string name="settings_popup_common_note">One shared timer across all added apps combined.</string>
+    <string name="interval_auto">Auto</string>
+    <string name="interval_1m">1 min</string>
+    <string name="interval_5m">5 min</string>
+    <string name="interval_10m">10 min</string>
+    <string name="interval_15m">15 min</string>
+    <string name="interval_20m">20 min</string>
+    <string name="interval_30m">30 min</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_profiles_title">Child profiles</string>
+    <string name="settings_edit_profile">Edit profile</string>
+    <string name="settings_subjects_to_focus">Subjects to focus</string>
+    <string name="settings_things_to_focus">Things to focus</string>
+    <string name="settings_permissions">Permissions &amp; Usage Access</string>
+    <string name="settings_apps">Apps in Kid Mode</string>
+    <string name="settings_privacy">Privacy &amp; data</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="privacy_title">Privacy &amp; data</string>
+    <string name="privacy_collected">Collected only in Kid Mode: app categories &amp; minutes, quiz answers and stars.</string>
+    <string name="privacy_never">Never collected: parent phone use, messages, contacts, photos, location, or voice recordings.</string>
+    <string name="privacy_delete_btn">Delete all NaMoBo data</string>
+
+    <!-- Demo Panel -->
+    <string name="demo_title">Demo panel</string>
+    <string name="demo_fast_gap">Set popup gap to 1 min</string>
+    <string name="demo_seed_data">Seed 14 days of sample data</string>
+    <string name="demo_advance_7">Advance clock by 7 days &amp; compute level</string>
+    <string name="demo_reset_clock">Reset demo clock offset</string>
+    <string name="demo_open_break">Preview quiz popup now</string>
+    <string name="demo_open_read">Preview Reading Lab now</string>
+
+    <!-- Session Summary -->
+    <string name="summary_title">Session summary</string>
+    <string name="summary_duration">Duration: %1$d min</string>
+    <string name="summary_fun">App time: %1$d min</string>
+    <string name="summary_learning">Learning time: %1$d min</string>
+    <string name="summary_correct">Correct: %1$d / %2$d</string>
+    <string name="summary_stars">Stars earned: +%1$d</string>
+
+    <!-- Learning Popup & Reading Lab -->
+    <string name="break_almost">Almost! Try again.</string>
+    <string name="break_take_time">Take your time and listen carefully.</string>
+    <string name="break_listen">Listen</string>
+    <string name="break_speak">Speak</string>
+    <string name="break_listening">Listening…</string>
+    <string name="break_could_not_hear">Couldn\'t hear clearly. Tap your answer.</string>
+    <string name="break_done_title">Awesome job!</string>
+    <string name="break_nice_try_title">Good try! Let\'s learn it</string>
+    <string name="break_correct_answer_label">Correct answer</string>
+    <string name="break_remember_tip_label">Easy way to remember</string>
+    <string name="break_stars_earned">+%1$d stars</string>
+    <string name="break_back_video">Back to app</string>
+    <string name="break_next_item">Next</string>
+    <string name="break_draft_badge">draft</string>
+    <string name="ra_listen_first">Listen</string>
+    <string name="ra_your_turn">Read</string>
+    <string name="ra_stop_check">Done</string>
+    <string name="ra_checking">Checking…</string>
+    <string name="ra_need_mic">Allow microphone to use Reading Lab.</string>
+    <string name="ra_allow_mic">Allow mic</string>
+    <string name="ra_wonderful">Wonderful reading!</string>
+    <string name="ra_good_try">Good try! Tap any highlighted word to hear it.</string>
+    <string name="ra_keep_going">Nice effort! Let\'s continue to the next line.</string>
+    <string name="ra_help_title">Tap a word to hear it slowly, then press Read:</string>
+    <string name="ra_listen_again">Tap any highlighted word to hear how it sounds.</string>
+    <string name="ra_tip_prefix">Try saying: %1$s</string>
+    <string name="ra_continue">Continue</string>
+    <string name="ra_stars_earned">+%1$d stars</string>
+    <string name="overlay_break_title">Time for a quick question!</string>
+    <string name="overlay_break_subtitle">Solve 1 short question to keep using your app.</string>
+    <string name="overlay_break_start">Answer now</string>
+    <string name="overlay_not_allowed_title">This app isn\'t added to Kid Mode.</string>
+    <string name="overlay_go_to_apps">Go to apps</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+    <string name="draw_pick_color">Pick a color</string>
+    <string name="draw_undo">Undo</string>
+    <string name="draw_clear">Clear</string>
+    <string name="draw_done">Done!</string>
+    <string name="draw_canvas_cd">Drawing sketch pad</string>
+    <string name="draw_color_cd">Color %1$s</string>
+    <string name="draw_trace_hint">Trace the faint outline</string>
+    <string name="draw_match_pill">%1$d%% match</string>
+    <string name="draw_result_match">Tracing accuracy: %1$d%%</string>
+    <string name="draw_stars_5">Super tracer! Amazing job!</string>
+    <string name="draw_stars_4">Awesome tracing!</string>
+    <string name="draw_stars_3">Nice job! Keep tracing!</string>
+    <string name="draw_stars_2">Good try! Follow the dots closer.</string>
+    <string name="draw_stars_1">Keep practicing on the outline!</string>
+
+    <!-- Kolam UI & Hinglish Additions -->
+    <string name="lang_hinglish">Hinglish</string>
+    <string name="lang_sample_hi">चलो, सीखते हैं!</string>
+    <string name="lang_sample_en">Let\'s learn!</string>
+    <string name="lang_sample_hinglish">Chalo, seekhte hain!</string>
+    <string name="consent_sec_record_title">What we record, only in Kid Mode</string>
+    <string name="consent_sec_record_body">Which apps your child opens and for how long, quiz answers, age, class and chosen subjects.</string>
+    <string name="consent_sec_never_title">What we never record</string>
+    <string name="consent_sec_never_body">Anything outside Kid Mode, messages, contacts, photos, location or voice recordings.</string>
+    <string name="consent_sec_where_title">Where your data stays</string>
+    <string name="consent_sec_where_body">On this phone. If you link the parent page on the web, each child’s class and daily totals also go to our online database (run by Convex), without names. No ads. Never sold. Delete everything here in Settings → Privacy, and delete the online copy on the parent page.</string>
+    <string name="child_name_placeholder">For example, Aarav</string>
+    <string name="checklist_eyebrow">Screen habits</string>
+    <string name="checklist_helper">Your answers help NaMoBo choose the right popup plan.</string>
+    <string name="perm_needed">Needed</string>
+    <string name="apps_added_count">Apps added: %1$d</string>
+    <string name="all_set_tip_title">Parent tip</string>
+    <string name="all_set_tip_body">To open the Parent Hub from Kid Mode, press and hold the NaMoBo logo for 3 seconds.</string>
+    <string name="picker_subtitle">Tap your picture to start.</string>
+    <string name="kid_hello">Hello,</string>
+    <string name="kid_next_break_eyebrow">Next star break</string>
+    <string name="kid_break_in_mins">in %1$d minutes</string>
+    <string name="kid_break_soon">coming up soon!</string>
+    <string name="kid_play_lab_hint">Play a lab now for extra stars</string>
+    <string name="kid_labs_section">NaMoBo labs</string>
+    <string name="kid_learning_lab_sub">Maths · English · EVS</string>
+    <string name="kid_reading_lab_sub">Read aloud, earn stars</string>
+    <string name="kid_your_apps_section">Your apps</string>
+    <string name="gate_logo_label">NaMoBo</string>
+    <string name="gate_back_to_kid_mode">Back to Kid Mode</string>
+    <string name="gate_passkey_subtitle">The Parent Hub is for grown-ups.</string>
+    <string name="gate_settings_title">Opening the Parent Hub</string>
+    <string name="gate_settings_sub">In Kid Mode, hold the NaMoBo logo for 3 seconds</string>
+    <string name="break_reading_question">Reading the question…</string>
+    <string name="break_first_try_praise">Right on the first try!</string>
+    <string name="hub_stat_apps">Apps</string>
+    <string name="hub_stat_learning">Learning</string>
+    <string name="hub_stat_stars">Stars</string>
+    <string name="hub_early_estimate">Early estimate · based on %1$d day(s)</string>
+    <string name="settings_labs_title">Labs</string>
+    <string name="settings_popup_priority_title">Popup priority order</string>
+    <string name="settings_popup_priority_sub">Drag to reorder. The top category appears most often in popups.</string>
+    <string name="cat_quiz">Quiz</string>
+    <string name="cat_puzzle">Puzzle</string>
+    <string name="cat_read_aloud">Read Aloud</string>
+    <string name="cat_drawing">Drawing</string>
+    <string name="cat_weight_pct">%1$d%%</string>
+    <string name="cat_move_up">Move up</string>
+    <string name="cat_move_down">Move down</string>
+    <string name="privacy_collected_title">Collected only in Kid Mode</string>
+    <string name="privacy_collected_body">App categories and minutes, quiz answers and stars.</string>
+    <string name="privacy_never_title">Never collected</string>
+    <string name="privacy_never_body">Your own phone use, messages, contacts, photos, location or voice recordings.</string>
+    <string name="privacy_consent_line">Consent given by %1$s · version %2$d</string>
+    <string name="privacy_delete_warn">This removes every profile, score and setting from this phone. It cannot be undone.</string>
+    <!-- Parent page on the web -->
+    <string name="web_title">Parent page on the web</string>
+    <string name="web_soon">Coming soon. You’ll be able to see your child’s progress on the NaMoBo website.</string>
+    <string name="web_demo">Not available in demo mode, because demo data stays on this phone.</string>
+    <string name="web_intro">See progress from any browser. On the website, open Parents, tap “Link a phone” and type the code here. This sends each child’s class and daily totals: minutes, breaks, blocked app tries and stars. No names and no app names. Children are matched in the order you added them.</string>
+    <string name="web_linked">Linked. Last sent %1$s.</string>
+    <string name="web_linked_waiting">Linked. Nothing sent yet.</string>
+    <string name="web_code">8-letter code</string>
+    <string name="web_link">Link this phone</string>
+    <string name="web_send_now">Send now</string>
+    <string name="web_unlink">Stop sending from this phone</string>
+    <string name="web_bad_code">That code didn’t work. It may have expired, so make a new one on the website.</string>
+    <string name="web_offline">Couldn’t reach the website. Check the internet and try again.</string>
+</resources>

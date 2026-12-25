@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NaMoBo</string>
+    <string name="shortcut_start_kid_mode_short">किड मोड</string>
+    <string name="shortcut_start_kid_mode_long">किड मोड शुरू करें</string>
+    <string name="kid_mode_channel_name">किड मोड स्थिति</string>
+    <string name="kid_mode_notif_text">%1$s के लिए किड मोड चालू है</string>
+
+    <!-- Common -->
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_skip">छोड़ें</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_yes">हाँ</string>
+    <string name="action_no">नहीं</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="action_remove">हटाएँ</string>
+    <string name="demo_mode_banner">डेमो मोड · डेटा इसी फ़ोन में रहेगा</string>
+
+    <!-- Language -->
+    <string name="lang_title">अपनी भाषा चुनें</string>
+    <string name="lang_subtitle">इसे कभी भी सेटिंग्स में बदलें</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_english">English</string>
+
+    <!-- Welcome -->
+    <string name="welcome_card1_title">रोक नहीं — बेहतर स्क्रीन समय</string>
+    <string name="welcome_card1_body">बच्चे के ऐप्स के बीच छोटे प्रश्न पॉपअप आते हैं और सही कोशिश पर स्टार मिलते हैं।</string>
+    <string name="welcome_card2_title">गोपनीयता सबसे पहले</string>
+    <string name="welcome_card2_body">NaMoBo केवल किड मोड में काम करता है। आपके संदेश, फ़ोटो या ऑडियो कभी नहीं लिए जाते।</string>
+    <string name="welcome_card3_title">मुफ़्त और सुरक्षित</string>
+    <string name="welcome_card3_body">दिल्ली CBSE प्री-प्रेप से कक्षा 8 तक के अभ्यास के साथ। कॉल कभी ब्लॉक नहीं होती।</string>
+    <string name="welcome_get_started">शुरू करें</string>
+
+    <!-- Family Code -->
+    <string name="code_title">फैमिली कोड</string>
+    <string name="code_subtitle">अपना 4 अंकों का पायलट कोड डालें या डेमो मोड चुनें।</string>
+    <string name="code_label">4 अंकों का कोड</string>
+    <string name="code_hint">1234</string>
+    <string name="code_error">4 अंकों का सही कोड डालें</string>
+    <string name="code_use_demo">डेमो मोड में आगे बढ़ें</string>
+
+    <!-- Consent -->
+    <string name="consent_title">NaMoBo में आपका स्वागत है</string>
+    <string name="consent_body">NaMoBo किड मोड में छोटे सीखने वाले पॉपअप के ज़रिए स्क्रीन समय संतुलित करता है।\n\nक्या रिकॉर्ड होता है (केवल किड मोड में): कौन से ऐप और कितनी देर खुले, प्रश्नों के उत्तर, पढ़ने के अंक, उम्र, कक्षा और विषय।\n\nक्या कभी रिकॉर्ड नहीं होता: किड मोड के बाहर आपका फ़ोन उपयोग, संदेश, संपर्क, फ़ोटो, लोकेशन या आवाज़ की रिकॉर्डिंग।\n\nकोई विज्ञापन नहीं। आप सेटिंग्स → गोपनीयता में कभी भी सारा डेटा हटा सकते हैं।</string>
+    <string name="consent_parent_name">अभिभावक का नाम</string>
+    <string name="consent_relationship">रिश्ता</string>
+    <string name="rel_mother">माता</string>
+    <string name="rel_father">पिता</string>
+    <string name="rel_guardian">अभिभावक</string>
+    <string name="rel_other">अन्य</string>
+    <string name="rel_other_hint">कृपया लिखें</string>
+    <string name="consent_check_2">मैं किड मोड में उपरोक्त जानकारी दर्ज करने की सहमति देता/देती हूँ।</string>
+    <string name="consent_check_3">मैं कभी भी इसे बंद करके डेटा हटा सकता/सकती हूँ।</string>
+    <string name="consent_agree">मैं सहमत हूँ</string>
+
+    <!-- Passkey -->
+    <string name="passkey_create_title">पिन बनाएँ</string>
+    <string name="passkey_confirm_title">पिन दोबारा डालें</string>
+    <string name="passkey_create_subtitle">पैरेंट सेटिंग्स के लिए 4–6 अंकों का पिन चुनें।</string>
+    <string name="passkey_mismatch">पिन मेल नहीं खाए। फिर से कोशिश करें।</string>
+    <string name="passkey_enter_title">पिन डालें</string>
+    <string name="passkey_wrong">गलत पिन। %1$d कोशिश बाकी।</string>
+    <string name="passkey_locked">कई बार गलत पिन। %1$d सेकंड रुकें।</string>
+    <string name="passkey_forgot">पिन भूल गए?</string>
+
+    <!-- Child Profile -->
+    <string name="child_add_title">बच्चे की जानकारी</string>
+    <string name="child_name">नाम</string>
+    <string name="child_name_hint">केवल अक्षर लिखें</string>
+    <string name="child_avatar">अवतार चुनें</string>
+    <string name="child_age">उम्र</string>
+    <string name="child_dob_label">जन्म वर्ष और महीना</string>
+    <string name="child_birth_year">वर्ष</string>
+    <string name="child_birth_month">महीना</string>
+    <string name="child_select_year">वर्ष</string>
+    <string name="child_select_month">महीना</string>
+    <string name="child_state">राज्य</string>
+    <string name="child_class">कक्षा</string>
+    <string name="class_pre_prep">प्री-प्रेप</string>
+    <string name="class_1st">पहली कक्षा</string>
+    <string name="class_2nd">दूसरी कक्षा</string>
+    <string name="class_3rd">तीसरी कक्षा</string>
+    <string name="class_4th">चौथी कक्षा</string>
+    <string name="class_5th">पाँचवीं कक्षा</string>
+    <string name="class_6th">छठी कक्षा</string>
+    <string name="class_7th">सातवीं कक्षा</string>
+    <string name="class_8th">आठवीं कक्षा</string>
+    <string name="child_class_note">प्री-प्रेप से कक्षा 8 तक का CBSE अभ्यास।</string>
+    <string name="child_education_medium">पढ़ाई का माध्यम</string>
+    <string name="child_weak_subjects">जिन विषयों में अधिक अभ्यास चाहिए</string>
+    <string name="child_subject_search_hint">विषय खोजें (जैसे गणित, हिन्दी)</string>
+    <string name="child_optional_topics">वैकल्पिक फ़ोकस विषय</string>
+    <string name="subj_maths">गणित</string>
+    <string name="subj_english">अंग्रेज़ी</string>
+    <string name="subj_hindi">हिन्दी</string>
+    <string name="subj_evs">पर्यावरण</string>
+    <string name="subj_drawing">चित्रकला</string>
+
+    <!-- 8-question check -->
+    <string name="checklist_step8">प्रश्न %1$d / 8</string>
+    <string name="ans_never">कभी नहीं</string>
+    <string name="ans_sometimes">कभी-कभी</string>
+    <string name="ans_often">अक्सर</string>
+    <string name="ans_almost_always">लगभग हमेशा</string>
+    <string name="chk8_q1">फ़ोन बंद करने को कहने पर नाराज़ होता है या बहस करता है</string>
+    <string name="chk8_q2">बाहर खेलने की बजाय फ़ोन चुनता है</string>
+    <string name="chk8_q3">खाना खाते समय फ़ोन देखता है</string>
+    <string name="chk8_q4">सोने से ठीक पहले या बिस्तर पर फ़ोन देखता है</string>
+    <string name="chk8_q5">पढ़ाई या होमवर्क के लिए फ़ोन छोड़ना मुश्किल लगता है</string>
+    <string name="chk8_q6">दिन में कई बार फ़ोन माँगता है</string>
+    <string name="chk8_q7">वीडियो या रील देखते समय समय का ध्यान नहीं रहता</string>
+    <string name="chk8_q8">बिना फ़ोन के जल्दी बोर या बेचैन हो जाता है</string>
+
+    <!-- Level / Strategy -->
+    <string name="level_starting_title">शुरुआती योजना</string>
+    <string name="level_guide_note">बच्चे के उपयोग के अनुसार यह योजना अपने आप बदलती है।</string>
+    <string name="level_green">हरा</string>
+    <string name="level_yellow">पीला</string>
+    <string name="level_orange">नारंगी</string>
+    <string name="level_red">लाल</string>
+    <string name="tip_green">संतुलित आदत। पॉपअप कम और हल्के रहेंगे।</string>
+    <string name="tip_yellow">अच्छी शुरुआत। नियमित छोटे प्रश्न ध्यान बढ़ाते हैं।</string>
+    <string name="tip_orange">सक्रिय योजना। थोड़े जल्दी-जल्दी प्रश्न लंबे उपयोग को रोकेंगे।</string>
+    <string name="tip_red">फ़ोकस योजना। छोटे सीखने वाले पॉपअप धीरे-धीरे आदत सुधारेंगे।</string>
+    <string name="level_gap_info">वर्तमान अंतराल: हर %1$d मिनट में 1 पॉपअप</string>
+
+    <!-- Permissions Wizard -->
+    <string name="perm_title">अनुमतियाँ दें</string>
+    <string name="perm_simple_subtitle">पॉपअप सही से चलाने के लिए कुछ अनुमतियाँ चाहिए। एक बार टैप करें और हम एक-एक करके ले लेंगे।</string>
+    <string name="perm_allow_and_continue">अनुमति दें और आगे बढ़ें</string>
+    <string name="perm_tap_details">विवरण के लिए किसी भी अनुमति पर टैप करें</string>
+    <string name="perm_tap_info_hint">अधिक जानकारी के लिए किसी भी अनुमति पर टैप करें।</string>
+    <string name="perm_required">आवश्यक</string>
+    <string name="perm_optional">वैकल्पिक</string>
+    <string name="perm_granted">अनुमति मिल गई</string>
+    <string name="perm_grant_now">अनुमति दें</string>
+    <string name="perm_usage_title">उपयोग पहुँच (Usage access)</string>
+    <string name="perm_usage_desc">किड मोड में खुला ऐप पहचानने के लिए ज़रूरी है ताकि पॉपअप सही समय पर दिखें। बाहर का उपयोग कभी नहीं पढ़ा जाता।</string>
+    <string name="perm_usage_active_hint">सक्रिय · ऐप स्थिति सामान्य रूप से पढ़ी जा रही है (%1$d हालिया प्रविष्टियाँ)।</string>
+    <string name="perm_overlay_title">अन्य ऐप्स के ऊपर दिखाएँ</string>
+    <string name="perm_overlay_desc">आपके जोड़े गए ऐप्स के ऊपर छोटे प्रश्न पॉपअप दिखाने के लिए आवश्यक है।</string>
+    <string name="perm_notif_title">सूचनाएँ</string>
+    <string name="perm_notif_desc">किड मोड चलने पर एक शांत सूचना दिखाता है।</string>
+    <string name="perm_mic_title">माइक्रोफ़ोन</string>
+    <string name="perm_mic_desc">केवल रीडिंग लैब और बोलकर उत्तर देने के लिए। ऑडियो कभी सेव नहीं होता।</string>
+
+    <!-- Choose Apps -->
+    <string name="apps_title">ऐप्स चुनें</string>
+    <string name="apps_subtitle">किड मोड के लिए ऐप्स जोड़ें। रीडिंग लैब और लर्निंग लैब पहले से शामिल हैं।</string>
+    <string name="apps_search_hint">ऐप खोजें</string>
+    <string name="all_set_title">NaMoBo इस्तेमाल के लिए तैयार है!</string>
+    <string name="all_set_subtitle">%1$d सेकंड में बंद हो रहा है…</string>
+    <string name="all_set_close_now">अभी बंद करें</string>
+
+    <!-- Kid Picker & Home Tiles -->
+    <string name="picker_title">फ़ोन कौन इस्तेमाल कर रहा है?</string>
+    <string name="picker_both_together">दोनों साथ में</string>
+    <string name="tile_maths_lab">लर्निंग लैब</string>
+    <string name="tile_learning_lab">लर्निंग लैब</string>
+    <string name="tile_reading_lab">रीडिंग लैब</string>
+    <string name="subject_random">सभी विषय</string>
+
+    <!-- Parent Hub -->
+    <string name="parent_home_title">पैरेंट हब</string>
+    <string name="parent_end_kid_mode">किड मोड बंद करें</string>
+    <string name="parent_exit_hint">किड मोड पर लौटने के लिए 2 बार बैक दबाएँ।</string>
+    <string name="banner_missing_perm">पॉपअप चलाने के लिए %1$s की अनुमति दें।</string>
+    <string name="today_fun_mins">ऐप्स: %1$d मिनट</string>
+    <string name="today_learn_mins">सीखना: %1$d मिनट</string>
+    <string name="popup_freq_short">हर %1$d मिनट में 1 पॉपअप · आज %2$d</string>
+    <string name="report_and_analysis">रिपोर्ट और विश्लेषण</string>
+    <string name="add_another_child">बच्चा जोड़ें</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_apps">ऐप्स</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Report & Analysis / Improvement Score -->
+    <string name="report_title">%1$s</string>
+    <string name="improvement_score_title">सुधार स्कोर</string>
+    <string name="improvement_tap_hint">आँकड़े और पॉपअप रणनीति देखने के लिए टैप करें</string>
+    <string name="improvement_stats_title">आँकड़े और प्रगति</string>
+    <string name="tab_today">आज</string>
+    <string name="tab_week">इस सप्ताह</string>
+    <string name="report_fun_time">ऐप समय</string>
+    <string name="report_tap_apps_hint">हर ऐप का समय देखें</string>
+    <string name="report_per_app_title">ऐप के अनुसार समय</string>
+    <string name="report_no_app_usage">अभी कोई ऐप समय दर्ज नहीं है।</string>
+    <string name="report_less_than_min">&lt;1 मिनट</string>
+    <string name="report_learning_time">सीखने का समय</string>
+    <string name="report_popups_today">आज के पॉपअप</string>
+    <string name="report_interval_now">पॉपअप अंतराल</string>
+    <string name="report_popups_week_summary">पॉपअप: आज %1$d · इस सप्ताह %2$d</string>
+    <string name="report_first_try">पहली बार में सही</string>
+    <string name="report_read_aloud">पढ़ने की शुद्धता</string>
+    <string name="color_matrix_title">रंग ग्रेडिंग गाइड</string>
+    <string name="color_band_green">76–100 · अच्छी आदत · हर 30 मिनट में 1 पॉपअप</string>
+    <string name="color_band_yellow">51–75 · संतुलित · हर 20 मिनट में 1 पॉपअप</string>
+    <string name="color_band_orange">26–50 · सक्रिय योजना · हर 15 मिनट में 1 पॉपअप</string>
+    <string name="color_band_red">0–25 · ध्यान आवश्यक · हर 10 मिनट में 1 पॉपअप</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_popup_freq_title">पॉपअप आवृत्ति</string>
+    <string name="settings_popup_auto_desc">ऑटो (मॉडल द्वारा): हर %1$d मिनट में 1 पॉपअप</string>
+    <string name="settings_popup_manual_desc">कस्टम: हर %1$d मिनट में 1 पॉपअप</string>
+    <string name="settings_popup_common_note">सभी जोड़े गए ऐप्स के लिए एक साझा टाइमर चलता है।</string>
+    <string name="interval_auto">ऑटो</string>
+    <string name="interval_1m">1 मिनट</string>
+    <string name="interval_5m">5 मिनट</string>
+    <string name="interval_10m">10 मिनट</string>
+    <string name="interval_15m">15 मिनट</string>
+    <string name="interval_20m">20 मिनट</string>
+    <string name="interval_30m">30 मिनट</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_profiles_title">बच्चों की प्रोफ़ाइल</string>
+    <string name="settings_edit_profile">प्रोफ़ाइल बदलें</string>
+    <string name="settings_subjects_to_focus">फ़ोकस विषय</string>
+    <string name="settings_things_to_focus">ध्यान देने वाली चीज़ें</string>
+    <string name="settings_permissions">अनुमतियाँ और उपयोग पहुँच</string>
+    <string name="settings_apps">किड मोड के ऐप्स</string>
+    <string name="settings_privacy">गोपनीयता और डेटा</string>
+    <string name="settings_version">संस्करण %1$s</string>
+    <string name="privacy_title">गोपनीयता और डेटा</string>
+    <string name="privacy_collected">केवल किड मोड में: ऐप्स का समय, प्रश्न उत्तर, स्टार और पढ़ने के अंक।</string>
+    <string name="privacy_never">कभी नहीं: माता-पिता का फ़ोन उपयोग, संदेश, संपर्क, फ़ोटो, लोकेशन या आवाज़ रिकॉर्डिंग।</string>
+    <string name="privacy_delete_btn">सारा NaMoBo डेटा हटाएँ</string>
+
+    <!-- Demo Panel -->
+    <string name="demo_title">डेमो पैनल</string>
+    <string name="demo_fast_gap">पॉपअप अंतराल 1 मिनट करें</string>
+    <string name="demo_seed_data">14 दिन का नमूना डेटा भरें</string>
+    <string name="demo_advance_7">घड़ी 7 दिन आगे बढ़ाएँ</string>
+    <string name="demo_reset_clock">डेमो घड़ी रीसेट करें</string>
+    <string name="demo_open_break">प्रश्न पॉपअप देखें</string>
+    <string name="demo_open_read">रीडिंग लैब देखें</string>
+
+    <!-- Session Summary -->
+    <string name="summary_title">सत्र सारांश</string>
+    <string name="summary_duration">अवधि: %1$d मिनट</string>
+    <string name="summary_fun">ऐप समय: %1$d मिनट</string>
+    <string name="summary_learning">सीखना: %1$d मिनट</string>
+    <string name="summary_correct">सही: %1$d / %2$d</string>
+    <string name="summary_stars">स्टार मिले: +%1$d</string>
+
+    <!-- Learning Popup & Reading Lab -->
+    <string name="break_almost">लगभग सही! एक बार और कोशिश करें।</string>
+    <string name="break_take_time">आराम से पढ़ें और ध्यान से सुनें।</string>
+    <string name="break_listen">सुनें</string>
+    <string name="break_speak">बोलें</string>
+    <string name="break_listening">सुन रहा हूँ…</string>
+    <string name="break_could_not_hear">आवाज़ साफ़ नहीं आई। उत्तर पर टैप करें।</string>
+    <string name="break_done_title">शाबाश!</string>
+    <string name="break_nice_try_title">अच्छी कोशिश! चलो सीखते हैं</string>
+    <string name="break_correct_answer_label">सही उत्तर</string>
+    <string name="break_remember_tip_label">याद रखने का आसान तरीका</string>
+    <string name="break_stars_earned">+%1$d स्टार</string>
+    <string name="break_back_video">ऐप पर लौटें</string>
+    <string name="break_next_item">अगला</string>
+    <string name="break_draft_badge">ड्राफ्ट</string>
+    <string name="ra_listen_first">सुनें</string>
+    <string name="ra_your_turn">पढ़ें</string>
+    <string name="ra_stop_check">हो गया</string>
+    <string name="ra_checking">जाँच रहे हैं…</string>
+    <string name="ra_need_mic">रीडिंग लैब के लिए माइक्रोफ़ोन की अनुमति दें।</string>
+    <string name="ra_allow_mic">माइक की अनुमति दें</string>
+    <string name="ra_wonderful">बहुत अच्छा पढ़ा!</string>
+    <string name="ra_good_try">अच्छी कोशिश! सुनने के लिए रंगीन शब्द पर टैप करें।</string>
+    <string name="ra_keep_going">शाबाश कोशिश! अगली लाइन पढ़ते हैं।</string>
+    <string name="ra_help_title">धीरे सुनने के लिए शब्द पर टैप करें, फिर पढ़ें दबाएँ:</string>
+    <string name="ra_listen_again">सुनने के लिए किसी भी रंगीन शब्द पर टैप करें।</string>
+    <string name="ra_tip_prefix">ऐसे बोलें: %1$s</string>
+    <string name="ra_continue">आगे बढ़ें</string>
+    <string name="ra_stars_earned">+%1$d स्टार</string>
+    <string name="overlay_break_title">एक छोटे प्रश्न का समय!</string>
+    <string name="overlay_break_subtitle">ऐप जारी रखने के लिए 1 छोटा प्रश्न हल करें।</string>
+    <string name="overlay_break_start">अभी उत्तर दें</string>
+    <string name="overlay_not_allowed_title">यह ऐप किड मोड में नहीं जोड़ा गया है।</string>
+    <string name="overlay_go_to_apps">ऐप्स पर जाएँ</string>
+    <string name="diff_easy">आसान</string>
+    <string name="diff_medium">मध्यम</string>
+    <string name="diff_hard">कठिन</string>
+    <string name="draw_pick_color">रंग चुनें</string>
+    <string name="draw_undo">पीछे</string>
+    <string name="draw_clear">साफ़ करें</string>
+    <string name="draw_done">हो गया!</string>
+    <string name="draw_canvas_cd">चित्र बनाने का पैड</string>
+    <string name="draw_color_cd">रंग %1$s</string>
+    <string name="draw_trace_hint">हल्की रेखा पर ट्रेस करें</string>
+    <string name="draw_match_pill">%1$d%% मिलान</string>
+    <string name="draw_result_match">ट्रेसिंग शुद्धता: %1$d%%</string>
+    <string name="draw_stars_5">कमाल ट्रेसिंग! शाबाश!</string>
+    <string name="draw_stars_4">बहुत बढ़िया ट्रेसिंग!</string>
+    <string name="draw_stars_3">अच्छा किया! अभ्यास जारी रखें!</string>
+    <string name="draw_stars_2">अच्छी कोशिश! रेखा के पास बनाएँ।</string>
+    <string name="draw_stars_1">हल्की रेखा पर फिर से प्रयास करें!</string>
+
+    <!-- Kolam UI & Hinglish Additions -->
+    <string name="lang_hinglish">Hinglish</string>
+    <string name="lang_sample_hi">चलो, सीखते हैं!</string>
+    <string name="lang_sample_en">Let\'s learn!</string>
+    <string name="lang_sample_hinglish">Chalo, seekhte hain!</string>
+    <string name="consent_sec_record_title">हम क्या दर्ज करते हैं (केवल किड मोड में)</string>
+    <string name="consent_sec_record_body">कौन से ऐप कितनी देर खुले, प्रश्न उत्तर, पढ़ने के अंक, उम्र, कक्षा और चुने गए विषय।</string>
+    <string name="consent_sec_never_title">हम क्या कभी दर्ज नहीं करते</string>
+    <string name="consent_sec_never_body">किड मोड के बाहर का उपयोग, संदेश, संपर्क, फ़ोटो, लोकेशन या आवाज़ की रिकॉर्डिंग।</string>
+    <string name="consent_sec_where_title">आपका डेटा कहाँ रहता है</string>
+    <string name="consent_sec_where_body">इसी फ़ोन पर। अगर आप वेब का अभिभावक पेज जोड़ते हैं, तो हर बच्चे की कक्षा और रोज़ का कुल, बिना नाम के, हमारे ऑनलाइन डेटाबेस (Convex) में भी जाता है। कोई विज्ञापन नहीं। डेटा कभी बेचा नहीं जाता। यहाँ का डेटा सेटिंग्स → गोपनीयता में और ऑनलाइन कॉपी अभिभावक पेज पर हटाएँ।</string>
+    <string name="child_name_placeholder">जैसे, आरव</string>
+    <string name="checklist_eyebrow">स्क्रीन की आदतें</string>
+    <string name="checklist_helper">आपके उत्तर NaMoBo को सही पॉपअप योजना चुनने में मदद करते हैं।</string>
+    <string name="perm_needed">ज़रूरी</string>
+    <string name="apps_added_count">%1$d ऐप जोड़े गए</string>
+    <string name="all_set_tip_title">अभिभावक सुझाव</string>
+    <string name="all_set_tip_body">किड मोड से पैरेंट हब खोलने के लिए नीचे NaMoBo लोगो को 3 सेकंड तक दबाकर रखें।</string>
+    <string name="picker_subtitle">शुरू करने के लिए अपनी तस्वीर पर टैप करो।</string>
+    <string name="kid_hello">नमस्ते,</string>
+    <string name="kid_next_break_eyebrow">अगला स्टार ब्रेक</string>
+    <string name="kid_break_in_mins">%1$d मिनट में</string>
+    <string name="kid_break_soon">जल्द आ रहा है!</string>
+    <string name="kid_play_lab_hint">ज़्यादा स्टार के लिए अभी लैब खेलो</string>
+    <string name="kid_labs_section">NaMoBo लैब्स</string>
+    <string name="kid_learning_lab_sub">गणित · अंग्रेज़ी · हिन्दी · EVS</string>
+    <string name="kid_reading_lab_sub">ज़ोर से पढ़ो, स्टार कमाओ</string>
+    <string name="kid_your_apps_section">तुम्हारे ऐप्स</string>
+    <string name="gate_logo_label">NaMoBo</string>
+    <string name="gate_back_to_kid_mode">किड मोड पर लौटें</string>
+    <string name="gate_passkey_subtitle">पैरेंट हब केवल बड़ों के लिए है।</string>
+    <string name="gate_settings_title">पैरेंट हब कैसे खोलें</string>
+    <string name="gate_settings_sub">किड मोड में NaMoBo लोगो को 3 सेकंड दबाकर रखें</string>
+    <string name="break_reading_question">प्रश्न पढ़ा जा रहा है…</string>
+    <string name="break_first_try_praise">पहली ही बार में सही!</string>
+    <string name="hub_stat_apps">ऐप्स</string>
+    <string name="hub_stat_learning">सीखना</string>
+    <string name="hub_stat_stars">स्टार</string>
+    <string name="hub_early_estimate">प्रारंभिक अनुमान · %1$d दिन के आधार पर</string>
+    <string name="settings_labs_title">लैब्स</string>
+    <string name="settings_popup_priority_title">पॉपअप प्राथमिकता क्रम</string>
+    <string name="settings_popup_priority_sub">खींचकर क्रम बदलें। ऊपर वाली श्रेणी पॉपअप में सबसे ज़्यादा दिखेगी।</string>
+    <string name="cat_quiz">क्विज़</string>
+    <string name="cat_puzzle">पहेली</string>
+    <string name="cat_read_aloud">पढ़ना</string>
+    <string name="cat_drawing">चित्रकला</string>
+    <string name="cat_weight_pct">%1$d%%</string>
+    <string name="cat_move_up">ऊपर करें</string>
+    <string name="cat_move_down">नीचे करें</string>
+    <string name="privacy_collected_title">केवल किड मोड में संग्रहित</string>
+    <string name="privacy_collected_body">ऐप श्रेणियाँ और मिनट, क्विज़ उत्तर, स्टार और पढ़ने के अंक।</string>
+    <string name="privacy_never_title">कभी संग्रहित नहीं</string>
+    <string name="privacy_never_body">आपका अपना फ़ोन उपयोग, संदेश, संपर्क, फ़ोटो, लोकेशन या आवाज़ रिकॉर्डिंग।</string>
+    <string name="privacy_consent_line">सहमति: %1$s · संस्करण %2$d</string>
+    <string name="privacy_delete_warn">इससे इस फ़ोन से सभी प्रोफ़ाइल, स्कोर और सेटिंग्स हमेशा के लिए हट जाएँगी।</string>
+    <!-- Parent page on the web -->
+    <string name="web_title">वेब पर अभिभावक पेज</string>
+    <string name="web_soon">जल्द आ रहा है। आप NaMoBo वेबसाइट पर बच्चे की प्रगति देख सकेंगे।</string>
+    <string name="web_demo">डेमो मोड में उपलब्ध नहीं है, क्योंकि डेमो डेटा इसी फ़ोन पर रहता है।</string>
+    <string name="web_intro">किसी भी ब्राउज़र से प्रगति देखें। वेबसाइट पर Parents खोलें, “Link a phone” दबाएँ और कोड यहाँ लिखें। इससे हर बच्चे की कक्षा और रोज़ का कुल भेजा जाता है: मिनट, ब्रेक, रोके गए ऐप और स्टार। कोई नाम या ऐप का नाम नहीं। बच्चे उसी क्रम में जुड़ते हैं जिसमें आपने उन्हें जोड़ा था।</string>
+    <string name="web_linked">जुड़ा हुआ है। पिछली बार भेजा: %1$s</string>
+    <string name="web_linked_waiting">जुड़ा हुआ है। अभी कुछ नहीं भेजा गया।</string>
+    <string name="web_code">8 अक्षरों का कोड</string>
+    <string name="web_link">यह फ़ोन जोड़ें</string>
+    <string name="web_send_now">अभी भेजें</string>
+    <string name="web_unlink">इस फ़ोन से भेजना बंद करें</string>
+    <string name="web_bad_code">यह कोड नहीं चला। हो सकता है इसका समय निकल गया हो, वेबसाइट पर नया कोड बनाएँ।</string>
+    <string name="web_offline">वेबसाइट तक नहीं पहुँच सके। इंटरनेट देखें और फिर कोशिश करें।</string>
+</resources>

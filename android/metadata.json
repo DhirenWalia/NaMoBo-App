@@ -1,0 +1,6 @@
+{
+  "name": "NaMoBo",
+  "description": "Free, privacy-first Kid Mode for Indian families that turns phone time into gentle learning breaks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

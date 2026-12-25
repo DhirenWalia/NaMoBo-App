@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NaMoBo</string>
+    <string name="shortcut_start_kid_mode_short">Kid Mode</string>
+    <string name="shortcut_start_kid_mode_long">Kid Mode shuru karein</string>
+    <string name="kid_mode_channel_name">Kid Mode Status</string>
+    <string name="kid_mode_notif_text">%1$s ke liye Kid Mode chalu hai</string>
+
+    <!-- Common -->
+    <string name="action_continue">Aage badhein</string>
+    <string name="action_back">Peeche</string>
+    <string name="action_skip">Skip karein</string>
+    <string name="action_done">Ho gaya</string>
+    <string name="action_save">Save karein</string>
+    <string name="action_cancel">Cancel karein</string>
+    <string name="action_yes">Haan</string>
+    <string name="action_no">Nahi</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Hatayein</string>
+    <string name="demo_mode_banner">Demo mode · Data sirf is phone mein rahega</string>
+
+    <!-- Language -->
+    <string name="lang_title">Apni bhasha chunein</string>
+    <string name="lang_subtitle">Settings mein kabhi bhi badal sakte hain</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hinglish">Hinglish</string>
+    <string name="lang_sample_hi">चलो, सीखते हैं!</string>
+    <string name="lang_sample_en">Let\'s learn!</string>
+    <string name="lang_sample_hinglish">Chalo, seekhte hain!</string>
+
+    <!-- Welcome -->
+    <string name="welcome_card1_title">Rok nahi — smarter screen time</string>
+    <string name="welcome_card1_body">Bacche ke apps ke beech chhote quiz popup aate hain aur koshish par stars milte hain.</string>
+    <string name="welcome_card2_title">Privacy sabse pehle</string>
+    <string name="welcome_card2_body">NaMoBo sirf Kid Mode mein kaam karta hai. Aapka phone use, messages, photos ya audio kabhi nahi liye jaate.</string>
+    <string name="welcome_card3_title">Free aur ad-free</string>
+    <string name="welcome_card3_body">Indian families ke liye Delhi CBSE Pre-Prep se Class 8 tak ki practice. Calls kabhi block nahi hoti.</string>
+    <string name="welcome_get_started">Shuru karein</string>
+
+    <!-- Family Code -->
+    <string name="code_title">Family code</string>
+    <string name="code_subtitle">Apna 4-digit pilot code daalein, ya demo mode mein aage badhein.</string>
+    <string name="code_label">4-digit code</string>
+    <string name="code_hint">1234</string>
+    <string name="code_error">Sahi 4-digit code daalein</string>
+    <string name="code_use_demo">Demo mode mein aage badhein</string>
+
+    <!-- Consent -->
+    <string name="consent_title">NaMoBo mein swagat hai</string>
+    <string name="consent_body">NaMoBo Kid Mode ke dauran chhote learning popups se screen time balance karta hai.</string>
+    <string name="consent_sec_record_title">Hum kya record karte hain (sirf Kid Mode mein)</string>
+    <string name="consent_sec_record_body">Baccha kaunse apps kitni der kholta hai, quiz answers, reading scores, umar, class aur chosen subjects.</string>
+    <string name="consent_sec_never_title">Hum kya kabhi record nahi karte</string>
+    <string name="consent_sec_never_body">Kid Mode ke bahar ka phone use, messages, contacts, photos, location ya voice recordings.</string>
+    <string name="consent_sec_where_title">Aapka data kahan rehta hai</string>
+    <string name="consent_sec_where_body">Isi phone par. Agar aap web ka parent page link karte hain, to har bacche ki class aur roz ka total, bina naam ke, hamare online database (Convex) mein bhi jaata hai. Koi ads nahi. Data kabhi nahi becha jaata. Yahan ka data Settings → Privacy mein, aur online copy parent page par delete karein.</string>
+    <string name="consent_parent_name">Parent ka naam</string>
+    <string name="consent_relationship">Rishta</string>
+    <string name="rel_mother">Maa</string>
+    <string name="rel_father">Papa</string>
+    <string name="rel_guardian">Guardian</string>
+    <string name="rel_other">Anya</string>
+    <string name="rel_other_hint">Kripya likhein</string>
+    <string name="consent_check_2">Main Kid Mode ke dauran upar di gayi jankari record karne se sehmat hoon.</string>
+    <string name="consent_check_3">Main samajhta/samajhti hoon ki main kabhi bhi data delete kar sakta/sakti hoon.</string>
+    <string name="consent_agree">Main sehmat hoon</string>
+
+    <!-- Passkey -->
+    <string name="passkey_create_title">Passkey banayein</string>
+    <string name="passkey_confirm_title">Passkey confirm karein</string>
+    <string name="passkey_create_subtitle">Parent Hub kholne ke liye 4 se 6 digits chunein.</string>
+    <string name="passkey_mismatch">Digits match nahi hue. Dobara koshish karein.</string>
+    <string name="passkey_enter_title">Passkey daalein</string>
+    <string name="passkey_wrong">Galat passkey. %1$d tries bache hain.</string>
+    <string name="passkey_locked">Bahut zyada tries. %1$d second rukein.</string>
+    <string name="passkey_forgot">Passkey bhool gaye?</string>
+
+    <!-- Child Profile -->
+    <string name="child_add_title">Child profile</string>
+    <string name="child_name">Bacche ka naam</string>
+    <string name="child_name_hint">Sirf letters</string>
+    <string name="child_name_placeholder">Jaise, Aarav</string>
+    <string name="child_avatar">Avatar chunein</string>
+    <string name="child_age">Umar</string>
+    <string name="child_dob_label">Janm saal aur mahina</string>
+    <string name="child_birth_year">Saal</string>
+    <string name="child_birth_month">Mahina</string>
+    <string name="child_select_year">Saal</string>
+    <string name="child_select_month">Mahina</string>
+    <string name="child_state">State</string>
+    <string name="child_class">Class</string>
+    <string name="class_pre_prep">Pre-Prep</string>
+    <string name="class_1st">Class 1</string>
+    <string name="class_2nd">Class 2</string>
+    <string name="class_3rd">Class 3</string>
+    <string name="class_4th">Class 4</string>
+    <string name="class_5th">Class 5</string>
+    <string name="class_6th">Class 6</string>
+    <string name="class_7th">Class 7</string>
+    <string name="class_8th">Class 8</string>
+    <string name="child_class_note">Pre-Prep se Class 8 tak ki Delhi CBSE practice.</string>
+    <string name="child_education_medium">Padhai ka medium</string>
+    <string name="child_weak_subjects">Jin subjects mein zyada practice chahiye</string>
+    <string name="child_subject_search_hint">Subject khojein (Maths, Hindi…)</string>
+    <string name="child_optional_topics">Focus topics (optional)</string>
+    <string name="subj_maths">Maths</string>
+    <string name="subj_english">English</string>
+    <string name="subj_hindi">Hindi</string>
+    <string name="subj_evs">EVS</string>
+    <string name="subj_drawing">Drawing</string>
+
+    <!-- 8-question check -->
+    <string name="checklist_eyebrow">Screen habits</string>
+    <string name="checklist_helper">Aapke answers NaMoBo ko sahi popup plan chunne mein madad karte hain.</string>
+    <string name="checklist_step8">Sawaal %1$d / 8</string>
+    <string name="ans_never">Kabhi nahi</string>
+    <string name="ans_sometimes">Kabhi-kabhi</string>
+    <string name="ans_often">Aksar</string>
+    <string name="ans_almost_always">Lagbhag hamesha</string>
+    <string name="chk8_q1">Phone band karne bolne par naraz hota hai ya behas karta hai</string>
+    <string name="chk8_q2">Bahar khelne ya doston ki jagah phone chunta hai</string>
+    <string name="chk8_q3">Khana khate waqt phone dekhta hai</string>
+    <string name="chk8_q4">Sone se pehle ya bistar par phone chalata hai</string>
+    <string name="chk8_q5">Homework ya padhai ke liye phone rakhna mushkil lagta hai</string>
+    <string name="chk8_q6">Din mein kai baar phone maangta hai</string>
+    <string name="chk8_q7">Videos ya reels dekhte waqt time bhool jaata hai</string>
+    <string name="chk8_q8">Bina screen ke jaldi bore ya bechain ho jaata hai</string>
+
+    <!-- Level / Strategy -->
+    <string name="level_starting_title">Shuruati plan</string>
+    <string name="level_guide_note">NaMoBo usage seekhkar is plan ko apne aap adjust karta hai.</string>
+    <string name="level_green">Green</string>
+    <string name="level_yellow">Yellow</string>
+    <string name="level_orange">Orange</string>
+    <string name="level_red">Red</string>
+    <string name="tip_green">Achhi aadat! Popups halke aur mazedaar rahenge.</string>
+    <string name="tip_yellow">Balanced plan. Regular chhote quizzes focus badhate hain.</string>
+    <string name="tip_orange">Active plan. Thode jaldi quizzes lamba scrolling break karte hain.</string>
+    <string name="tip_red">Focus plan. Chhote learning popups dheere-dheere aadat sudhaarte hain.</string>
+    <string name="level_gap_info">Abhi ka plan: har %1$d min mein 1 popup</string>
+
+    <!-- Permissions Wizard -->
+    <string name="perm_title">Permissions allow karein</string>
+    <string name="perm_simple_subtitle">Learning popups ke liye kuch zaroori permissions chahiye. Details ke liye kisi par bhi tap karein.</string>
+    <string name="perm_allow_and_continue">Allow &amp; continue</string>
+    <string name="perm_tap_details">Details ke liye tap karein</string>
+    <string name="perm_tap_info_hint">Details ke liye kisi bhi permission par tap karein.</string>
+    <string name="perm_required">Zaroori</string>
+    <string name="perm_optional">Optional</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_needed">Needed</string>
+    <string name="perm_grant_now">Allow karein</string>
+    <string name="perm_usage_title">Usage access</string>
+    <string name="perm_usage_desc">Kid Mode mein kaunsa app khula hai yeh dekhkar sahi samay par popup dikhata hai. Bahar ka use kabhi nahi padha jaata.</string>
+    <string name="perm_usage_active_hint">Active · App status sahi se padh raha hai (%1$d entries).</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Aapke chune gaye apps ke upar chhote quiz aur puzzle popups dikhane ke liye.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Kid Mode chalu hone par ek quiet status icon dikhata hai.</string>
+    <string name="perm_mic_title">Microphone</string>
+    <string name="perm_mic_desc">Sirf Reading Lab aur bolkar answer dene ke liye. Audio kabhi save ya upload nahi hota.</string>
+
+    <!-- Choose Apps -->
+    <string name="apps_title">Apps chunein</string>
+    <string name="apps_subtitle">Kid Mode ke liye apps add karein. Learning Lab aur Reading Lab hamesha shamil hain.</string>
+    <string name="apps_search_hint">Search apps</string>
+    <string name="apps_added_count">%1$d apps added</string>
+    <string name="all_set_title">NaMoBo bilkul taiyaar hai!</string>
+    <string name="all_set_subtitle">%1$d s mein band ho raha hai…</string>
+    <string name="all_set_close_now">Abhi band karein</string>
+    <string name="all_set_tip_title">Parent tip</string>
+    <string name="all_set_tip_body">Kid Mode se Parent Hub kholne ke liye NaMoBo logo ko 3 second tak daba kar rakhein.</string>
+
+    <!-- Kid Picker & Home Tiles -->
+    <string name="picker_title">Phone kaun use kar raha hai?</string>
+    <string name="picker_subtitle">Shuru karne ke liye apni picture tap karo.</string>
+    <string name="picker_both_together">Dono saath mein</string>
+    <string name="kid_hello">Hello,</string>
+    <string name="kid_next_break_eyebrow">Agla star break</string>
+    <string name="kid_break_in_mins">%1$d minute mein</string>
+    <string name="kid_break_soon">bas aane hi wala hai!</string>
+    <string name="kid_play_lab_hint">Extra stars ke liye abhi lab khelo</string>
+    <string name="kid_labs_section">NaMoBo labs</string>
+    <string name="kid_learning_lab_sub">Maths · English · Hindi · EVS</string>
+    <string name="kid_reading_lab_sub">Bolkar padho, stars kamao</string>
+    <string name="kid_your_apps_section">Tumhare apps</string>
+    <string name="tile_maths_lab">Learning Lab</string>
+    <string name="tile_learning_lab">Learning Lab</string>
+    <string name="tile_reading_lab">Reading Lab</string>
+    <string name="subject_random">Random</string>
+    <string name="gate_logo_label">NaMoBo</string>
+    <string name="gate_back_to_kid_mode">Kid Mode par laut jayein</string>
+    <string name="gate_passkey_subtitle">Parent Hub sirf badon ke liye hai.</string>
+    <string name="gate_settings_title">Parent Hub kaise kholein</string>
+    <string name="gate_settings_sub">Kid Mode mein NaMoBo logo ko 3 second daba kar rakhein</string>
+
+    <!-- Parent Hub -->
+    <string name="parent_home_title">Parent Hub</string>
+    <string name="parent_end_kid_mode">Kid Mode band karein</string>
+    <string name="parent_exit_hint">Kid Mode par lautne ke liye Back 2 baar dabayein.</string>
+    <string name="banner_missing_perm">Popups chalane ke liye %1$s allow karein.</string>
+    <string name="today_fun_mins">Apps: %1$d min</string>
+    <string name="today_learn_mins">Learn: %1$d min</string>
+    <string name="popup_freq_short">Har %1$d min mein 1 popup · aaj %2$d</string>
+    <string name="report_and_analysis">Report aur analysis</string>
+    <string name="add_another_child">Add child</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_settings">Settings</string>
+    <string name="hub_stat_apps">Apps</string>
+    <string name="hub_stat_learning">Learning</string>
+    <string name="hub_stat_stars">Stars</string>
+    <string name="hub_early_estimate">Shuruati estimate · %1$d din ke basis par</string>
+
+    <!-- Report & Analysis -->
+    <string name="report_title">%1$s</string>
+    <string name="improvement_score_title">Improvement score</string>
+    <string name="improvement_tap_hint">Stats aur popup plan ke liye tap karein</string>
+    <string name="improvement_stats_title">Stats aur progress</string>
+    <string name="tab_today">Aaj</string>
+    <string name="tab_week">Is hafte</string>
+    <string name="report_fun_time">App time</string>
+    <string name="report_tap_apps_hint">Har app ka time dekhein</string>
+    <string name="report_per_app_title">Time by app</string>
+    <string name="report_no_app_usage">Abhi koi app time record nahi hua hai.</string>
+    <string name="report_less_than_min">&lt;1 min</string>
+    <string name="report_learning_time">Learning time</string>
+    <string name="report_popups_today">Aaj ke popups</string>
+    <string name="report_interval_now">Popup gap</string>
+    <string name="report_popups_week_summary">Popups: aaj %1$d · is hafte %2$d</string>
+    <string name="report_first_try">Pehli try mein sahi</string>
+    <string name="report_read_aloud">Reading accuracy</string>
+    <string name="color_matrix_title">Colour grading guide</string>
+    <string name="color_band_green">76–100 · Healthy habits · har 30 min mein 1 popup</string>
+    <string name="color_band_yellow">51–75 · Balanced · har 20 min mein 1 popup</string>
+    <string name="color_band_orange">26–50 · Active plan · har 15 min mein 1 popup</string>
+    <string name="color_band_red">0–25 · Needs focus · har 10 min mein 1 popup</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_popup_freq_title">Popup frequency</string>
+    <string name="settings_popup_auto_desc">Auto: har %1$d min mein 1 popup</string>
+    <string name="settings_popup_manual_desc">Custom: har %1$d min mein 1 popup</string>
+    <string name="settings_popup_common_note">Sabhi added apps ke liye ek hi shared timer.</string>
+    <string name="interval_auto">Auto</string>
+    <string name="interval_1m">1 min</string>
+    <string name="interval_5m">5 min</string>
+    <string name="interval_10m">10 min</string>
+    <string name="interval_15m">15 min</string>
+    <string name="interval_20m">20 min</string>
+    <string name="interval_30m">30 min</string>
+    <string name="settings_labs_title">Labs</string>
+    <string name="settings_popup_priority_title">Popup priority order</string>
+    <string name="settings_popup_priority_sub">Drag karke order badlein. Top category popups mein sabse zyada aayegi.</string>
+    <string name="cat_quiz">Quiz</string>
+    <string name="cat_puzzle">Puzzle</string>
+    <string name="cat_read_aloud">Read Aloud</string>
+    <string name="cat_drawing">Drawing</string>
+    <string name="cat_weight_pct">%1$d%%</string>
+    <string name="cat_move_up">Upar le jayein</string>
+    <string name="cat_move_down">Neeche le jayein</string>
+    <string name="settings_language">Bhasha</string>
+    <string name="settings_profiles_title">Child profiles</string>
+    <string name="settings_edit_profile">Edit profile</string>
+    <string name="settings_subjects_to_focus">Subjects to focus on</string>
+    <string name="settings_things_to_focus">Topics to focus on</string>
+    <string name="settings_permissions">Permissions aur usage access</string>
+    <string name="settings_apps">Kid Mode apps</string>
+    <string name="settings_privacy">Privacy aur data</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="privacy_title">Privacy aur data</string>
+    <string name="privacy_collected">Collected only in Kid Mode: app categories aur minutes, quiz answers, stars aur reading scores.</string>
+    <string name="privacy_never">Never collected: aapka phone use, messages, contacts, photos, location ya voice recordings.</string>
+    <string name="privacy_collected_title">Sirf Kid Mode mein collect hota hai</string>
+    <string name="privacy_collected_body">App categories aur minutes, quiz answers, stars aur reading scores.</string>
+    <string name="privacy_never_title">Kabhi collect nahi hota</string>
+    <string name="privacy_never_body">Aapka apna phone use, messages, contacts, photos, location ya voice recordings.</string>
+    <string name="privacy_consent_line">Consent by %1$s · version %2$d</string>
+    <string name="privacy_delete_warn">Isse is phone se saare profiles, scores aur settings hat jayenge. Yeh wapas nahi aa sakte.</string>
+    <string name="privacy_delete_btn">Delete all NaMoBo data</string>
+
+    <!-- Demo Panel -->
+    <string name="demo_title">Demo panel</string>
+    <string name="demo_fast_gap">Popup gap 1 min karein</string>
+    <string name="demo_seed_data">14 din ka sample data dalein</string>
+    <string name="demo_advance_7">Clock 7 din aage badhayein</string>
+    <string name="demo_reset_clock">Demo clock reset karein</string>
+    <string name="demo_open_break">Abhi quiz popup dekhein</string>
+    <string name="demo_open_read">Abhi Reading Lab dekhein</string>
+
+    <!-- Session Summary -->
+    <string name="summary_title">Session summary</string>
+    <string name="summary_duration">Duration: %1$d min</string>
+    <string name="summary_fun">App time: %1$d min</string>
+    <string name="summary_learning">Learning time: %1$d min</string>
+    <string name="summary_correct">Sahi: %1$d / %2$d</string>
+    <string name="summary_stars">Stars mile: +%1$d</string>
+
+    <!-- Learning Popup & Reading Lab -->
+    <string name="break_almost">Almost! Dobara try karo.</string>
+    <string name="break_take_time">Aaram se padho aur dhyan se suno.</string>
+    <string name="break_listen">Suno</string>
+    <string name="break_speak">Bolo</string>
+    <string name="break_listening">Sun raha hoon…</string>
+    <string name="break_reading_question">Sawaal padh raha hoon…</string>
+    <string name="break_could_not_hear">Awaaz saaf nahi aayi. Answer tap karo.</string>
+    <string name="break_done_title">Great job!</string>
+    <string name="break_first_try_praise">Pehli hi try mein sahi!</string>
+    <string name="break_nice_try_title">Good try! Chalo seekhte hain</string>
+    <string name="break_correct_answer_label">Sahi jawab</string>
+    <string name="break_remember_tip_label">Yaad rakhne ka aasaan tarika</string>
+    <string name="break_stars_earned">+%1$d stars</string>
+    <string name="break_back_video">App par wapas</string>
+    <string name="break_next_item">Next</string>
+    <string name="break_draft_badge">draft</string>
+    <string name="ra_listen_first">Suno</string>
+    <string name="ra_your_turn">Padho</string>
+    <string name="ra_stop_check">Done</string>
+    <string name="ra_checking">Check kar raha hoon…</string>
+    <string name="ra_need_mic">Reading Lab ke liye mic allow karo.</string>
+    <string name="ra_allow_mic">Allow mic</string>
+    <string name="ra_wonderful">Bahut badhiya padha!</string>
+    <string name="ra_good_try">Good try! Sunne ke liye highlighted word tap karo.</string>
+    <string name="ra_keep_going">Shabash koshish! Agli line padhte hain.</string>
+    <string name="ra_help_title">Word dheere sunne ke liye tap karo, phir Padho dabao:</string>
+    <string name="ra_listen_again">Sunne ke liye kisi bhi highlighted word ko tap karo.</string>
+    <string name="ra_tip_prefix">Aise bolo: %1$s</string>
+    <string name="ra_continue">Continue</string>
+    <string name="ra_stars_earned">+%1$d stars</string>
+    <string name="overlay_break_title">Chhote sawaal ka time!</string>
+    <string name="overlay_break_subtitle">App chalane ke liye 1 chhota sawaal solve karo.</string>
+    <string name="overlay_break_start">Abhi jawab do</string>
+    <string name="overlay_not_allowed_title">Yeh app Kid Mode mein add nahi hai.</string>
+    <string name="overlay_go_to_apps">Apps par jayein</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+    <string name="draw_pick_color">Rang chuno</string>
+    <string name="draw_undo">Undo</string>
+    <string name="draw_clear">Clear</string>
+    <string name="draw_done">Done!</string>
+    <string name="draw_canvas_cd">Drawing sketch pad</string>
+    <string name="draw_color_cd">Rang %1$s</string>
+    <string name="draw_trace_hint">Halki line par trace karo</string>
+    <string name="draw_match_pill">%1$d%% match</string>
+    <string name="draw_result_match">Tracing accuracy: %1$d%%</string>
+    <string name="draw_stars_5">Super tracer! Kamaal kar diya!</string>
+    <string name="draw_stars_4">Awesome tracing!</string>
+    <string name="draw_stars_3">Nice job! Trace karte raho!</string>
+    <string name="draw_stars_2">Good try! Dots ke paas draw karo.</string>
+    <string name="draw_stars_1">Outline par phir se practice karo!</string>
+    <!-- Parent page on the web -->
+    <string name="web_title">Web par parent page</string>
+    <string name="web_soon">Jald aa raha hai. Aap NaMoBo website par bacche ki progress dekh sakenge.</string>
+    <string name="web_demo">Demo mode mein available nahi hai, kyunki demo data isi phone par rehta hai.</string>
+    <string name="web_intro">Kisi bhi browser se progress dekhein. Website par Parents kholein, “Link a phone” dabayein aur code yahan likhein. Isse har bacche ki class aur roz ka total bheja jaata hai: minutes, breaks, blocked app tries aur stars. Koi naam ya app ka naam nahi. Bacche usi order mein judte hain jismein aapne unhe add kiya tha.</string>
+    <string name="web_linked">Linked. Pichhli baar bheja: %1$s</string>
+    <string name="web_linked_waiting">Linked. Abhi kuch nahi bheja gaya.</string>
+    <string name="web_code">8 letters ka code</string>
+    <string name="web_link">Yeh phone link karein</string>
+    <string name="web_send_now">Abhi bhejein</string>
+    <string name="web_unlink">Is phone se bhejna band karein</string>
+    <string name="web_bad_code">Yeh code nahi chala. Shayad expire ho gaya, website par naya code banayein.</string>
+    <string name="web_offline">Website tak nahi pahunch sake. Internet check karke phir try karein.</string>
+</resources>

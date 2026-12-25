@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_kid_mode"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_tara"
+        android:shortcutShortLabel="@string/shortcut_start_kid_mode_short"
+        android:shortcutLongLabel="@string/shortcut_start_kid_mode_long">
+        <intent
+            android:action="com.example.action.START_KID_MODE"
+            android:targetPackage="com.aistudio.namobo.kptxwz"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>
