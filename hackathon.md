@@ -3,9 +3,9 @@
 - **Project:** NaMoBo
 - **Event:** Build Break
 - **What it does:** Turns a child's screen time into short learning breaks, read aloud in a natural voice, with a weekly page for parents.
-- **Live app:** not deployed
+- **Live app:** https://na-mo-bo-app.vercel.app
 - **Repo:** https://github.com/DhirenWalia/NaMoBo-App
-- **Frontend:** not deployed
+- **Frontend:** https://na-mo-bo-app.vercel.app (Vercel)
 - **Convex deployment:** https://intent-mallard-112.convex.cloud
 - **Components:** none
 - **Partner stack:** convex, mastra, sentry
@@ -13,7 +13,7 @@
 - **Auth:** none (random family key plus a parent PIN, written for this app)
 - **AI models:** none
 - **Started:** 2026-12-25T09:18:39Z
-- **Last updated:** 2026-12-25T12:45:01Z
+- **Last updated:** 2026-12-25T13:42:32Z
 
 ## Partner evidence
 
@@ -30,3 +30,4 @@ Then redesigned the site: a playable question on the home page, an animated guid
 Then made the app English only, removed the microphone permission, and gave it the same recorded voice as the website. This also fixed 43 questions where the app read out different numbers from the ones on screen (`android/app/src/main/java/com/example/Features.kt`, `android/app/src/main/java/com/example/speech/VoiceClips.kt`, `voice/app-lines.mjs`).
 Tested the app on a Galaxy A34 (Android 16) against the local Convex backend: linking, breaks over YouTube, blocking and live totals on the parent page all worked. Fixed what the test turned up, including breaks lost after Android closed the app (`android/app/src/main/java/com/example/ui/NamoboViewModel.kt`, `android/app/src/main/java/com/example/kidmode/KidModeService.kt`).
 Put the Convex backend live. Kid Mode can now only be ended by a parent, with a button behind the PIN; pressing Back no longer ends it (`android/app/src/main/java/com/example/ui/parent/ParentScreens.kt`).
+Put the website live on Vercel, connected to the live Convex backend, and made the Mastra coach work with Groq models (`web/lib/coach.ts`).

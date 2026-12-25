@@ -55,13 +55,18 @@ Call the child "your child".`,
   });
 }
 
+/** Groq can't use a tool and enforce a JSON format in one request, so there the format goes into the instructions. */
+export const noteOptions = (model: string) => ({
+  maxSteps: 3,
+  structuredOutput: { schema: reportSchema, ...(model.startsWith("groq/") && { jsonPromptInjection: "system" as const }) },
+});
+
 export async function writeReport(stats: WeekStats, useAi = true): Promise<{ report: Report; source: "agent" | "rules"; error?: unknown }> {
   const model = process.env.COACH_MODEL;
   if (!model || !useAi) return { report: rulesReport(stats), source: "rules" };
   try {
     const res = await makeCoach(stats, model as never).generate("Write this week's note.", {
-      maxSteps: 3,
-      structuredOutput: { schema: reportSchema },
+      ...noteOptions(model),
       abortSignal: AbortSignal.timeout(25_000),
     });
     return { report: reportSchema.parse(res.object), source: "agent" };

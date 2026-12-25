@@ -7,7 +7,7 @@ NaMoBo pauses a child's videos for one short question, reads it aloud in a warm,
 This website introduces the project, lets anyone try a demo, links to the Android app, and shows parents how their child is doing.
 
 - **Demo:** open `/try` for a pretend phone with a real break inside it. No sign-up.
-- **Live app:** not deployed yet
+- **Live app:** https://na-mo-bo-app.vercel.app
 - **Android app:** in `android/`, native Kotlin. It does the same thing over the child's real apps. A parent can link it to the parent page with a code; it then sends daily totals, never names or app names. English only, and it never asks for the microphone. Hindi and Reading Lab are finished but hidden for this release (`Features.kt`).
 
 To build it you need Java 17 and the Android SDK (platform 37.0):
