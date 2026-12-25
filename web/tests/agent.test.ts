@@ -14,7 +14,9 @@ it.each(["openai/any", "groq/any"])("runs the Mastra agent for %s: calls the sta
     let raw = ""; req.on("data", (d) => (raw += d)); req.on("end", () => {
       const body = JSON.parse(raw); requests.push(body);
       const first = !body.messages.some((m: any) => m.role === "tool");
-      const tool = body.tools?.[0]?.function?.name;
+      // Like the real model, use the tool name written in the instructions. Like Groq, refuse one that isn't in the list.
+      const tool = /call the (\S+) tool/.exec(JSON.stringify(body.messages[0].content))?.[1];
+      if (!body.tools?.some((t: any) => t.function.name === tool)) { res.writeHead(400, { "Content-Type": "application/json" }); return res.end(JSON.stringify({ error: { message: `${tool} was not in request.tools` } })); }
       const message = first ? { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: tool, arguments: "{}" } }] } : { role: "assistant", content: JSON.stringify(note) };
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ id: "x", object: "chat.completion", created: 1, model: "fake", choices: [{ index: 0, message, finish_reason: first ? "tool_calls" : "stop" }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } }));
