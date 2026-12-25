@@ -56,10 +56,10 @@ Call the child "your child".`,
   });
 }
 
-/** Groq can't use a tool and enforce a JSON format in one request, so there the format goes into the instructions. */
+/** Groq can't mix a tool and a JSON format, so there the agent writes the note first and a second request, without tools, formats it. */
 export const noteOptions = (model: string) => ({
   maxSteps: 3,
-  structuredOutput: { schema: reportSchema, ...(model.startsWith("groq/") && { jsonPromptInjection: "system" as const }) },
+  structuredOutput: { schema: reportSchema, ...(model.startsWith("groq/") && { model: model as never }) },
 });
 
 /** Why the built-in rules wrote the note. Safe to show: never contains the key or the provider's message. */
