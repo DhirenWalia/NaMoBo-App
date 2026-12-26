@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b on Groq, through Mastra
 - **Started:** 2026-12-20T13:21:02Z
-- **Last updated:** 2026-12-26T09:00:36Z
+- **Last updated:** 2026-12-26T09:18:44Z
 
 ## Partner evidence
 
@@ -43,5 +43,6 @@ Fixed the app's silent voice: 1,964 of its recordings had been saved without sou
 Added spoken answers to the Android app: a child can say the answer instead of tapping. A parent has to turn it on in Settings, and it is off by default. It uses only Android's on-device speech recogniser, with no online fallback, and stops listening when the app is left (`android/app/src/main/java/com/example/speech/SpeechInput.kt`). When it is unsure, it asks again rather than guessing (`android/app/src/main/java/com/example/engine/speech/SpokenAnswer.kt`, `android/app/src/test/java/com/example/SpokenAnswerTest.kt`). Tried on a Galaxy A34, where it understood the spoken answers. That test also showed Kid Mode hiding Android's microphone question; it now shows when a parent asks (`android/app/src/main/java/com/example/kidmode/KidModeService.kt`).
 Tara now reacts out loud to each answer, right or wrong, in her recorded voice (`android/app/src/main/java/com/example/speech/Reactions.kt`, `voice/record.mjs`). Published it as app version 1.1.0 (tag `app-v1.1.0`).
 
-### 2026-12-26 - 542b256
+### 2026-12-26 - 1c302f4
 Added a scene to the demo video where a child says the answer and Tara cheers. It is drawn and labelled "A drawn example"; the question and Tara's lines are the app's own recordings, and the child's word is a computer voice (`video/scenes.js`, `video/make.mjs`, `video/script.mjs`, `voice/narrate.mjs`). The video now runs about two minutes, and `video/README.md` says what is real and what is drawn. Earlier the same day, the project's own code was put under the PolyForm Strict licence (`LICENSE.md`).
+Published the demo video on YouTube (https://youtu.be/mvHEty4jQZk) and linked it from the home page. The home page shows a picture and loads nothing from YouTube until someone clicks (`web/app/page.tsx`, `web/lib/links.ts`). Added real screens of the app and website to the README.
