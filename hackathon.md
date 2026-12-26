@@ -5,15 +5,15 @@
 - **What it does:** Turns a child's screen time into short learning breaks, read aloud in a natural voice, with a weekly page for parents.
 - **Live app:** https://na-mo-bo-app.vercel.app
 - **Repo:** https://github.com/DhirenWalia/NaMoBo-App
-- **Frontend:** https://na-mo-bo-app.vercel.app (Vercel)
+- **Frontend:** Vercel
 - **Convex deployment:** https://intent-mallard-112.convex.cloud
 - **Components:** none
 - **Partner stack:** convex, mastra, sentry
 - **Convex features:** schema, indexes, queries, mutations, internal mutations, HTTP actions, crons, realtime queries
-- **Auth:** none (random family key plus a parent PIN, written for this app)
+- **Auth:** none
 - **AI models:** openai/gpt-oss-120b on Groq, through Mastra
-- **Started:** 2026-12-25T09:18:39Z
-- **Last updated:** 2026-12-25T16:38:14Z
+- **Started:** 2026-12-20T13:21:02Z
+- **Last updated:** 2026-12-26T07:33:21Z
 
 ## Partner evidence
 
@@ -23,7 +23,7 @@
 
 ## Log
 
-### 2026-12-25 - working tree
+### 2026-12-25 - e4e75cf
 Built the web app from scratch in a new repo: a pretend-phone trial, a child screen that reads questions aloud, and a PIN-protected parent page. The visual style follows the team's earlier NaMoBo Android prototype, started 2026-12-20 in a separate repo. The web app shares no code with it. Convex checks every answer on the server and never sends the answer to the child's screen early (`web/convex/play.ts`, `web/components/Break.tsx`).
 Later the same day: moved to English only, replaced the browser voice with recorded lines made once with the open Kokoro model, and reshaped the home page into an introduction, demo, app download and parent sign-in. AI notes are capped per child and per day (`web/convex/say.ts`, `web/lib/useVoice.ts`, `voice/record.mjs`, `web/convex/coach.ts`).
 Then redesigned the site: a playable question on the home page, an animated guide, and stars that grow into a kolam (`web/components/HeroPhone.tsx`, `web/components/Kolam.tsx`). Copied the team's Android prototype into `android/` (source: github.com/DhirenWalia/NaMoBo, commit 543b0f2, first commit 2026-12-20). Then linked it to Convex: a parent types a code, and the phone sends daily totals and picks up the break gap (`android/app/src/main/java/com/example/data/sync/WebLink.kt`, `web/convex/devices.ts`). Corrected the app's privacy text to match.
@@ -36,6 +36,9 @@ Got the Mastra coach writing weekly notes on the live site with Groq (`web/lib/c
 Published the Android app (tag `app-v1.0.0`) and turned on the download button.
 Added a Mastra planner that sets each child's subject mix, difficulty and topics from class, age, results and phone use. Convex checks every plan against fixed limits (`web/lib/planner.ts`, `web/convex/plan.ts`, `web/convex/plans.ts`). Fixed videos carrying on in a floating window over the question; they now pause and resume (`android/app/src/main/java/com/example/kidmode/KidModeService.kt`). Made the demo video with scripts in `video/`. Published it as app version 1.0.1 (tag `app-v1.0.1`).
 
-### 2026-12-26 - working tree
-
+### 2026-12-26 - c83df61
 Fixed the app's silent voice: 1,964 of its recordings had been saved without sound, so all of them were recorded again and a test now catches silent files (`voice/record.mjs`, `web/tests/questions.test.ts`). Made the planner faster (`web/lib/planner.ts`). Published it as app version 1.0.2 (tag `app-v1.0.2`).
+
+### 2026-12-26 - 9bb78a7
+Added spoken answers to the Android app: a child can say the answer instead of tapping. A parent has to turn it on in Settings, and it is off by default. It uses only Android's on-device speech recogniser, with no online fallback, and stops listening when the app is left (`android/app/src/main/java/com/example/speech/SpeechInput.kt`). When it is unsure, it asks again rather than guessing (`android/app/src/main/java/com/example/engine/speech/SpokenAnswer.kt`, `android/app/src/test/java/com/example/SpokenAnswerTest.kt`). Tried on a Galaxy A34, where it understood the spoken answers. That test also showed Kid Mode hiding Android's microphone question; it now shows when a parent asks (`android/app/src/main/java/com/example/kidmode/KidModeService.kt`).
+Tara now reacts out loud to each answer, right or wrong, in her recorded voice (`android/app/src/main/java/com/example/speech/Reactions.kt`, `voice/record.mjs`). Published it as app version 1.1.0 (tag `app-v1.1.0`).

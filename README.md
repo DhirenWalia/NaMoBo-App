@@ -6,7 +6,7 @@
 
 Taking the phone away usually ends in tears. NaMoBo tries something gentler. It pauses a child's videos for one short question, reads it aloud in a warm voice, and sends them straight back with a few stars. Parents get a simple weekly page that shows what is going well and what needs a little help. It is made for children in Classes 1 to 5.
 
-**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute demo, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.0.2/NaMoBo.apk) (1.0.2, 45 MB, Android 8 or newer) · [Build log](hackathon.md)
+**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute demo, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.1.0/NaMoBo.apk) (1.1.0, 45 MB, Android 8 or newer) · [Build log](hackathon.md)
 
 Built in week 2 of [Build Break](https://buildbreak.sh), with [Convex](https://convex.dev), [Mastra](https://mastra.ai) and [Sentry](https://sentry.io).
 
@@ -17,7 +17,7 @@ Built in week 2 of [Build Break](https://buildbreak.sh), with [Convex](https://c
 - **Wrong answers are safe.** The first miss gets "try again", the second a hint, and the third the answer. There are stars for trying.
 - **AI plans, but never improvises.** An agent decides what a child should practise. The questions come from a fixed list, so nothing a child sees or hears is written live by AI.
 - **Code checks the AI.** Every plan passes through fixed limits before it is used. [What those limits are](#why-the-ai-can-be-trusted).
-- **Very little is stored.** No names, voices, locations or messages. The app never asks for the microphone.
+- **Very little is stored.** No names, voices, locations or messages. Children can answer out loud if a parent turns it on (off by default). Android turns the speech into words on the phone, and the sound is never saved or sent.
 
 ## What each partner does
 
@@ -83,14 +83,14 @@ Here is a real plan the live site made for a demo child in Class 2: 42% Maths, 3
 
 - A family is opened by a random key kept in the browser. Only a scrambled copy (a hash) is stored, and the same is true of the PIN.
 - The parent page has a button that deletes everything for good. Demo families delete themselves after two days.
-- The app has a build check that fails if a forbidden permission, such as the microphone, ever slips in.
+- The app has a build check that fails if a forbidden permission, such as location or contacts, ever slips in.
 
 ## What was tested
 
 | Check | Result |
 | --- | --- |
 | Website tests: answers, PIN lock, phone linking, plan limits, silent recordings, both agents against a stand-in as strict as Groq | 33 of 33 pass |
-| Android tests | 49 written, 48 pass, 1 always skipped |
+| Android tests | 57 written, 56 pass, 1 always skipped |
 | A real phone (Galaxy A34, Android 16): breaks over YouTube, pausing and carrying on, closed apps, linking, live totals | Works |
 | Live planner with the real model, 26 December 2026 | 4 of 4 plans written by AI: the first in 5 s, then 26 to 32 s when asked back to back |
 
@@ -177,6 +177,7 @@ Other apps in this area, such as KidPause and Quiz Break Kids, were found but no
 
 - **The question plan only guides practice on the website.** The Android app still uses its own rules.
 - **The questions need a teacher's review.** They were written for this project.
+- **Spoken answers are new.** They need Android 12 or later with on-device speech, and have only been tried on one phone so far. Tapping always works.
 - **English only.** Hindi is built but hidden for this release. The voice has an American accent, as the free model has no Indian English one.
 - **Android only,** and tested on one phone. It isn't on Google Play, so Android asks for permission to install it.
 - **There is no PIN reset** and no way to move a family to another browser.
@@ -222,10 +223,12 @@ cd android
 
 ## Status
 
-As of 26 December 2026, the website, backend, both agents, error reports and Android app 1.0.2 are live. The website was built from scratch for Build Break. The Android app grew out of the team's own prototype, started on 20 December 2026. [hackathon.md](hackathon.md) has the full log.
+As of 26 December 2026, the website, backend, both agents, error reports and Android app 1.1.0 are live. The website was built from scratch for Build Break. The Android app grew out of the team's own prototype, started on 20 December 2026. [hackathon.md](hackathon.md) has the full log.
 
 Next: make the phone follow the question plan, ask a teacher to review the questions, and try it with real families.
 
 ## Licence
 
-No licence has been chosen yet, so the usual copyright rules apply. The fonts and the voice model have their own licences, linked above.
+You may read and run NaMoBo for non-commercial purposes, such as judging, study or trying it at home. You may not change it, share copies of it or sell it. The full terms are the [PolyForm Strict License 1.0.0](LICENSE.md).
+
+This covers our own work. The fonts, the voice model and the open-source packages have their own licences.
