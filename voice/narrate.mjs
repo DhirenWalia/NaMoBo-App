@@ -1,5 +1,7 @@
 // Records the demo video's narrator: a soft blend of voices, so it isn't mistaken for Tara.
 // Usage: node narrate.mjs            records every line
+//        node narrate.mjs speak      records only the lines named
+//        node narrate.mjs child      records the child's word in the speaking scene, also a computer voice
 //        node narrate.mjs samples    records one line in a few blends, to compare
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { AutoTokenizer, env, StyleTextToSpeech2Model, Tensor } from "@huggingface/transformers";
@@ -49,9 +51,14 @@ function wav(file, x) {
 const BLENDS = { A: [["af_bella", 0.45], ["af_nicole", 0.55]], B: [["af_heart", 0.5], ["af_nicole", 0.5]], C: [["af_bella", 0.6], ["bf_isabella", 0.4]], D: [["af_nicole", 1]] };
 if (process.argv[2] === "samples") {
   for (const [k, b] of Object.entries(BLENDS)) { style = blend(b); const { x } = await speak(NARRATION.tears + " | " + NARRATION.end, 0.9); wav(`${OUT}/sample-${k}.wav`, x); console.log(k, (x.length / RATE).toFixed(1)); }
+} else if (process.argv[2] === "child") {
+  // Spoken slowly, then played faster, which lifts the pitch to something like a child's.
+  style = blend([["af_sky", 1]]); const { x } = await speak("Foxes!", 0.75), up = 1.3;
+  wav(`${OUT}/child.wav`, Float32Array.from({ length: Math.floor(x.length / up) - 1 }, (_, i) => { const p = i * up, k = Math.floor(p); return x[k] + (x[k + 1] - x[k]) * (p - k); }));
+  console.log("child", (x.length / up / RATE).toFixed(2));
 } else {
   style = blend(BLENDS[process.env.BLEND ?? "A"]);
-  const timing = {};
-  for (const [name, line] of Object.entries(NARRATION)) { const { x, segs } = await speak(line, 0.9); wav(`${OUT}/${name}.wav`, x); timing[name] = { len: x.length / RATE, segs }; console.log(name, (x.length / RATE).toFixed(1)); }
+  const only = process.argv.slice(2), timing = only.length ? JSON.parse(readFileSync(`${OUT}/timing.json`, "utf8")) : {};
+  for (const [name, line] of Object.entries(NARRATION)) { if (only.length && !only.includes(name)) continue; const { x, segs } = await speak(line, 0.9); wav(`${OUT}/${name}.wav`, x); timing[name] = { len: x.length / RATE, segs }; console.log(name, (x.length / RATE).toFixed(1)); }
   writeFileSync(`${OUT}/timing.json`, JSON.stringify(timing));
 }

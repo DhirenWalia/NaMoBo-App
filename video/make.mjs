@@ -2,11 +2,13 @@
 // Usage: node make.mjs             the whole video
 //        node make.mjs sheet 1 5   only the frames at these seconds, on one picture, to check them
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { openChrome } from "./cdp.mjs";
 
+const { clipId } = await import("../web/convex/say.ts");
 const site = JSON.parse(readFileSync("raw/site.json", "utf8")), voice = JSON.parse(readFileSync("raw/voice/timing.json", "utf8"));
+const APP = "../android/app/src/main/assets/voice/";
 const at = Object.fromEntries(site.marks.map((m) => [m.name, m.t]));
 const scenes = [], sounds = [], captions = [], fx = []; let t = 0;
 /** Adds a scene. `lead` is the wait before the narrator speaks, `tail` the wait after. */
@@ -32,6 +34,14 @@ const dawn = t;
 { const s = scene("stars", { lead: 0.2, from: at.right + 3300, to: at.back + 1500 }); for (let i = 0; i < 6; i++) fx.push(["note" + i, s.at + 0.8 + i * 0.26]); }
 { const s = scene("blocked", { from: at.blocked + 300, to: at.download - 400 }); fx.push(["soft", s.at + 0.8], ["soft", s.at + 2.4]); }
 { const start = 26.7; const s = scene("phone", { lead: 0.2, len: 42.3 - start, start, brk: 31.8, win: 36.9, back: 39.6 }); sounds.push({ src: "/raw/voice/phone-question.wav", at: s.at + 32.0 - start, who: "tara" }); fx.push(["bell", s.at + s.brk - start], ["win", s.at + s.win - start]); }
+{ // The phone app's own recordings, at 40 kbps, so the file size gives the length.
+  const clip = (line) => { const f = `${clipId(line)}.mp3`; return { src: "/app-voice/" + f, len: statSync(APP + f).size * 8 / 40000 }; };
+  const ask = clip("What is the plural of Fox?"), cheer = clip("You got it right! Wow, you are amazing!"), child = (statSync("raw/voice/child.wav").size - 44) / 48000;
+  const askAt = 0.3 + voice.speak.len + 0.25, tap = askAt + ask.len + 0.15, said = tap + 0.65, heard = said + child + 0.35, win = heard + 1;
+  const s = scene("speak", { lead: 0.3, len: win + 0.15 + cheer.len + 0.5, askAt, tap, said, heard, win, childLen: child });
+  sounds.push({ src: ask.src, at: s.at + askAt, who: "tara" }, { src: "/raw/voice/child.wav", at: s.at + said, who: "child" }, { src: cheer.src, at: s.at + win + 0.15, who: "tara" });
+  fx.push(["pop", s.at + tap], ["soft", s.at + heard], ["win", s.at + win]);
+}
 { const s = scene("parent", { tail: 0.8 }); fx.push(["pop", s.at + 0.1]); }
 { const s = scene("plan", { tail: 0.9 }); for (let i = 0; i < 4; i++) fx.push(["pop", s.at + 0.15 + i * 0.2]); fx.push(["bell", s.at + 3.1]); }
 { const s = scene("tech", { tail: 0.5 }); s.cues = voice.tech.segs.filter((x) => /Convex|Mastra|Sentry/.test(x.text)).map((x) => 0.2 + x.from); s.cues.forEach((c) => fx.push(["pop", s.at + c])); }
@@ -59,7 +69,7 @@ function page() {
     const low = ac.createBiquadFilter(), high = ac.createBiquadFilter(), press = ac.createDynamicsCompressor(); low.type = "lowshelf"; low.frequency.value = 210; low.gain.value = 3; high.type = "highshelf"; high.frequency.value = 5200; high.gain.value = -3.5; press.threshold.value = -24; press.ratio.value = 3; press.attack.value = 0.01;
     low.connect(high).connect(press); press.connect(gain(1.25, out)); press.connect(gain(0.05, room));
     const taraIn = gain(0.95, out, gain(0.05, room));
-    for (const c of clips) { const n = ac.createBufferSource(); n.buffer = c.buf; n.connect(c.who === "tara" ? taraIn : low); n.start(c.at); }
+    for (const c of clips) { const n = ac.createBufferSource(); n.buffer = c.buf; n.connect(c.who === "narrator" ? low : taraIn); n.start(c.at); }
 
     // The music gets quieter whenever someone speaks.
     const music = gain(0.95), duck = gain(1, out, gain(0.5, room)); music.connect(duck);
@@ -128,7 +138,7 @@ function page() {
     // Bring the loudest moment just under the limit, so nothing crackles.
     const sound = await mixing, sides = [0, 1].map((c) => sound.getChannelData(c)); let peak = 0; for (const d of sides) for (const x of d) peak = Math.max(peak, Math.abs(x)); for (const d of sides) for (let i = 0; i < d.length; i++) d[i] *= 0.89 / peak;
     const loud = (from, to) => { let q = 0; for (let i = Math.floor(from * rate); i < to * rate; i++) q += sides[0][i] ** 2; return +(10 * Math.log10(q / ((to - from) * rate))).toFixed(1); };
-    const levels = { narrator: clips.filter((c) => c.who !== "tara").map((c) => loud(c.at, c.at + c.buf.duration)), tara: clips.filter((c) => c.who === "tara").map((c) => loud(c.at, c.at + c.buf.duration)), musicAlone: [loud(0.2, 1.2), loud(plan.total - 2.3, plan.total - 1)] };
+    const levels = { narrator: clips.filter((c) => c.who === "narrator").map((c) => loud(c.at, c.at + c.buf.duration)), child: clips.filter((c) => c.who === "child").map((c) => loud(c.at, c.at + c.buf.duration)), tara: clips.filter((c) => c.who === "tara").map((c) => loud(c.at, c.at + c.buf.duration)), musicAlone: [loud(0.2, 1.2), loud(plan.total - 2.3, plan.total - 1)] };
     const ae = new AudioEncoder({ error: (e) => (bad = e), output: (c, m) => { if (m?.decoderConfig?.description) a.asc = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description.buffer); a.data.push(bytes(c)); } });
     ae.configure({ codec: "mp4a.40.2", sampleRate: rate, numberOfChannels: 2, bitrate: 160000 });
     for (let i = 0; i < sound.length; i += 4800) { const n = Math.min(4800, sound.length - i), d = new Float32Array(n * 2); d.set(sound.getChannelData(0).subarray(i, i + n)); d.set(sound.getChannelData(1).subarray(i, i + n), n); ae.encode(new AudioData({ format: "f32-planar", sampleRate: rate, numberOfFrames: n, numberOfChannels: 2, timestamp: (i / rate) * 1e6, data: d })); }
@@ -147,7 +157,7 @@ const server = createServer((q, r) => {
   if (q.method === "POST") { const b = []; q.on("data", (d) => b.push(d)); q.on("end", () => { writeFileSync("out/namobo-demo.mp4", Buffer.concat(b)); r.end(); }); return; }
   const u = decodeURIComponent(q.url.split("?")[0]);
   if (u === "/") { r.setHeader("Content-Type", "text/html"); return r.end(html); }
-  const f = u.startsWith("/voice/") ? "../web/public" + u : "." + u;
+  const f = u.startsWith("/voice/") ? "../web/public" + u : u.startsWith("/app-voice/") ? APP + u.slice(11) : "." + u;
   if (u.includes("..") || !existsSync(f)) { r.statusCode = 404; return r.end(); }
   if (TYPE[path.extname(f)]) r.setHeader("Content-Type", TYPE[path.extname(f)]);
   r.end(readFileSync(f));

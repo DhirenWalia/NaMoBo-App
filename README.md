@@ -149,7 +149,7 @@ The typefaces are [Baloo 2](https://github.com/EkType/Baloo2) and [Mukta](https:
 
 ## The demo video
 
-The moving picture at the top comes from the demo video, which is made by code, not by a video editor. The full video will be linked here once it is published. A script draws each frame, adds the narrator and plays original music written as code. The website and phone screens are real recordings. The child, the parent card and the plan card are drawn. [video/README.md](video/README.md) says exactly which is which, and how to make it again.
+The moving picture at the top comes from the demo video, which is made by code, not by a video editor. The full video will be linked here once it is published. A script draws each frame, adds the narrator and plays original music written as code. The website and phone screens are real recordings. The child, the scene where a child says the answer, the parent card and the plan card are drawn. [video/README.md](video/README.md) says exactly which is which, and how to make it again.
 
 ## The voice
 

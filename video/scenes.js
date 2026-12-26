@@ -177,6 +177,34 @@ window.makeScenes = (g, plan, assets) => {
       burst(W / 2, 460, t - (s.win - s.start), 80, 1700, 77);
       at(1500, 210, () => { g.font = "600 34px Mukta"; box(-215, -40, 430, 66, 33, "rgba(255,248,234,.16)"); text("Recorded on a real phone", 0, 6, 34, { f: "Mukta", w: 600, c: "#fff8ea" }); }, { a: step(t, 1, 0.5) });
     },
+    /** A drawn example: the child says the answer and Tara cheers. The screen copies the app's own. */
+    speak(t, s, time) {
+      warm(t + 11, "#fde3ec", "#f6bfd3", "255,255,255"); const won = t > s.win, u = t - s.win, on = t > s.said && t < s.said + s.childLen, e = ease(step(t, 0, 0.9));
+      child(mix(-300, 430, e), 680, 0.98, t, { lx: 0.75, ly: 0.15, phone: 0, light: 0, smile: won ? 1 : 0.45, wow: on ? 0.45 + Math.abs(Math.sin((t - s.said) * 9)) * 0.55 : 0 });
+      if (t > s.said) bubble("Foxes!", 640, 330, step(t, s.said, 0.7) * (1 - step(t, s.win + 0.5, 0.3)), 72, 1);
+      for (let i = 0; i < 4; i++) { const k = (t - s.said - i * 0.16) / 0.8; if (k <= 0 || k >= 1) continue; g.strokeStyle = `rgba(194,65,122,${Math.sin(k * Math.PI) * 0.7})`; g.lineWidth = 11; g.lineCap = "round"; g.beginPath(); g.arc(560, 740, 70 + k * 270, -0.42, 0.42); g.stroke(); }
+      phoneFrame(1120, mix(1600, 490, e), 860, (x, y, w, h) => {
+        const cx = x + w / 2; g.fillStyle = "#fbf3e6"; g.fillRect(x, y, w, h);
+        if (won) {
+          kolam(cx, y + 300, 170, step(u, 0, 1.4), t); tara(cx, y + 300 - Math.abs(Math.sin(u * 5)) * 26, 170 * Math.max(0.01, spring(step(u, 0, 0.8))), t, { mood: "joy", talk: talkAt(time) });
+          text("You got it right!", cx, y + 560, 50, { c: TEAL }); text("Wow, you are", cx, y + 625, 50); text("amazing!", cx, y + 685, 50);
+          for (let i = 0; i < 3; i++) starShape(cx + (i - 1) * 84, y + 765, 26 * Math.max(0.01, spring(step(u, 0.4 + i * 0.16, 0.7))), SUN); return;
+        }
+        box(x + 26, y + 40, 150, 50, 25, "#fff", "#e6d3b8", 3); text("English", x + 101, y + 75, 28);
+        box(x + 26, y + 112, w - 52, 190, 30, "#fff", "#e6d3b8", 3); text("What is the plural", cx, y + 196, 42); text("of ‘Fox’?", cx, y + 250, 42);
+        const live = t > s.tap && t < s.heard, press = Math.sin(clamp((t - s.tap + 0.12) / 0.24) * Math.PI) * 0.06;
+        at(cx, y + 358, () => {
+          if (t >= s.heard) { text("I heard: Foxes", 0, 14, 44, { c: TEAL }); return; }
+          box(-w / 2 + 26, -38, w - 52, 76, 38, live ? "#fbdccb" : "#ffeec0", live ? "#c8552b" : INK, 3); const c = live ? "#c8552b" : TEAL, p = live ? 1 + Math.abs(Math.sin(t * 6)) * 0.25 : 1;
+          at(-w / 2 + 74, 0, () => { box(-8, -22, 16, 28, 8, c); g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.arc(0, -4, 14, 0, Math.PI); g.stroke(); g.beginPath(); g.moveTo(0, 10); g.lineTo(0, 20); g.stroke(); }, { s: p });
+          text(live ? "I’m listening…" : "Say your answer", 22, 13, 36);
+        }, { s: 1 - press });
+        ["Trees", "Bags", "Foxes", "Schools"].forEach((o, i) => { box(x + 26, y + 424 + i * 104, w - 52, 86, 24, "#fff", "#d9c4a6", 3); text(o, cx, y + 480 + i * 104, 38); });
+      }, { r: (1 - e) * 0.2 });
+      tara(1640, 430 + Math.sin(t * 2.4) * 12, 300 * Math.max(0.01, spring(step(t, 0.7, 0.9))), t, { talk: talkAt(time), mood: won ? "joy" : "happy", look: -1.6, r: won ? Math.sin(u * 5) * 0.14 : Math.sin(t * 1.4) * 0.05 });
+      at(1640, 710, () => { shadow(() => box(-255, -74, 510, 138, 40, "#fffaf1"), 24, 10); text("Understood on the phone.", 0, -14, 38, { f: "Mukta", w: 600 }); text("The sound is never saved.", 0, 38, 38, { f: "Mukta", w: 600 }); }, { s: Math.max(0.01, spring(step(t, s.tap + 0.3, 0.8))), a: step(t, s.tap + 0.3, 0.2) });
+      text("A drawn example", 1640, 850, 32, { f: "Mukta", w: 600, c: "#7a3d57" }); burst(1120, 400, u, 70, 1500, 123);
+    },
     parent(t) {
       warm(t, "#fdf3e4", "#f3d9b8"); const e = spring(step(t, 0, 1));
       at(W / 2, mix(700, 500, e), () => {
@@ -218,7 +246,7 @@ window.makeScenes = (g, plan, assets) => {
     },
   };
 
-  const WIPE = { watch: "#0e8c87", question: SUN, blocked: "#8e6fc4", phone: TEAL, parent: ORANGE, plan: GREEN, tech: "#123f5c", end: "#1a1440", last: SUN };
+  const WIPE = { watch: "#0e8c87", question: SUN, blocked: "#8e6fc4", phone: TEAL, speak: PINK, parent: ORANGE, plan: GREEN, tech: "#123f5c", end: "#1a1440", last: SUN };
   function captions(time) {
     const c = plan.captions.find((x) => time >= x.at - 0.1 && time < x.end + 0.35); if (!c) return;
     const a = Math.min(step(time, c.at - 0.1, 0.25), 1 - step(time, c.end + 0.1, 0.25)); g.save(); g.globalAlpha = a; g.font = "600 46px Mukta"; g.textBaseline = "middle"; g.textAlign = "left";
