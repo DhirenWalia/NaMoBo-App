@@ -63,7 +63,7 @@ export function rulesPlan(p: Profile): Plan {
   return { mix: { MATHS: share("MATHS"), ENGLISH: share("ENGLISH"), EVS: share("EVS") }, step: { MATHS: step, ENGLISH: step, EVS: step }, topics, short: heavy, reason };
 }
 
-/** Keeps any plan within limits, whoever wrote it: every subject stays in, and nothing gets harder when it shouldn't. */
+/** Keeps any plan within limits, whoever wrote it: every subject stays in, and nothing gets harder or easier when it shouldn't. */
 export function safePlan(raw: { mix: Record<Subject, number>; step: Record<Subject, number>; topics: string[]; reason: string }, p: Profile): Plan {
   const subjects = p.subjects.map((s) => s.subject);
   const part = subjects.map((s) => (Number.isFinite(raw.mix[s]) ? Math.max(0, raw.mix[s]) : 0));
@@ -75,8 +75,9 @@ export function safePlan(raw: { mix: Record<Subject, number>; step: Record<Subje
   let changed = false;
   const step = Object.fromEntries(p.subjects.map((s) => {
     const want = Math.sign(raw.step[s.subject] || 0);
-    const mayRise = !gentle && s.questions >= MIN_ANSWERS && rate(s) >= 0.7;
-    const got = want > 0 && !mayRise ? 0 : want;
+    // A subject going well may get harder, never easier, unless the child needs gentler questions all round.
+    const strong = !gentle && s.questions >= MIN_ANSWERS && rate(s) >= 0.7;
+    const got = (want > 0 && !strong) || (want < 0 && strong) ? 0 : want;
     if (got !== want) changed = true;
     return [s.subject, got as Step];
   })) as Plan["step"];

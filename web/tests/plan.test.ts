@@ -25,6 +25,12 @@ it("keeps every subject in, drops topics with no questions, and only gets harder
   expect(p.reason).toBe(rulesPlan(profile()).reason);
   expect(total(safePlan({ ...up, mix: { MATHS: NaN, ENGLISH: -5, EVS: 0 } }, profile()).mix)).toBe(100);
 });
+it("never makes a subject that is going well easier, unless the child needs gentler questions", () => {
+  const down = { ...up, step: { MATHS: -1, ENGLISH: -1, EVS: 0 } };
+  expect(safePlan(down, profile())).toMatchObject({ step: { MATHS: -1, ENGLISH: 0, EVS: 0 }, reason: rulesPlan(profile()).reason });
+  expect(safePlan({ ...down, step: { MATHS: -1, ENGLISH: 0, EVS: 0 } }, profile()).reason).toBe(up.reason);
+  for (const over of [{ phoneUse: "HEAVY" as const }, { age: 5 }]) expect(safePlan(down, profile(over)).step.ENGLISH).toBe(-1);
+});
 it("is gentler after heavy phone use or for a young child", () => {
   expect([phoneUse(null), phoneUse(20), phoneUse(60), phoneUse(120)]).toEqual(["UNKNOWN", "LIGHT", "MEDIUM", "HEAVY"]);
   for (const over of [{ phoneUse: "HEAVY" as const }, { age: 5 }]) {

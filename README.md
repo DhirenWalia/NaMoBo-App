@@ -88,8 +88,8 @@ An AI can make things up, and these are children. So the AI only makes suggestio
 The planner sees a child's class, their age if a parent adds it, results by subject and topic, and whether phone use is light, medium or heavy. Then the code applies these rules:
 
 - **Every subject stays in,** whatever the AI says. A subject the parent picks still gets at least half of the questions.
-- **Difficulty stays within one class** of the child's own, and only goes up in a subject that is going well.
-- **Heavy phone use means gentler breaks:** shorter questions, and never harder ones. The same goes for difficulty if a child is young for their class.
+- **Difficulty stays within one class** of the child's own. A subject that is going well can get harder but not easier. Any other subject can get easier but not harder.
+- **Heavy phone use means gentler breaks:** shorter questions, and never harder ones. Then any subject may get easier. The same goes for difficulty if a child is young for their class.
 - **Only topics with real questions count.** Anything else the AI names is dropped.
 - **The reason shown to parents is checked too.** If it contains a number, a medical word or a label like "addiction", a plain sentence written by code replaces it.
 
@@ -116,7 +116,7 @@ Here is a real plan the live site made for a demo child in Class 2: 42% Maths, 3
 
 | Check | Result |
 | --- | --- |
-| Website tests: answers, PIN lock, phone linking, plan limits, silent recordings, both agents against a stand-in as strict as Groq | 33 of 33 pass |
+| Website tests: answers, PIN lock, phone linking, plan limits, silent recordings, both agents against a stand-in as strict as Groq | 34 of 34 pass |
 | Android tests | 57 written, 56 pass, 1 always skipped |
 | A real phone (Galaxy A34, Android 16): breaks over YouTube, pausing and carrying on, closed apps, linking, live totals | Works |
 | Live planner with the real model, 26 December 2026 | 4 of 4 plans written by AI: the first in 5 s, then 26 to 32 s when asked back to back |
@@ -161,7 +161,7 @@ The typefaces are [Baloo 2](https://github.com/EkType/Baloo2) and [Mukta](https:
 | [web/app](web/app), [web/components](web/components) | The pages and their parts |
 | [web/convex](web/convex) | The backend: tables, rules, questions, phone linking |
 | [web/lib](web/lib) | The two Mastra agents, voice playback, error cleaning |
-| [web/tests](web/tests) | 33 tests |
+| [web/tests](web/tests) | 34 tests |
 | [android](android) | The Android app |
 | [voice](voice) | Records Tara and the video's narrator |
 | [video](video) | The demo video, as code |
