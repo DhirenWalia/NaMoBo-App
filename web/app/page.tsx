@@ -25,7 +25,8 @@ export default function Home() {
         </div>
       </section>
 
-      {VIDEO_URL && <section className="band"><div className="wrap"><h2>See it on a real phone</h2><video className="video" src={VIDEO_URL} controls preload="metadata" playsInline /></div></section>}
+      {/* A picture that links to YouTube, not a player, so YouTube loads nothing until someone chooses to watch. */}
+      <section className="band"><div className="wrap"><h2>Watch the two-minute video</h2><a className="video" href={VIDEO_URL} target="_blank" rel="noreferrer"><img src="/video.jpg" width={1280} height={720} loading="lazy" alt="Play the demo video on YouTube" /></a></div></section>
 
       <section className="band">
         <div className="wrap">

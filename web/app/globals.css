@@ -41,7 +41,7 @@ input,select { font:inherit; min-height:48px; padding:8px 12px; border:1.5px sol
 .coach { background:var(--tint); border-radius:14px; padding:16px; } .coach p { margin:.3em 0; } .coach .btn { margin-top:12px; } .settings { margin-top:16px; } .settings label { flex:1; min-width:130px; } .code { font:800 1.6rem monospace; letter-spacing:.1em; }
 @media (max-width:820px) { .hero,.try,.two,.steps { grid-template-columns:1fr; } .hero-art { display:none; } .tiles { grid-template-columns:1fr 1fr; } .phone { max-width:390px; width:100%; margin:auto; height:660px; } }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
-.under { margin-top:14px; } .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .video { width:100%; border-radius:18px; background:#000; }
+.under { margin-top:14px; } .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .video { display:block; max-width:860px; margin:24px auto 0; } .video img { display:block; width:100%; height:auto; border-radius:18px; }
 @media (max-width:820px) { .split { grid-template-columns:1fr; } }
 
 /* Home bands */

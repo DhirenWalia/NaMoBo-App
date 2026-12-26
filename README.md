@@ -2,11 +2,13 @@
 
 **Don't ban the phone. Break up the scrolling.**
 
-![Part of the demo video. A child scrolls through endless videos at night. A star called Tara appears, a cartoon pauses, and Tara asks one short question. The right answer sets off confetti, and the cartoon carries on.](docs/images/demo.gif)
+[![Part of the demo video. A child scrolls through endless videos at night. A star called Tara appears, a cartoon pauses, and Tara asks one short question. The right answer sets off confetti, and the cartoon carries on.](docs/images/demo.gif)](https://youtu.be/mvHEty4jQZk)
+
+**[▶ Watch the two-minute demo video](https://youtu.be/mvHEty4jQZk)**
 
 Taking the phone away usually ends in tears. NaMoBo tries something gentler. It pauses a child's videos for one short question, reads it aloud in a warm voice, and sends them straight back with a few stars. Parents get a simple weekly page that shows what is going well and what needs a little help. It is made for children in Classes 1 to 5.
 
-**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute demo, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.1.0/NaMoBo.apk) (1.1.0, 45 MB, Android 8 or newer) · [Build log](hackathon.md)
+**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute trial, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.1.0/NaMoBo.apk) (1.1.0, 45 MB, Android 8 or newer) · [Build log](hackathon.md)
 
 Built in week 2 of [Build Break](https://buildbreak.sh), with [Convex](https://convex.dev), [Mastra](https://mastra.ai) and [Sentry](https://sentry.io).
 
@@ -29,7 +31,7 @@ Built in week 2 of [Build Break](https://buildbreak.sh), with [Convex](https://c
 
 Both agents use the open model gpt-oss-120b, run by [Groq](https://groq.com). The website is Next.js on Vercel, and the app is native Kotlin.
 
-**Jump to:** [What happens](#what-happens) · [Why the AI can be trusted](#why-the-ai-can-be-trusted) · [Privacy](#privacy) · [What was tested](#what-was-tested) · [How it is built](#how-it-is-built) · [What it can't do yet](#what-it-cant-do-yet) · [Run it yourself](#run-it-yourself)
+**Jump to:** [What happens](#what-happens) · [A look inside](#a-look-inside) · [Why the AI can be trusted](#why-the-ai-can-be-trusted) · [Privacy](#privacy) · [What was tested](#what-was-tested) · [How it is built](#how-it-is-built) · [What it can't do yet](#what-it-cant-do-yet) · [Run it yourself](#run-it-yourself)
 
 ## What happens
 
@@ -47,12 +49,37 @@ Both agents use the open model gpt-oss-120b, run by [Groq](https://groq.com). Th
 3. Open the parent page to see the week: questions answered, subjects going well, app time and tries at closed apps.
 4. Ask for a weekly note or a fresh question plan.
 
+## A look inside
+
+### A break on a real phone
+
+| 1. A video plays | 2. It pauses | 3. Tara asks | 4. Stars, then the video |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/app-watch.jpg" width="200" alt="YouTube on a phone, playing the cartoon Big Buck Bunny."> | <img src="docs/images/app-pause.jpg" width="200" alt="A pale screen with a star. It says: Time for a quick question! Below is a green button, Answer now."> | <img src="docs/images/app-question.jpg" width="200" alt="The question reads: Find next, 12, 16, 20, 24. There is a Listen button and four answers: 31, 28, 38 and 23."> | <img src="docs/images/app-stars.jpg" width="200" alt="Tara smiles on a round red pattern. It says: Awesome job! Right on the first try! Plus 5 stars. Below is a button, Back to app."> |
+
+### More from the Android app
+
+| Help after a miss | Drawing breaks | Other apps stay shut | The parent's side |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/app-learn.jpg" width="200" alt="Good try! Let's learn it. The correct answer is 12, with a way to remember it: add ones first, then tens. Plus 1 star."> | <img src="docs/images/app-draw.jpg" width="200" alt="Draw a candle, by tracing a faint outline. Four of five stars so far, with five colours to pick from."> | <img src="docs/images/app-closed.jpg" width="200" alt="A shield, and the words: This app isn't added to Kid Mode. Below is a button, Go to apps."> | <img src="docs/images/app-hub.jpg" width="200" alt="The Parent Hub, with an End Kid Mode button, and today's app time, learning time and stars for a child called Asha."> |
+
+These are real screens from a Galaxy A34, taken on 25 December 2026 while testing the app before version 1.0.1. The phone's status bar is cropped off, the time between breaks was set to one minute, and Asha is a made-up child. The cartoon is [Big Buck Bunny](https://peach.blender.org), © Blender Foundation, CC BY 3.0.
+
+### The website
+
 <p>
   <img src="docs/images/home.jpg" width="49%" alt="The home page. The headline says: Don't ban the phone. Break up the scrolling. Beside it, a phone shows Tara asking which word rhymes with cat.">
-  <img src="docs/images/parent.jpg" width="49%" alt="The parent page. The headline says EVS is going best and Maths needs a little help. Below are totals for the week, questions each day and results by subject.">
+  <img src="docs/images/try.jpg" width="49%" alt="The trial page. The headline says: Hold the phone like a child would. Beside it, a pretend phone asks 5 times 7, with four coloured answers.">
 </p>
 
-Left: the home page, with a question you can answer. Right: the parent page, with the demo family's sample week.
+Left: the home page, with a question you can answer. Right: [the trial](https://na-mo-bo-app.vercel.app/try), where a cartoon pauses for a question on a pretend phone.
+
+<p>
+  <img src="docs/images/parent.jpg" width="49%" alt="The parent page. The headline says EVS is going best and Maths needs a little help. Below are totals for the week, questions each day and results by subject.">
+  <img src="docs/images/note.jpg" width="49%" alt="A weekly note. It says the child answered 22 questions on the first try, and suggests ten minutes of maths together at the weekend. It is marked: Written by the Mastra coach from weekly totals only.">
+</p>
+
+Left: the parent page, with the demo family's sample week. Right: a weekly note the Mastra coach wrote for another demo family on the live site.
 
 ## Why the AI can be trusted
 
@@ -149,7 +176,9 @@ The typefaces are [Baloo 2](https://github.com/EkType/Baloo2) and [Mukta](https:
 
 ## The demo video
 
-The moving picture at the top comes from the demo video, which is made by code, not by a video editor. The full video will be linked here once it is published. A script draws each frame, adds the narrator and plays original music written as code. The website and phone screens are real recordings. The child, the scene where a child says the answer, the parent card and the plan card are drawn. [video/README.md](video/README.md) says exactly which is which, and how to make it again.
+[![A frame from the demo video with a play button. Tara the star cheers: You did it!](web/public/video.jpg)](https://youtu.be/mvHEty4jQZk)
+
+[Watch it on YouTube](https://youtu.be/mvHEty4jQZk). It is two minutes long and made by code, not by a video editor. The moving picture at the top comes from it. A script draws each frame, adds the narrator and plays original music written as code. The website and phone screens are real recordings. The child, the scene where a child says the answer, the parent card and the plan card are drawn. [video/README.md](video/README.md) says exactly which is which, and how to make it again.
 
 ## The voice
 
@@ -203,7 +232,7 @@ npm run dev                                  # in a second terminal, then open h
 | --- | --- |
 | `COACH_MODEL` and `GROQ_API_KEY` | Both agents, for example with `groq/openai/gpt-oss-120b`. Check that your AI provider allows apps used by children |
 | `NEXT_PUBLIC_SENTRY_DSN` | Error reports |
-| `NEXT_PUBLIC_APK_URL`, `NEXT_PUBLIC_VIDEO_URL` | Links on the home page |
+| `NEXT_PUBLIC_APK_URL`, `NEXT_PUBLIC_VIDEO_URL` | Other links for the download and the video on the home page |
 
 They are explained in [web/.env.example](web/.env.example). Without them the site still works, using the built-in rules.
 
