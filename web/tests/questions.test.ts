@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { adaptLevel, BANK, chooseQuestion, SUBJECTS } from "../convex/questions";
 import { allLines, clipId, sayQuestion } from "../convex/say";
@@ -34,6 +34,14 @@ describe("voice", () => {
     for (const q of BANK.filter((x) => x.subject === "MATHS")) expect(digits(sayQuestion(q.prompt))).toEqual(digits(q.prompt));
     expect(sayQuestion("17 + 6 = ?")).toBe("What is 17 plus 6?");
   });
+  it("has no silent recordings, on the website or in the app", () => {
+    // A silent MP3 is almost all zero bytes; one with sound has very few.
+    for (const dir of ["public/voice", "../android/app/src/main/assets/voice"]) {
+      const files = readdirSync(dir).filter((f) => f.endsWith(".mp3"));
+      expect(files.length).toBeGreaterThan(400);
+      expect(files.filter((f) => { let zeros = 0; const b = readFileSync(`${dir}/${f}`); for (let i = 0; i < b.length; i += 4) if (b[i] === 0) zeros++; return zeros > b.length / 8; })).toEqual([]);
+    }
+  }, 30_000);
   it("has a recording for every line, and no leftovers", () => {
     const want = new Set(allLines(BANK).map((l) => `${clipId(l)}.mp3`));
     expect(want.size).toBe(allLines(BANK).length);

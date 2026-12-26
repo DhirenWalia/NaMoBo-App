@@ -35,3 +35,7 @@ Turned on Sentry on the live site. The weekly note now says why the AI coach did
 Got the Mastra coach writing weekly notes on the live site with Groq (`web/lib/coach.ts`), and linked a real phone to the live parent page.
 Published the Android app (tag `app-v1.0.0`) and turned on the download button.
 Added a Mastra planner that sets each child's subject mix, difficulty and topics from class, age, results and phone use. Convex checks every plan against fixed limits (`web/lib/planner.ts`, `web/convex/plan.ts`, `web/convex/plans.ts`). Fixed videos carrying on in a floating window over the question; they now pause and resume (`android/app/src/main/java/com/example/kidmode/KidModeService.kt`). Made the demo video with scripts in `video/`. Published it as app version 1.0.1 (tag `app-v1.0.1`).
+
+### 2026-12-26 - working tree
+
+Fixed the app's silent voice: 1,964 of its recordings had been saved without sound, so all of them were recorded again and a test now catches silent files (`voice/record.mjs`, `web/tests/questions.test.ts`). Made the planner faster (`web/lib/planner.ts`). Published it as app version 1.0.2 (tag `app-v1.0.2`).

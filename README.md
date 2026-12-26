@@ -6,7 +6,7 @@
 
 Taking the phone away usually ends in tears. NaMoBo tries something gentler. It pauses a child's videos for one short question, reads it aloud in a warm voice, and sends them straight back with a few stars. Parents get a simple weekly page that shows what is going well and what needs a little help. It is made for children in Classes 1 to 5.
 
-**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute demo, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.0.1/NaMoBo.apk) (1.0.1, 38 MB, Android 8 or newer; [no sound yet](#what-it-cant-do-yet)) · [Build log](hackathon.md)
+**[Try it live](https://na-mo-bo-app.vercel.app)** · [One-minute demo, no sign-up](https://na-mo-bo-app.vercel.app/try) · [Download the Android app](https://github.com/DhirenWalia/NaMoBo-App/raw/app-v1.0.2/NaMoBo.apk) (1.0.2, 45 MB, Android 8 or newer) · [Build log](hackathon.md)
 
 Built in week 2 of [Build Break](https://buildbreak.sh), with [Convex](https://convex.dev), [Mastra](https://mastra.ai) and [Sentry](https://sentry.io).
 
@@ -89,12 +89,12 @@ Here is a real plan the live site made for a demo child in Class 2: 42% Maths, 3
 
 | Check | Result |
 | --- | --- |
-| Website tests: answers, PIN lock, phone linking, plan limits, both agents against a stand-in as strict as Groq | 32 of 32 pass |
+| Website tests: answers, PIN lock, phone linking, plan limits, silent recordings, both agents against a stand-in as strict as Groq | 33 of 33 pass |
 | Android tests | 49 written, 48 pass, 1 always skipped |
 | A real phone (Galaxy A34, Android 16): breaks over YouTube, pausing and carrying on, closed apps, linking, live totals | Works |
-| Live planner with the real model, 25 December 2026 | 3 requests: 2 planned by AI (3.7 s and 13.2 s), 1 ran out of time and used the rules |
+| Live planner with the real model, 26 December 2026 | 4 of 4 plans written by AI: the first in 5 s, then 26 to 32 s when asked back to back |
 
-These need reading with care. One phone is not every phone, three plans are not many, and no child outside the project has used it yet. Whether it really helps a child learn is still unknown.
+These need reading with care. One phone is not every phone, four plans are not many, and no child outside the project has used it yet. Whether it really helps a child learn is still unknown.
 
 ## How it looks, and why
 
@@ -134,7 +134,7 @@ The typefaces are [Baloo 2](https://github.com/EkType/Baloo2) and [Mukta](https:
 | [web/app](web/app), [web/components](web/components) | The pages and their parts |
 | [web/convex](web/convex) | The backend: tables, rules, questions, phone linking |
 | [web/lib](web/lib) | The two Mastra agents, voice playback, error cleaning |
-| [web/tests](web/tests) | 32 tests |
+| [web/tests](web/tests) | 33 tests |
 | [android](android) | The Android app |
 | [voice](voice) | Records Tara and the video's narrator |
 | [video](video) | The demo video, as code |
@@ -153,7 +153,7 @@ The moving picture at the top comes from the demo video, which is made by code, 
 
 ## The voice
 
-Every line was recorded once, on a laptop, with the open [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice model (Apache 2.0). Playing the recordings costs nothing and needs no key. After changing a question, record the new lines. Finished ones are skipped, and a test fails if a website line is missing:
+Every line was recorded once, on a laptop, with the open [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) voice model (Apache 2.0). Playing the recordings costs nothing and needs no key. After changing a question, record the new lines. Finished ones are skipped, and tests fail if a website line is missing or any recording is silent:
 
 ```bash
 cd voice
@@ -180,7 +180,6 @@ Other apps in this area, such as KidPause and Quiz Break Kids, were found but no
 - **English only.** Hindi is built but hidden for this release. The voice has an American accent, as the free model has no Indian English one.
 - **Android only,** and tested on one phone. It isn't on Google Play, so Android asks for permission to install it.
 - **There is no PIN reset** and no way to move a family to another browser.
-- **Tara is silent in app 1.0.1.** Its recordings were saved wrongly, so questions appear without sound. The website is not affected. Version 1.0.2 fixes this and is being prepared.
 - **The free AI can be slow** when several people use it at once. Then the built-in rules step in.
 
 ## What it costs to run
@@ -223,7 +222,7 @@ cd android
 
 ## Status
 
-As of 25 December 2026, the website, backend, both agents, error reports and Android app 1.0.1 are live. The website was built from scratch for Build Break. The Android app grew out of the team's own prototype, started on 20 December 2026. [hackathon.md](hackathon.md) has the full log.
+As of 26 December 2026, the website, backend, both agents, error reports and Android app 1.0.2 are live. The website was built from scratch for Build Break. The Android app grew out of the team's own prototype, started on 20 December 2026. [hackathon.md](hackathon.md) has the full log.
 
 Next: make the phone follow the question plan, ask a teacher to review the questions, and try it with real families.
 

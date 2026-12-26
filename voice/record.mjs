@@ -4,16 +4,19 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, unlinkSyn
 import { Mp3Encoder } from "@breezystack/lamejs";
 import { AutoTokenizer, env, StyleTextToSpeech2Model } from "@huggingface/transformers";
 import { KokoroTTS } from "kokoro-js";
-import { BANK } from "../web/convex/questions.ts";
-import { allLines, clipId } from "../web/convex/say.ts";
+import { registerHooks } from "node:module";
 import { appLines } from "./app-lines.mjs";
+
+// The website's files import each other without ".ts", which Node needs spelled out.
+registerHooks({ resolve: (name, ctx, next) => next(/^\.\.?\/[^.]+$/.test(name) && ctx.parentURL?.includes("/web/convex/") ? `${name}.ts` : name, ctx) });
+const { BANK } = await import("../web/convex/questions.ts"), { allLines, clipId } = await import("../web/convex/say.ts");
 
 const VOICE = "af_heart";
 const WEB = "../web/public/voice";
 const app = process.argv[2] === "app";
 if (!app && process.argv[2] !== "web") throw new Error("Say which to record: web or app");
 const OUT = app ? "../android/app/src/main/assets/voice" : WEB;
-const KBPS = app ? 32 : 48; // smaller files keep the app download small
+const KBPS = app ? 40 : 48; // smaller files keep the app download small. At 32 the encoder writes silence!
 const [part, parts] = [Number(process.argv[3] ?? 0), Number(process.argv[4] ?? 1)];
 env.cacheDir = "./.cache";
 mkdirSync(OUT, { recursive: true });
@@ -46,13 +49,14 @@ for (const line of todo) {
   const { audio, sampling_rate: rate } = await tts.generate(line, { voice: VOICE, speed: 0.92 });
   const { pcm, peak } = polish(audio, rate);
   const seconds = pcm.length / rate;
-  if (peak < 0.05 || seconds < 0.4 || seconds > 4 + line.length * 0.16) throw new Error(`Bad recording (${seconds.toFixed(1)} s, peak ${peak}): ${line}`);
+  if (!(peak >= 0.05) || seconds < 0.4 || seconds > 4 + line.length * 0.16) throw new Error(`Bad recording (${seconds.toFixed(1)} s, peak ${peak}): ${line}`);
   const enc = new Mp3Encoder(1, rate, KBPS);
   const chunks = [];
   for (let i = 0; i < pcm.length; i += 1152) chunks.push(Buffer.from(enc.encodeBuffer(pcm.subarray(i, i + 1152))));
   chunks.push(Buffer.from(enc.flush()));
-  const file = `${OUT}/${clipId(line)}.mp3`;
-  writeFileSync(`${file}.tmp`, Buffer.concat(chunks));
+  const file = `${OUT}/${clipId(line)}.mp3`, mp3 = Buffer.concat(chunks);
+  if (mp3.filter((b) => b === 0).length > mp3.length / 2) throw new Error(`The file came out silent: ${line}`);
+  writeFileSync(`${file}.tmp`, mp3);
   renameSync(`${file}.tmp`, file);
   if (++done % 25 === 0) console.log(`part ${part}: ${done}/${todo.length}`);
 }
