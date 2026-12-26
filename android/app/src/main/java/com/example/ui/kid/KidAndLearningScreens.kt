@@ -4,6 +4,10 @@ import com.example.Features
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -29,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -1068,9 +1073,10 @@ fun LearningBreakScreen(
         }
     }
 
-    LaunchedEffect(state.finished, state.isPractice, state.revealAnswer) {
+    // Back to the video once Tara has finished talking, or after 7 seconds if something goes wrong with the sound.
+    LaunchedEffect(state.finished, state.isPractice, state.revealAnswer, state.reacting) {
         if (state.finished && !state.isPractice && !state.revealAnswer) {
-            delay(2000L)
+            delay(if (state.reacting) 7000L else 1200L)
             onCloseBack()
         }
     }
@@ -1166,7 +1172,7 @@ fun LearningBreakScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 TaraMascot(pose = TaraPose.LIGHTBULB, size = 76.dp)
-                                Text(stringResource(R.string.break_nice_try_title), fontFamily = Baloo2Family, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = NamoboColors.Ink, textAlign = TextAlign.Center)
+                                Text(state.reaction ?: stringResource(R.string.break_nice_try_title), fontFamily = Baloo2Family, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = NamoboColors.Ink, textAlign = TextAlign.Center)
                                 revealCard()
                             }
                             Column(
@@ -1192,7 +1198,7 @@ fun LearningBreakScreen(
                                 TaraMascot(pose = TaraPose.LIGHTBULB, size = 104.dp)
                                 Spacer(Modifier.height(10.dp))
                                 Text(
-                                    text = stringResource(R.string.break_nice_try_title),
+                                    text = state.reaction ?: stringResource(R.string.break_nice_try_title),
                                     fontFamily = Baloo2Family,
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 26.sp,
@@ -1231,7 +1237,7 @@ fun LearningBreakScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = if (drawAccuracy != null) stringResource(drawPraiseRes) else stringResource(R.string.break_done_title),
+                                    text = if (drawAccuracy != null) stringResource(drawPraiseRes) else state.reaction ?: stringResource(R.string.break_done_title),
                                     fontFamily = Baloo2Family,
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 30.sp,
@@ -1267,7 +1273,7 @@ fun LearningBreakScreen(
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                                 RewardScene(height = 240.dp, taraPose = TaraPose.CHEER)
                                 Text(
-                                    text = if (drawAccuracy != null) stringResource(drawPraiseRes) else stringResource(R.string.break_done_title),
+                                    text = if (drawAccuracy != null) stringResource(drawPraiseRes) else state.reaction ?: stringResource(R.string.break_done_title),
                                     fontFamily = Baloo2Family,
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 34.sp,
@@ -1353,15 +1359,6 @@ fun LearningBreakScreen(
                                             onClick = onSpeakPrompt,
                                             trailing = { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = NamoboColors.TealDeep, modifier = Modifier.size(16.dp)) }
                                         )
-                                        if (micAllowed && item.speakable) {
-                                            TactilePillChip(
-                                                label = if (state.listening) stringResource(R.string.break_listening) else stringResource(R.string.break_speak),
-                                                onClick = onSpeakAnswer,
-                                                containerColor = if (state.listening) NamoboColors.TerracottaTint else NamoboColors.PureWhite,
-                                                borderColor = if (state.listening) NamoboColors.Terracotta else NamoboColors.Kajal,
-                                                trailing = { Icon(Icons.Default.Mic, contentDescription = null, tint = if (state.listening) NamoboColors.Terracotta else NamoboColors.TealDeep, modifier = Modifier.size(16.dp)) }
-                                            )
-                                        }
                                     }
                                 }
                             }
@@ -1387,11 +1384,18 @@ fun LearningBreakScreen(
                                     color = NamoboColors.TealDeep
                                 )
                             }
+                        } else if (state.heard != null && state.feedbackText == null) {
+                            Text(
+                                stringResource(R.string.break_heard, state.heard),
+                                fontFamily = Baloo2Family, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = NamoboColors.TealDeep,
+                                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("break_heard")
+                            )
                         } else if (state.feedbackText != null) {
                             val fbStr = when (state.feedbackText) {
                                 "RAPID" -> stringResource(R.string.break_take_time)
                                 "NO_HEAR" -> stringResource(R.string.break_could_not_hear)
-                                else -> stringResource(R.string.break_almost)
+                                "SPEECH_NOT_READY" -> stringResource(R.string.break_speech_not_ready)
+                                else -> state.reaction ?: stringResource(R.string.break_almost)
                             }
                             Row(
                                 modifier = Modifier
@@ -1407,6 +1411,38 @@ fun LearningBreakScreen(
                                 Text(fbStr, fontFamily = Baloo2Family, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = NamoboColors.GentleCoral)
                             }
                         }
+                    }
+                }
+
+                val speakButton: @Composable () -> Unit = {
+                    if (micAllowed && item.speakable) {
+                        val pulse by rememberInfiniteTransition(label = "mic").animateFloat(
+                            1f, if (state.listening) 1.25f else 1f, infiniteRepeatable(tween(550), RepeatMode.Reverse), label = "mic"
+                        )
+                        TactileSurface(
+                            enabled = state.optionsUnlocked,
+                            onClick = onSpeakAnswer,
+                            shape = CircleShape,
+                            containerColor = if (state.listening) NamoboColors.TerracottaTint else NamoboColors.StarYellowLight,
+                            borderColor = if (state.listening) NamoboColors.Terracotta else NamoboColors.Kajal.copy(alpha = 0.50f),
+                            borderWidth = 1.5.dp,
+                            shadowOffset = 2.5.dp,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag("break_speak_btn")
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    Icons.Default.Mic, contentDescription = null,
+                                    tint = if (state.listening) NamoboColors.Terracotta else NamoboColors.TealDeep,
+                                    modifier = Modifier.size(26.dp).graphicsLayer { scaleX = pulse; scaleY = pulse }
+                                )
+                                Text(
+                                    stringResource(if (state.listening) R.string.break_listening else R.string.break_speak),
+                                    fontFamily = Baloo2Family, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                                    color = if (state.optionsUnlocked) NamoboColors.Ink else NamoboColors.DisabledText
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(14.dp))
                     }
                 }
 
@@ -1465,7 +1501,7 @@ fun LearningBreakScreen(
                             item.options.chunked(2).forEach { pair ->
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     pair.forEach { opt ->
-                                        val isWrong = lastWrongOption == opt && state.feedbackText != null
+                                        val isWrong = (lastWrongOption == opt || state.heard == opt) && state.feedbackText in setOf("ALMOST", "RAPID")
                                         Box(modifier = Modifier.weight(1f)) {
                                             TactileSurface(
                                                 enabled = state.optionsUnlocked,
@@ -1517,7 +1553,7 @@ fun LearningBreakScreen(
                         // L1 · Vertical list of 62dp cards for word answers
                         Column(verticalArrangement = Arrangement.spacedBy(if (isLandscape) 8.dp else 12.dp), modifier = Modifier.fillMaxWidth()) {
                             item.options.forEach { opt ->
-                                val isWrong = lastWrongOption == opt && state.feedbackText != null
+                                val isWrong = (lastWrongOption == opt || state.heard == opt) && state.feedbackText in setOf("ALMOST", "RAPID")
                                 Box(modifier = Modifier.fillMaxWidth()) {
                                     TactileSurface(
                                         enabled = state.optionsUnlocked,
@@ -1592,6 +1628,7 @@ fun LearningBreakScreen(
                             verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
+                            speakButton()
                             answerSection()
                         }
                     }
@@ -1603,6 +1640,7 @@ fun LearningBreakScreen(
                     ) {
                         promptSection()
                         Spacer(Modifier.height(16.dp))
+                        speakButton()
                         answerSection()
                         if (state.isPractice) {
                             TextButton(onClick = onCloseBack, modifier = Modifier.heightIn(min = 48.dp).padding(top = 6.dp)) {

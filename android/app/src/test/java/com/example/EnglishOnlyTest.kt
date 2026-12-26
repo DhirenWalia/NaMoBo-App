@@ -1,8 +1,6 @@
 package com.example
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.content.ContentLoader
@@ -50,14 +48,31 @@ class EnglishOnlyTest {
     }
 
     @Test
+    fun taraReactsToEveryKindOfAnswer() {
+        val clips = VoiceClips(context); val reactions = com.example.speech.Reactions(context)
+        for (moment in com.example.speech.Reactions.Moment.entries) {
+            val all = reactions.lines.getValue(moment)
+            assertTrue("$moment", all.isNotEmpty() && all.all(clips::has))
+            val said = List(30) { reactions.pick(moment) }
+            if (all.size > 1) assertTrue("$moment repeats itself", said.zipWithNext().none { (a, b) -> a == b })
+        }
+    }
+
+    @Test
     @Config(sdk = [35], qualifiers = "hi-rIN")
     fun staysEnglishOnAHindiPhone() {
         assertEquals("English", context.getString(R.string.subj_english))
     }
 
     @Test
-    fun neverAsksForTheMicrophone() {
-        val asked = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
-        assertFalse(Manifest.permission.RECORD_AUDIO in asked)
+    fun spokenAnswersAreOffUntilAParentTurnsThemOn() = runBlocking {
+        assertFalse(com.example.data.prefs.PreferencesStore(context).current().speakAnswers)
+    }
+
+    /** A child's voice must never go online, so the ordinary recognizer, which may use the internet, is not allowed. */
+    @Test
+    fun speechStaysOnThePhone() {
+        val used = java.io.File("src/main/java").walk().filter { it.extension == "kt" }.filter { "createSpeechRecognizer(" in it.readText() }.toList()
+        assertTrue("$used", used.isEmpty())
     }
 }

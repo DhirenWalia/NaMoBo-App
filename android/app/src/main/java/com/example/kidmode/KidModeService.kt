@@ -278,7 +278,7 @@ class KidModeService : Service() {
 
         val pkg = detectedPkg ?: return IDLE_POLL_MS
         // Priority 2: Own or exempt package
-        if (pkg == packageName || pkg in cachedExemptPkgs) {
+        if (pkg == packageName || pkg in cachedExemptPkgs || isPermissionAsk(pkg)) {
             lastBlockedPkg = null
             if (pkg == packageName) {
                 // Stops a floating video window from playing over NaMoBo. Tara's voice isn't affected by the key.
@@ -390,7 +390,7 @@ class KidModeService : Service() {
             )
         )
         if (due && (nowElapsed - lastPopupTriggerElapsedMs >= 8_000L)) {
-            val micAllowed = PermissionHelper.hasMicrophonePermission(this)
+            val micAllowed = com.example.Features.READING_LAB && PermissionHelper.hasMicrophonePermission(this)
             val targetClass = effectiveClassOverride ?: child.classLevel
             val categoryOrder = com.example.engine.breaks.BreakScheduler.parseCategoryOrder(prefs.popupCategoryOrderCsv)
             val kind = repo.scheduler.kindFor(
@@ -687,6 +687,15 @@ class KidModeService : Service() {
     }
 
     companion object {
+        /** Until when Android's own "Allow?" window may show in Kid Mode. Set only when a parent has just asked for a permission. */
+        @Volatile private var permissionAskUntilMs = 0L
+
+        fun permissionAskStarted() { permissionAskUntilMs = SystemClock.elapsedRealtime() + 60_000L }
+        fun permissionAskEnded() { permissionAskUntilMs = 0L }
+
+        fun isPermissionAsk(pkg: String): Boolean =
+            pkg.endsWith(".permissioncontroller") && SystemClock.elapsedRealtime() < permissionAskUntilMs
+
         /** The app the last break appeared over. */
         @Volatile
         private var interruptedPkg: String? = null

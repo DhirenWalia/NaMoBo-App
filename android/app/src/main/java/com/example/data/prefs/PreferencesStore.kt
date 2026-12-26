@@ -35,6 +35,7 @@ data class AppPrefs(
     val popupIntervalOverrideMinutes: Int = 0, // 0 = auto (model decides)
     val showMathsLab: Boolean = true,
     val showReadingLab: Boolean = true,
+    val speakAnswers: Boolean = false,
     val popupCategoryOrderCsv: String = "QUIZ,PUZZLE,READ_ALOUD,DRAWING",
     val bothKidsMode: Boolean = false,
     val demoGapOverrideMinutes: Int = 0,
@@ -73,6 +74,7 @@ class PreferencesStore(private val context: Context) {
         val POPUP_INTERVAL_OVERRIDE = intPreferencesKey("popup_interval_override_minutes")
         val SHOW_MATHS_LAB = booleanPreferencesKey("show_maths_lab")
         val SHOW_READING_LAB = booleanPreferencesKey("show_reading_lab")
+        val SPEAK_ANSWERS = booleanPreferencesKey("speak_answers")
         val POPUP_CATEGORY_ORDER = stringPreferencesKey("popup_category_order_csv")
         val BOTH_KIDS_MODE = booleanPreferencesKey("both_kids_mode")
         val DEMO_GAP_OVERRIDE = intPreferencesKey("demo_gap_override")
@@ -109,7 +111,8 @@ class PreferencesStore(private val context: Context) {
             pauseMinutes = p[Keys.PAUSE_MINUTES] ?: 2,
             popupIntervalOverrideMinutes = p[Keys.POPUP_INTERVAL_OVERRIDE] ?: 0,
             showMathsLab = p[Keys.SHOW_MATHS_LAB] ?: true,
-            showReadingLab = Features.MICROPHONE && p[Keys.SHOW_READING_LAB] ?: true,
+            speakAnswers = p[Keys.SPEAK_ANSWERS] ?: false,
+            showReadingLab = Features.READING_LAB && p[Keys.SHOW_READING_LAB] ?: true,
             popupCategoryOrderCsv = p[Keys.POPUP_CATEGORY_ORDER] ?: "QUIZ,PUZZLE,READ_ALOUD,DRAWING",
             bothKidsMode = p[Keys.BOTH_KIDS_MODE] ?: false,
             demoGapOverrideMinutes = p[Keys.DEMO_GAP_OVERRIDE] ?: 0,
@@ -199,6 +202,10 @@ class PreferencesStore(private val context: Context) {
 
     suspend fun setShowMathsLab(show: Boolean) {
         context.namoboDataStore.edit { it[Keys.SHOW_MATHS_LAB] = show }
+    }
+
+    suspend fun setSpeakAnswers(on: Boolean) {
+        context.namoboDataStore.edit { it[Keys.SPEAK_ANSWERS] = on }
     }
 
     suspend fun setShowReadingLab(show: Boolean) {

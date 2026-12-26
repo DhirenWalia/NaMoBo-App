@@ -1,0 +1,33 @@
+{
+  "first": [
+    "Woohoo! You got it, first try!",
+    "Yes! That's exactly right. Amazing!",
+    "Wow, brilliant! You're a superstar!",
+    "You got it right! Wow, you are amazing!",
+    "Yay! That's the one. Great thinking!",
+    "Super! I'm so proud of you!"
+  ],
+  "kept": [
+    "You did it! I love how you kept trying.",
+    "Yes! You didn't give up, and you got it!",
+    "That's it! Well done for trying again!"
+  ],
+  "almost": [
+    "Ooh, so close! Have another go.",
+    "Not quite. You can do it, try again!",
+    "Nice try! You're almost there. Try once more.",
+    "Good thinking! Let's try one more time."
+  ],
+  "learn": [
+    "Good try! Let's learn this one together.",
+    "That was a tricky one. Let's look at the answer together.",
+    "Nice try! Now we both know the answer."
+  ],
+  "rapid": [
+    "Take your time, and listen carefully."
+  ],
+  "drawing": [
+    "Wow, I love your drawing!",
+    "What a lovely picture! Well done, little artist!"
+  ]
+}

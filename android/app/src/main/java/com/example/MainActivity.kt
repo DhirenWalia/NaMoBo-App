@@ -98,6 +98,7 @@ class MainActivity : ComponentActivity() {
             val lifecycleOwner = LocalLifecycleOwner.current
             DisposableEffect(lifecycleOwner) {
                 val observer = LifecycleEventObserver { _, event ->
+                    if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) vm.stopSpokenAnswer() // never listen in the background
                     if (event == Lifecycle.Event.ON_RESUME) {
                         vm.refreshPermissions()
                         vm.refreshSummaries()
@@ -130,11 +131,17 @@ class MainActivity : ComponentActivity() {
             // Register ActivityResult launchers against the real ComponentActivity before overriding LocalContext.
             val notifLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.RequestPermission()
-            ) { vm.refreshPermissions() }
+            ) {
+                KidModeService.permissionAskEnded()
+                vm.refreshPermissions()
+            }
 
             val micLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.RequestPermission()
-            ) { vm.refreshPermissions() }
+            ) {
+                KidModeService.permissionAskEnded()
+                vm.refreshPermissions()
+            }
 
             val deviceCredentialLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.StartActivityForResult()
@@ -278,6 +285,7 @@ class MainActivity : ComponentActivity() {
                                 fromSettings = current.fromSettings,
                                 onRequestNotifications = {
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                        KidModeService.permissionAskStarted()
                                         notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     } else {
                                         vm.refreshPermissions()
@@ -409,6 +417,14 @@ class MainActivity : ComponentActivity() {
                                 onPopupCategoryOrderChange = { vm.updatePopupCategoryOrder(it) },
                                 onToggleMathsLab = { vm.toggleMathsLab(it) },
                                 onToggleReadingLab = { vm.toggleReadingLab(it) },
+                                micGranted = permissions.microphoneGranted,
+                                onToggleSpeakAnswers = { on ->
+                                    vm.setSpeakAnswers(on)
+                                    if (on && !permissions.microphoneGranted) {
+                                        KidModeService.permissionAskStarted()
+                                        micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                    }
+                                },
                                 onAddChild = { vm.navigate(AppRoute.AddChild) },
                                 onUpdateChildProfile = { id, name, av, yr, mo, cls, subj, tops ->
                                     vm.updateChildProfile(id, name, av, yr, mo, cls, subj, tops)
@@ -493,7 +509,7 @@ class MainActivity : ComponentActivity() {
 
                         is AppRoute.LearningBreak -> LearningBreakScreen(
                             state = breakState,
-                            micAllowed = permissions.microphoneGranted,
+                            micAllowed = prefs.speakAnswers && permissions.microphoneGranted && com.example.speech.isPrivateSpeechAvailable(this@MainActivity),
                             onSpeakPrompt = { vm.speakCurrentBreakPrompt() },
                             onSpeakAnswer = { vm.speakAnswerForBreak(current.childId) },
                             onSelectAnswer = { vm.submitBreakAnswer(current.childId, it) },
@@ -502,6 +518,7 @@ class MainActivity : ComponentActivity() {
                             onCompleteDrawing = { accuracy, stars -> vm.completeDrawingBreak(current.childId, accuracy, stars) },
                             onNextPractice = { vm.startLearningBreak(current.childId, isPractice = true) },
                             onCloseBack = {
+                                vm.leaveBreak()
                                 if (current.isPractice) {
                                     if (prefs.kidModeActive) vm.navigate(AppRoute.KidHome(current.childId))
                                     else vm.navigate(AppRoute.DemoPanel)

@@ -17,7 +17,6 @@ import com.example.engine.config.DailyEstimate
 import com.example.engine.config.ItemKind
 import com.example.engine.config.Lang
 import com.example.engine.selection.EngineContentItem
-import com.example.engine.speech.NumberParser
 import com.example.engine.speech.ReadAloudScore
 import com.example.kidmode.DeviceBrand
 import com.example.kidmode.KidModeService
@@ -25,6 +24,8 @@ import com.example.kidmode.PermissionHelper
 import com.example.kidmode.PermissionSnapshot
 import com.example.kidmode.UsageAggregator
 import com.example.security.PasskeyCheckResult
+import com.example.engine.speech.SpokenAnswer
+import com.example.speech.Reactions.Moment
 import com.example.speech.SpeechResult
 import com.example.speech.TtsVoiceStatus
 import kotlinx.coroutines.Job
@@ -110,9 +111,12 @@ data class BreakUiState(
     val pauseSecondsLeft: Int = 0,
     val numberInput: String = "",
     val listening: Boolean = false,
+    val heard: String? = null, // the answer the phone thinks the child said
     val startedAtMs: Long = 0L,
     val completedSessionId: String = "",
-    val drawingAccuracyPercent: Int? = null
+    val drawingAccuracyPercent: Int? = null,
+    val reaction: String? = null, // what Tara says about the answer, also shown on screen
+    val reacting: Boolean = false // she is still saying it
 )
 
 data class ReadAloudUiState(
@@ -614,6 +618,7 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
         subjectFilter: String? = if (isPractice) _breakState.value.subjectFilter else null
     ) {
         pauseJob?.cancel()
+        stopSpokenAnswer()
         viewModelScope.launch {
             val child = repo.db.childDao().getById(childId) ?: return@launch
             val allKids = _children.value
@@ -642,7 +647,7 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
                     isPractice -> ItemKind.QUIZ
                     else -> repo.scheduler.kindFor(
                         child.breakCounter,
-                        _permissions.value.microphoneGranted,
+                        com.example.Features.READING_LAB && _permissions.value.microphoneGranted,
                         classLevel = effClass,
                         categoryOrder = com.example.engine.breaks.BreakScheduler.parseCategoryOrder(_prefs.value.popupCategoryOrderCsv)
                     )
@@ -716,8 +721,11 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
                 KidModeService.resetCounterRequested = true
             }
             refreshSummaries()
+            val line = reactions.pick(Moment.DRAWING)
             _breakState.update {
                 it.copy(
+                    reaction = line,
+                    reacting = true,
                     tryNumber = 1,
                     finished = true,
                     revealAnswer = false,
@@ -726,6 +734,7 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
                     drawingAccuracyPercent = clampedAccuracy
                 )
             }
+            react(line)
         }
     }
 
@@ -736,6 +745,7 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
 
     fun speakCurrentBreakPrompt() {
         val item = _breakState.value.item ?: return
+        stopSpokenAnswer()
         tts.speak(item.ttsText ?: item.prompt, item.lang.code)
     }
 
@@ -743,7 +753,8 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
         _breakState.update { it.copy(numberInput = value.take(4)) }
     }
 
-    fun submitBreakAnswer(childId: String, givenAnswer: String) {
+    fun submitBreakAnswer(childId: String, givenAnswer: String, spoken: Boolean = false) {
+        if (!spoken) stopSpokenAnswer()
         val state = _breakState.value
         val item = state.item ?: return
         if (state.finished) return
@@ -778,8 +789,11 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
                     KidModeService.resetCounterRequested = true
                 }
                 refreshSummaries()
+                val line = reactions.pick(if (!correct) Moment.LEARN else if (outcome.tryNumber <= 1) Moment.FIRST else Moment.KEPT)
                 _breakState.update {
                     it.copy(
+                        reaction = line,
+                        reacting = true,
                         tryNumber = outcome.tryNumber,
                         finished = true,
                         revealAnswer = revealAfterTwoWrong,
@@ -788,20 +802,25 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
                         showHint = true
                     )
                 }
+                react(line)
             }
         } else {
-            val feedback = if (outcome.rapidGuess) {
-                speakCurrentBreakPrompt()
-                "RAPID"
-            } else "ALMOST"
+            val feedback = if (outcome.rapidGuess) "RAPID" else "ALMOST"
+            val line = reactions.pick(if (outcome.rapidGuess) Moment.RAPID else Moment.ALMOST)
             _breakState.update {
                 it.copy(
                     tryNumber = outcome.tryNumber,
                     showHint = outcome.showHint,
                     feedbackText = feedback,
+                    reaction = line,
                     numberInput = "",
                     wrongShakeTrigger = it.wrongShakeTrigger + 1
                 )
+            }
+            // After a quick guess she reads the question again, unless the child has already moved on.
+            react(line) {
+                val now = _breakState.value
+                if (outcome.rapidGuess && now.item?.id == item.id && !now.finished && now.reaction == line) viewModelScope.launch { tts.speak(item.ttsText ?: item.prompt, item.lang.code) }
             }
         }
     }
@@ -819,28 +838,54 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    private val reactions = com.example.speech.Reactions(app)
+
+    private fun react(line: String, then: () -> Unit = {}) {
+        tts.speak(line, "en") {
+            _breakState.update { if (it.reaction == line) it.copy(reacting = false) else it }
+            then()
+        }
+    }
+
+    /** The child has left the question, so Tara and the microphone both stop. */
+    fun leaveBreak() {
+        stopSpokenAnswer()
+        tts.stop()
+    }
+
+    private val listenSeconds = 8
+    private var spokenJob: Job? = null
+
+    /** Stops listening and forgets what was heard, for example when the child taps an answer instead. */
+    fun stopSpokenAnswer() {
+        spokenJob?.cancel()
+        if (_breakState.value.listening) speechInput.stop()
+        _breakState.update { it.copy(listening = false, heard = null) }
+    }
+
+    /** Listens for the answer. The phone works out the words by itself, and the sound is never saved or sent. */
     fun speakAnswerForBreak(childId: String) {
-        val item = _breakState.value.item ?: return
-        _breakState.update { it.copy(listening = true, feedbackText = null) }
-        speechInput.startListening(item.lang.code, repo.config.readAloud.maxListenSeconds) { res ->
-            _breakState.update { it.copy(listening = false) }
-            when (res) {
-                is SpeechResult.Error -> _breakState.update { it.copy(feedbackText = "NO_HEAR") }
-                is SpeechResult.Success -> {
-                    if (item.format.name == "NUMBER") {
-                        val parsed = res.alternatives.firstNotNullOfOrNull { NumberParser.parse(it, item.lang) }
-                        if (parsed != null) {
-                            _breakState.update { it.copy(numberInput = parsed.toString()) }
-                            submitBreakAnswer(childId, parsed.toString())
-                        } else {
-                            _breakState.update { it.copy(feedbackText = "NO_HEAR") }
-                        }
-                    } else {
-                        val matched = repo.readAloudScorer.matchBestOption(res.alternatives, item.options, item.lang)
-                        if (matched != null) submitBreakAnswer(childId, matched)
-                        else _breakState.update { it.copy(feedbackText = "NO_HEAR") }
-                    }
-                }
+        val state = _breakState.value
+        val item = state.item ?: return
+        if (state.listening) { speechInput.finishNow(); return }
+        if (state.finished || !state.optionsUnlocked) return
+        spokenJob?.cancel()
+        tts.stop() // so the phone doesn't hear Tara
+        _breakState.update { it.copy(listening = true, feedbackText = null, heard = null) }
+        speechInput.startListening(item.lang.code, listenSeconds, item.options) { res ->
+            if (_breakState.value.item?.id != item.id || _breakState.value.finished) return@startListening
+            val said = (res as? SpeechResult.Success)?.alternatives.orEmpty()
+            val answer = if (item.format.name == "NUMBER") SpokenAnswer.number(said)?.toString() else SpokenAnswer.match(said, item.options)
+            if (answer == null) {
+                val why = if ((res as? SpeechResult.Error)?.messageCode == "NOT_READY") "SPEECH_NOT_READY" else "NO_HEAR"
+                _breakState.update { it.copy(listening = false, feedbackText = why) }
+                return@startListening
+            }
+            _breakState.update { it.copy(listening = false, heard = answer, numberInput = if (item.format.name == "NUMBER") answer else it.numberInput) }
+            // A moment to see what was heard. Tapping any answer first cancels this.
+            spokenJob = viewModelScope.launch {
+                delay(1200L)
+                submitBreakAnswer(childId, answer, spoken = true)
             }
         }
     }
@@ -1122,6 +1167,11 @@ class NamoboViewModel(application: Application) : AndroidViewModel(application) 
 
     fun toggleReadingLab(show: Boolean) {
         viewModelScope.launch { repo.prefs.setShowReadingLab(show) }
+    }
+
+    fun setSpeakAnswers(on: Boolean) {
+        if (on) speechInput.prepare()
+        viewModelScope.launch { repo.prefs.setSpeakAnswers(on) }
     }
 
     fun updatePopupCategoryOrder(order: List<ItemKind>) {

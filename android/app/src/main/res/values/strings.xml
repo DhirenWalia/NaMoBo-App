@@ -249,9 +249,15 @@
     <string name="break_almost">Almost! Try again.</string>
     <string name="break_take_time">Take your time and listen carefully.</string>
     <string name="break_listen">Listen</string>
-    <string name="break_speak">Speak</string>
-    <string name="break_listening">Listening…</string>
-    <string name="break_could_not_hear">Couldn\'t hear clearly. Tap your answer.</string>
+    <string name="break_speak">Say your answer</string>
+    <string name="break_heard">I heard: %1$s</string>
+    <string name="break_speech_not_ready">I can\'t listen just yet. Tap your answer.</string>
+    <string name="settings_speak_answers">Let my child say the answer</string>
+    <string name="settings_speak_answers_desc">The phone understands the words by itself. The sound is never saved or sent. Tapping still works.</string>
+    <string name="settings_speak_answers_missing">This phone can\'t understand speech without sending it online, so this stays off.</string>
+    <string name="settings_speak_answers_blocked">Allow the microphone for NaMoBo in the phone\'s settings to use this.</string>
+    <string name="break_listening">I\'m listening…</string>
+    <string name="break_could_not_hear">I didn\'t catch that. Try again, or tap your answer.</string>
     <string name="break_done_title">Awesome job!</string>
     <string name="break_nice_try_title">Good try! Let\'s learn it</string>
     <string name="break_correct_answer_label">Correct answer</string>
@@ -305,7 +311,7 @@
     <string name="consent_sec_record_title">What we record, only in Kid Mode</string>
     <string name="consent_sec_record_body">Which apps your child opens and for how long, quiz answers, age, class and chosen subjects.</string>
     <string name="consent_sec_never_title">What we never record</string>
-    <string name="consent_sec_never_body">Anything outside Kid Mode, messages, contacts, photos, location or voice recordings.</string>
+    <string name="consent_sec_never_body">Anything outside Kid Mode, messages, contacts, photos, location or voice recordings. If you turn on spoken answers, the microphone listens only after your child taps the button. The phone works out the words by itself and the sound is not kept.</string>
     <string name="consent_sec_where_title">Where your data stays</string>
     <string name="consent_sec_where_body">On this phone. If you link the parent page on the web, each child’s class and daily totals also go to our online database (run by Convex), without names. No ads. Never sold. Delete everything here in Settings → Privacy, and delete the online copy on the parent page.</string>
     <string name="child_name_placeholder">For example, Aarav</string>
@@ -349,7 +355,7 @@
     <string name="privacy_collected_title">Collected only in Kid Mode</string>
     <string name="privacy_collected_body">App categories and minutes, quiz answers and stars.</string>
     <string name="privacy_never_title">Never collected</string>
-    <string name="privacy_never_body">Your own phone use, messages, contacts, photos, location or voice recordings.</string>
+    <string name="privacy_never_body">Your own phone use, messages, contacts, photos, location or voice recordings. If you turn on spoken answers, the microphone listens only after your child taps the button. The phone works out the words by itself and the sound is not kept.</string>
     <string name="privacy_consent_line">Consent given by %1$s · version %2$d</string>
     <string name="privacy_delete_warn">This removes every profile, score and setting from this phone. It cannot be undone.</string>
     <!-- Parent page on the web -->

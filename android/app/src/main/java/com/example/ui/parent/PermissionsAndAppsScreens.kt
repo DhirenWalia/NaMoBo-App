@@ -77,7 +77,7 @@ fun PermissionsWizardScreen(
                 onRequestNotifications()
                 true
             }
-            Features.MICROPHONE && !permissions.microphoneGranted && lastLaunchedStep != "MIC" -> {
+            Features.READING_LAB && !permissions.microphoneGranted && lastLaunchedStep != "MIC" -> {
                 lastLaunchedStep = "MIC"
                 onRequestMicrophone()
                 true
@@ -163,7 +163,7 @@ fun PermissionsWizardScreen(
                 details = stringResource(R.string.perm_notif_desc),
                 granted = permissions.notificationsGranted
             )
-            if (Features.MICROPHONE) {
+            if (Features.READING_LAB) {
                 ExpandablePermissionCard(
                     icon = Icons.Default.Mic,
                     title = stringResource(R.string.perm_mic_title),
@@ -179,7 +179,7 @@ fun PermissionsWizardScreen(
             else stringResource(R.string.perm_allow_and_continue),
             onClick = {
                 onRefresh()
-                if (allRequiredReady && permissions.notificationsGranted && (permissions.microphoneGranted || !Features.MICROPHONE)) {
+                if (allRequiredReady && permissions.notificationsGranted && (permissions.microphoneGranted || !Features.READING_LAB)) {
                     onContinue()
                 } else {
                     lastLaunchedStep = ""

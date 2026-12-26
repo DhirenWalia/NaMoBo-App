@@ -56,7 +56,9 @@ export function spoken(prompt) {
 
 /** The English questions the app shows, youngest classes first. */
 export const shown = (items) => items.filter((i) => i.lang === "en" && i.subject !== "HINDI" && i.kind !== "READ_ALOUD").sort((a, b) => a.class - b.class);
-export const appLines = () => [...new Set(shown(JSON.parse(readFileSync(PACK, "utf8")).items).map((i) => i.ttsText))];
+/** What Tara says after an answer. */
+export const reactions = () => Object.values(JSON.parse(readFileSync("../android/app/src/main/assets/content/reactions.json", "utf8"))).flat();
+export const appLines = () => [...new Set([...reactions(), ...shown(JSON.parse(readFileSync(PACK, "utf8")).items).map((i) => i.ttsText)])];
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const raw = readFileSync(PACK, "utf8");

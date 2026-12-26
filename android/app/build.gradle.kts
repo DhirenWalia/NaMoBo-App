@@ -19,8 +19,8 @@ android {
     applicationId = "com.aistudio.namobo.kptxwz"
     minSdk = 26
     targetSdk = 37
-    versionCode = 4
-    versionName = "1.0.2"
+    versionCode = 5
+    versionName = "1.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("boolean", "FIREBASE_ENABLED", firebaseConfigExists.toString())
@@ -113,7 +113,6 @@ val forbiddenPermissions = listOf(
   "android.permission.READ_CONTACTS",
   "android.permission.WRITE_CONTACTS",
   "android.permission.CAMERA",
-  "android.permission.RECORD_AUDIO",
   "android.permission.READ_CALL_LOG",
   "android.permission.WRITE_CALL_LOG",
   "android.permission.READ_PHONE_STATE",

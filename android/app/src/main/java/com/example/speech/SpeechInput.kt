@@ -2,10 +2,13 @@ package com.example.speech
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
+import android.speech.RecognitionSupport
+import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,11 +20,17 @@ sealed class SpeechResult {
     data class Error(val messageCode: String, val recognizerType: String) : SpeechResult()
 }
 
+/** True if this phone can turn speech into words by itself, without sending the sound anywhere. */
+fun isPrivateSpeechAvailable(context: Context): Boolean =
+    Build.VERSION.SDK_INT >= 31 && runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
+
 interface SpeechInput {
     val listening: StateFlow<Boolean>
     val processing: StateFlow<Boolean>
     val partialText: StateFlow<String>
-    fun startListening(langCode: String, maxSeconds: Int = 10, onResult: (SpeechResult) -> Unit)
+    /** Gets the phone ready to listen without the internet, which may mean Android fetching a language once. */
+    fun prepare() {}
+    fun startListening(langCode: String, maxSeconds: Int = 10, hints: List<String> = emptyList(), onResult: (SpeechResult) -> Unit)
     fun finishNow()
     fun stop()
     fun destroy()
@@ -30,7 +39,7 @@ interface SpeechInput {
 /**
  * Low-latency, reusable SpeechRecognizer wrapper tuned for kids reading short and medium sentences.
  * - Reuses a single recognizer instance to avoid binder lag and ERROR_RECOGNIZER_BUSY.
- * - Uses standard system recognizer directly so missing offline packs never block Hindi/Indian English.
+ * - Uses only Android's on-device recognizer. There is no online fallback, so a child's voice never leaves the phone.
  * - Falls back to live partial transcript if the recognizer times out or returns NO_MATCH after speech.
  */
 class AndroidSpeechInput(context: Context) : SpeechInput {
@@ -38,7 +47,7 @@ class AndroidSpeechInput(context: Context) : SpeechInput {
     private val appContext = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
-    private var recognizerType: String = "ONLINE"
+    private var recognizerType: String = "ON_DEVICE"
     private var timeoutRunnable: Runnable? = null
     private var sessionToken: Int = 0
     private var activeDelivery: ((SpeechResult) -> Unit)? = null
@@ -56,16 +65,38 @@ class AndroidSpeechInput(context: Context) : SpeechInput {
 
     private fun ensureRecognizer(): SpeechRecognizer? {
         recognizer?.let { return it }
-        if (!SpeechRecognizer.isRecognitionAvailable(appContext)) return null
+        if (!isPrivateSpeechAvailable(appContext)) return null
         val created = runCatching {
-            recognizerType = "ONLINE"
-            SpeechRecognizer.createSpeechRecognizer(appContext)
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(appContext)
         }.getOrNull()
         recognizer = created
         return created
     }
 
-    override fun startListening(langCode: String, maxSeconds: Int, onResult: (SpeechResult) -> Unit) {
+    /** Indian English if the phone has it, otherwise another English it already has. */
+    @Volatile private var english = "en-IN"
+
+    override fun prepare() {
+        if (Build.VERSION.SDK_INT < 33) return
+        mainHandler.post {
+            val rec = ensureRecognizer() ?: return@post
+            val ask = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
+            runCatching {
+                rec.checkRecognitionSupport(ask, appContext.mainExecutor, object : RecognitionSupportCallback {
+                    override fun onSupportResult(support: RecognitionSupport) {
+                        val wanted = listOf("en-IN", "en-GB", "en-US")
+                        val ready = wanted.firstOrNull { it in support.installedOnDeviceLanguages }
+                        if (ready != null) { english = ready; return }
+                        english = wanted.firstOrNull { it in support.supportedOnDeviceLanguages } ?: return
+                        runCatching { rec.triggerModelDownload(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE, english)) }
+                    }
+                    override fun onError(error: Int) {}
+                })
+            }
+        }
+    }
+
+    override fun startListening(langCode: String, maxSeconds: Int, hints: List<String>, onResult: (SpeechResult) -> Unit) {
         mainHandler.post {
             cancelActiveSession(destroyInstance = false)
             val rec = ensureRecognizer()
@@ -124,7 +155,10 @@ class AndroidSpeechInput(context: Context) : SpeechInput {
                         runCatching { rec.destroy() }
                         if (recognizer === rec) recognizer = null
                     }
-                    deliver(SpeechResult.Error("ERR_$error", recognizerType))
+                    if (error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE || error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED) {
+                        prepare()
+                        deliver(SpeechResult.Error("NOT_READY", recognizerType))
+                    } else deliver(SpeechResult.Error("ERR_$error", recognizerType))
                 }
 
                 override fun onResults(results: Bundle?) {
@@ -154,12 +188,14 @@ class AndroidSpeechInput(context: Context) : SpeechInput {
                 override fun onEvent(eventType: Int, params: Bundle?) {}
             })
 
-            val localeTag = if (langCode.equals("hi", ignoreCase = true)) "hi-IN" else "en-IN"
+            val localeTag = if (langCode.equals("hi", ignoreCase = true)) "hi-IN" else english
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, localeTag)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, localeTag)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+                putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                if (Build.VERSION.SDK_INT >= 33 && hints.isNotEmpty()) putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList(hints))
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
                 putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)

@@ -589,7 +589,7 @@ fun ChildReportScreen(
                         accent = NamoboColors.TealDeep,
                         modifier = Modifier.weight(1f)
                     )
-                    if (Features.MICROPHONE) {
+                    if (Features.READING_LAB) {
                         StatTile(
                             label = stringResource(R.string.report_read_aloud),
                             value = "${summary.readAloudAvgWeek}%",
@@ -1036,6 +1036,8 @@ fun SettingsScreen(
     onPopupCategoryOrderChange: (List<ItemKind>) -> Unit,
     onToggleMathsLab: (Boolean) -> Unit,
     onToggleReadingLab: (Boolean) -> Unit,
+    micGranted: Boolean,
+    onToggleSpeakAnswers: (Boolean) -> Unit,
     onAddChild: () -> Unit,
     onUpdateChildProfile: (String, String, Int, Int, Int, Int, Set<String>, Set<String>) -> Unit,
     onOpenPermissions: () -> Unit,
@@ -1047,6 +1049,7 @@ fun SettingsScreen(
     webLink: com.example.data.sync.WebLink
 ) {
     var versionTaps by remember { mutableIntStateOf(0) }
+    val speechContext = androidx.compose.ui.platform.LocalContext.current
     var editingChild by remember { mutableStateOf<ChildProfileEntity?>(null) }
     val categoryOrder = remember(prefs.popupCategoryOrderCsv) {
         BreakScheduler.parseCategoryOrder(prefs.popupCategoryOrderCsv)
@@ -1233,7 +1236,7 @@ fun SettingsScreen(
 
             // Popup Priority Order drag-to-reorder ranker
             PopupPriorityRankerCard(
-                order = categoryOrder.filter { Features.MICROPHONE || it != ItemKind.READ_ALOUD },
+                order = categoryOrder.filter { Features.READING_LAB || it != ItemKind.READ_ALOUD },
                 onOrderChange = onPopupCategoryOrderChange
             )
 
@@ -1262,7 +1265,39 @@ fun SettingsScreen(
                             )
                         )
                     }
-                    if (Features.MICROPHONE) {
+                    HorizontalDivider(color = NamoboColors.CardBorder)
+                    val canListen = remember { com.example.speech.isPrivateSpeechAvailable(speechContext) }
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_speak_answers), style = MaterialTheme.typography.bodyLarge, color = NamoboColors.Ink)
+                            Text(
+                                stringResource(
+                                    when {
+                                        !canListen -> R.string.settings_speak_answers_missing
+                                        prefs.speakAnswers && !micGranted -> R.string.settings_speak_answers_blocked
+                                        else -> R.string.settings_speak_answers_desc
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = NamoboColors.InkMuted
+                            )
+                        }
+                        Switch(
+                            checked = canListen && micGranted && prefs.speakAnswers,
+                            enabled = canListen,
+                            onCheckedChange = onToggleSpeakAnswers,
+                            modifier = Modifier.testTag("speak_answers_switch"),
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = Color.White,
+                                checkedTrackColor = NamoboColors.Teal
+                            )
+                        )
+                    }
+                    if (Features.READING_LAB) {
                         HorizontalDivider(color = NamoboColors.CardBorder)
                         Row(
                             Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -1420,7 +1455,7 @@ private fun PopupPriorityRankerCard(
                         val isDragging = draggedKind == kind
                         val elevation by animateDpAsState(if (isDragging) 6.dp else 0.dp, label = "drag_elev")
                         // With Read Aloud hidden, its share goes to the top choice.
-                        val weightPct = BreakScheduler.weightPercentForRank(idx) + if (idx == 0 && !Features.MICROPHONE) 10 else 0
+                        val weightPct = BreakScheduler.weightPercentForRank(idx) + if (idx == 0 && !Features.READING_LAB) 10 else 0
                         val (labelRes, icon, tint) = when (kind) {
                             ItemKind.QUIZ -> Triple(R.string.cat_quiz, Icons.Default.Quiz, NamoboColors.SubjectMaths)
                             ItemKind.PUZZLE -> Triple(R.string.cat_puzzle, Icons.Default.Extension, NamoboColors.Terracotta)
@@ -2077,7 +2112,7 @@ fun DemoPanelScreen(
             onClick = onPreviewBreak,
             modifier = Modifier.fillMaxWidth()
         )
-        if (Features.MICROPHONE) {
+        if (Features.READING_LAB) {
             TactilePrimaryButton(
                 text = stringResource(R.string.demo_open_read),
                 containerColor = NamoboColors.StarYellow,
