@@ -60,11 +60,15 @@ export type Model = ConstructorParameters<typeof Agent>[0]["model"];
 
 /** Groq can't mix a tool and a JSON format, so there the agent answers first and a second request, without tools, formats it. */
 export async function askAgent<T>(agent: Agent, prompt: string, schema: z.ZodType<T>, model: string): Promise<T> {
-  const abortSignal = AbortSignal.timeout(25_000);
-  const structuredOutput = { schema, ...(model.startsWith("groq/") && { model: model as never }) };
-  const ask = () => agent.generate(prompt, { maxSteps: 3, structuredOutput: structuredOutput as never, abortSignal });
+  const abortSignal = AbortSignal.timeout(35_000);
+  // Long reasoning isn't needed here, and it uses up Groq's free per-minute allowance.
+  const providerOptions = { groq: { reasoningEffort: "low" } };
+  const structuredOutput = { schema, ...(model.startsWith("groq/") && { model: model as never, providerOptions }) };
+  const ask = () => agent.generate(prompt, { maxSteps: 3, structuredOutput: structuredOutput as never, providerOptions, abortSignal });
   // Groq answers 400 when the model words a tool call badly. That varies from try to try, so ask once more.
   const res = await ask().catch((e) => { if (whyRules(e) === "PROVIDER_400") return ask(); throw e; });
+  // Mastra returns an empty result when time runs out, instead of throwing.
+  if (abortSignal.aborted) throw abortSignal.reason;
   return schema.parse((res as { object?: unknown }).object);
 }
 

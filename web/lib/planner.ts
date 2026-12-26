@@ -16,9 +16,10 @@ export const planSchema = z.object({
 export function makePlanner(profile: Profile, model: Model) {
   const getProfile = createTool({
     id: "get-child-profile",
-    description: "Returns this child's class, age, phone use, results by subject and topic, and how many checked questions exist for each topic.",
+    description: "Returns this child's class, age, phone use, results by subject, and the topics to choose from with any results so far.",
     inputSchema: z.object({}),
-    execute: async () => profile,
+    // Only topics that can be chosen, and results only where there are some, to keep the request small.
+    execute: async () => ({ ...profile, topics: profile.topics.filter((t) => t.available > 0).map(({ topic, subject, questions, firstTry }) => (questions ? { topic, subject, questions, firstTry } : { topic, subject })) }),
   });
   return new Agent({
     id: "question-planner",
@@ -30,7 +31,7 @@ Always call the get-child-profile tool first, and use only what it returns.
 You never write questions. The app picks random ones from a checked bank to match your plan.
 Decide what percent of questions each of Maths, English and EVS gets, whether each subject should be easier, the same or harder, and one to three topics to practise most.
 Give more to subjects and topics with a low share of first-try answers, but keep every subject in the plan. If a subject has fewer than 4 answers, keep its level the same.
-Only choose topics whose "available" is above 0.
+Only choose topics from the list.
 If phoneUse is HEAVY, breaks come often, so prefer easier questions that feel quick and kind. Never make them harder.
 A child usually starts Class 1 at age 6. If the child is younger than usual for the class, prefer easier.
 If parentFocus is set, give that subject the largest share.

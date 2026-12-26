@@ -40,10 +40,12 @@ function fakeGroq(final: object) {
 }
 
 it("runs the Mastra planner on Groq: reads the profile with a tool, then formats the plan", async () => {
-  const profile: Profile = { classLevel: 2, age: 7, phoneUse: "HEAVY", parentFocus: null, subjects: [{ subject: "MATHS", questions: 10, firstTry: 4 }], topics: [{ topic: "ADDING", subject: "MATHS", available: 5, questions: 4, firstTry: 1 }] };
+  const profile: Profile = { classLevel: 2, age: 7, phoneUse: "HEAVY", parentFocus: null, subjects: [{ subject: "MATHS", questions: 10, firstTry: 4 }], topics: [{ topic: "ADDING", subject: "MATHS", available: 5, questions: 4, firstTry: 1 }, { topic: "TIMES", subject: "MATHS", available: 0, questions: 0, firstTry: 0 }] };
   const requests = fakeGroq({ mathsShare: 50, englishShare: 30, evsShare: 20, mathsLevel: "easier", englishLevel: "same", evsLevel: "harder", topics: ["ADDING"], reason: "Adding needs practice." });
   expect(await writePlan(profile)).toEqual({ plan: { mix: { MATHS: 50, ENGLISH: 30, EVS: 20 }, step: { MATHS: -1, ENGLISH: 0, EVS: 1 }, topics: ["ADDING"], reason: "Adding needs practice." } });
   expect(JSON.stringify(requests[1].messages.find((m: any) => m.role === "tool"))).toContain("HEAVY");
+  expect(JSON.stringify(requests[1].messages.find((m: any) => m.role === "tool"))).not.toContain("TIMES");
+  expect(requests.map((r) => r.reasoning_effort)).toEqual(["low", "low", "low"]);
   fakeGroq({ mathsShare: "lots" });
   expect((await writePlan(profile)).plan).toBe(null);
 }, 20_000);
